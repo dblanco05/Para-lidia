@@ -321,7 +321,7 @@
       position: sticky;
       top: 10px;
       z-index: 500;
-      max-width: 1040px;
+      max-width: 1060px;
       margin: 10px auto 26px;
       padding: 0 12px;
     }
@@ -391,6 +391,147 @@
     }
     .section-header h2 { font-size: 1.7rem; color: var(--primary-dark); }
     .section-sub { color: var(--text-muted); font-size: 0.9rem; margin-top: 2px; }
+
+    /* =========================================================
+       CALENDARIO DE ADVIENTO (CASILLAS 1 A 24 + CASILLA 25 GRANDE)
+       ========================================================= */
+    .advent-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+    @media (min-width: 640px) {
+      .advent-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+    @media (min-width: 900px) {
+      .advent-grid { grid-template-columns: repeat(6, 1fr); }
+    }
+    .advent-door {
+      border-radius: 18px;
+      min-height: 148px;
+      padding: 14px 12px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      user-select: none;
+    }
+    .advent-door.closed {
+      background: linear-gradient(145deg, #7d1828, #4d0b15);
+      border: 2px solid var(--gold);
+      color: var(--gold-light);
+      box-shadow: 0 10px 22px rgba(77, 11, 21, 0.24);
+    }
+    .advent-door.closed:hover {
+      transform: translateY(-4px) scale(1.02);
+      box-shadow: 0 14px 28px rgba(77, 11, 21, 0.34);
+    }
+    .advent-door.closed:nth-child(3n) {
+      background: linear-gradient(145deg, #214738, #122920);
+    }
+    .advent-door-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 700;
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+    .advent-door-hint {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      opacity: 0.85;
+    }
+    .advent-door.opened {
+      background: linear-gradient(145deg, #fffdf9, #f7ecdc);
+      border: 2px solid var(--gold);
+      color: var(--text-main);
+      box-shadow: 0 8px 18px rgba(42, 28, 30, 0.08);
+      animation: revealDoor 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      justify-content: space-between;
+    }
+    @keyframes revealDoor {
+      0% { transform: scale(0.92) rotateY(25deg); opacity: 0.5; }
+      100% { transform: scale(1) rotateY(0deg); opacity: 1; }
+    }
+    .advent-opened-badge {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--primary);
+      background: rgba(139, 30, 47, 0.09);
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+    .advent-gift-text {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      line-height: 1.35;
+      margin: 8px 0;
+    }
+    .advent-door-tools {
+      display: flex;
+      gap: 4px;
+      position: absolute;
+      top: 7px;
+      right: 7px;
+      z-index: 4;
+    }
+    .mini-tool-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 8px;
+      border: 1px solid rgba(0,0,0,0.1);
+      background: rgba(255,255,255,0.92);
+      font-size: 0.7rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .mini-tool-btn:hover { transform: scale(1.1); }
+
+    /* CASILLA 25 GRANDE YA ABIERTA */
+    .advent-day-25 {
+      grid-column: 1 / -1;
+      background: linear-gradient(135deg, #fffaf0 0%, #f7e4be 50%, #fffaf0 100%);
+      border: 3px solid var(--gold);
+      border-radius: 22px;
+      padding: 26px 22px;
+      text-align: center;
+      position: relative;
+      box-shadow: 0 16px 36px rgba(198, 150, 75, 0.28);
+      margin-top: 6px;
+    }
+    .advent-25-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+      letter-spacing: 0.5px;
+    }
+    .advent-day-25 h3 {
+      font-size: 1.55rem;
+      color: var(--primary-dark);
+      margin-bottom: 8px;
+    }
+    .advent-day-25 p {
+      font-size: 0.96rem;
+      color: var(--text-main);
+      max-width: 640px;
+      margin: 0 auto;
+      font-weight: 500;
+    }
 
     /* RECUERDOS */
     .memories-grid {
@@ -514,9 +655,7 @@
       color: #b91c1c;
     }
 
-    /* =========================================================
-       MÁQUINA DEL TIEMPO DE LABORATORIO + CÁPSULA
-       ========================================================= */
+    /* MÁQUINA DEL TIEMPO DE LABORATORIO + CÁPSULA */
     .lab-machine-wrapper {
       background: linear-gradient(160deg, #0d1b26 0%, #162a3a 55%, #0b151e 100%);
       border: 2.5px solid #3c6e8c;
@@ -881,9 +1020,7 @@
     iframe.spotify-embed { width: 100%; height: 152px; border: none; border-radius: 12px; }
     .audio-warning { font-size: 0.78rem; color: var(--primary); display: none; }
 
-    /* =========================================================
-       ÁLBUM DE CROMOS INTERACTIVO CON PASO DE HOJA 3D
-       ========================================================= */
+    /* ÁLBUM DE CROMOS INTERACTIVO CON PASO DE HOJA 3D */
     .album-stage {
       perspective: 1600px;
       max-width: 780px;
@@ -1306,7 +1443,7 @@
       <div class="wax-seal">D&L</div>
       <div class="envelope-content">
         <h1>Para Lidia ❤️</h1>
-        <p>He guardado aquí cada instante nuestro, tus notas del gym, nuestro álbum de cromos, nuestras canciones y todo lo que nos espera esta Navidad.</p>
+        <p>He guardado aquí cada instante nuestro, nuestro calendario de adviento, tus notas del gym, nuestro álbum de cromos y todo lo que nos espera esta Navidad.</p>
         <button class="btn btn-primary" id="open-gift-btn" onclick="openEnvelope()">Abrir nuestro regalo ✨</button>
       </div>
       <img src="sticker8.png" class="envelope-sticker" alt="" onerror="this.style.display='none'">
@@ -1333,6 +1470,7 @@
 
   <nav class="sticky-nav">
     <div class="nav-pill">
+      <a href="#adviento">🎁 Adviento</a>
       <a href="#recuerdos">📸 Recuerdos</a>
       <a href="#mapa">🗺️ Nuestro Mapa</a>
       <a href="#capsula">⏳ Cápsula Tiempo</a>
@@ -1347,6 +1485,18 @@
   </nav>
 
   <main>
+    <!-- 0. CALENDARIO DE ADVIENTO (24 CASILLAS + CASILLA 25 EN GRANDE ABIERTA) -->
+    <section id="adviento">
+      <img src="sticker10.png" class="section-sticker" alt="" onerror="this.style.display='none'">
+      <div class="section-header">
+        <div>
+          <h2>🎁 Nuestro Calendario de Adviento</h2>
+          <p class="section-sub">Toca cada casilla del 1 al 24 para abrir tu sorpresa del día (el día 25 ya viene desbloqueado).</p>
+        </div>
+      </div>
+      <div class="advent-grid" id="advent-container"></div>
+    </section>
+
     <!-- 1. NUESTROS RECUERDOS -->
     <section id="recuerdos">
       <img src="sticker1.png" class="section-sticker" alt="" onerror="this.style.display='none'">
@@ -1567,6 +1717,22 @@
     <img src="sticker8.png" class="footer-sticker" alt="" onerror="this.style.display='none'">
     <div>Hecho con todo mi cariño para Lidia · Sincronizado en tiempo real ❤️</div>
   </footer>
+
+  <!-- MODAL EDITAR CASILLA DE ADVIENTO -->
+  <div class="modal-backdrop" id="advent-modal">
+    <div class="modal-card">
+      <h3 id="advent-modal-title">Editar regalo del día</h3>
+      <input type="hidden" id="adv-day">
+      <div class="form-group">
+        <label>Regalo o sorpresa de este día</label>
+        <input type="text" id="adv-gift" placeholder="Ej. Vale por una cena sorpresa">
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-outline btn-sm" onclick="closeModal('advent-modal')">Cancelar</button>
+        <button class="btn btn-gold btn-sm" onclick="saveAdventDay()">Guardar regalo</button>
+      </div>
+    </div>
+  </div>
 
   <!-- MODAL NUEVO VALE -->
   <div class="modal-backdrop" id="voucher-modal">
@@ -2009,6 +2175,33 @@
     ];
 
     const defaultData = {
+      adventDays: [
+        { day: 1, gift: "Libro 📖", opened: false },
+        { day: 2, gift: "Camiseta 👕", opened: false },
+        { day: 3, gift: "Vale para ver el partido de fútbol ⚽", opened: false },
+        { day: 4, gift: "Fotos nuestras 📸", opened: false },
+        { day: 5, gift: "Bombones 🍫", opened: false },
+        { day: 6, gift: "Vale para ver una película 🎬", opened: false },
+        { day: 7, gift: "Flores LEGO 🌸", opened: false },
+        { day: 8, gift: "Vale para pasar toda la tarde juntos ❤️", opened: false },
+        { day: 9, gift: "Parches para granos ✨", opened: false },
+        { day: 10, gift: "Pendientes 💍", opened: false },
+        { day: 11, gift: "Vale por un viaje juntos ✈️", opened: false },
+        { day: 12, gift: "Vale por una cena especial 🍝", opened: false },
+        { day: 13, gift: "Sobres «Para cuando estés...» 💌", opened: false },
+        { day: 14, gift: "Playlist de Spotify 🎵", opened: false },
+        { day: 15, gift: "Taza Swifty ☕", opened: false },
+        { day: 16, gift: "Pintalabios 💄", opened: false },
+        { day: 17, gift: "Rímel ✨", opened: false },
+        { day: 18, gift: "Protector de cable 🔌", opened: false },
+        { day: 19, gift: "Llavero especial 🔑", opened: false },
+        { day: 20, gift: "Chuches 🍬", opened: false },
+        { day: 21, gift: "Carta 22 ✉️", opened: false },
+        { day: 22, gift: "Vale para ver cualquier cosa relacionada con Taylor 🎤", opened: false },
+        { day: 23, gift: "Sorpresa pendiente de revelar ✨", opened: false },
+        { day: 24, gift: "Sorpresa pendiente de revelar ✨", opened: false },
+        { day: 25, gift: "¡EL GRAN REGALO DEL DÍA 25 ES ESTA WEB! ❤️ Toda nuestra historia, nuestros recuerdos, álbum de cromos, cápsula del tiempo y todo lo que nos queda por vivir juntos.", opened: true }
+      ],
       albumPages: [
         {
           title: "Hoja 1 · Nuestros Primeros Cromos",
@@ -2124,6 +2317,7 @@
         state = {
           ...structuredClone(defaultData),
           ...remote,
+          adventDays: Array.isArray(remote.adventDays) && remote.adventDays.length ? remote.adventDays : structuredClone(defaultData.adventDays),
           albumPages: Array.isArray(remote.albumPages) && remote.albumPages.length ? remote.albumPages : structuredClone(defaultData.albumPages),
           mapPlaces: Array.isArray(remote.mapPlaces) ? remote.mapPlaces : structuredClone(defaultData.mapPlaces),
           capsules: Array.isArray(remote.capsules) ? remote.capsules : structuredClone(defaultData.capsules),
@@ -2158,7 +2352,8 @@
           canvas.height = h;
           const ctx = canvas.getContext("2d");
           ctx.drawImage(img, 0, 0, w, h);
-          callback(canvas.toDataURL("image/jpeg", 0.68));
+          const isPng = file.type === "image/png";
+          callback(isPng ? canvas.toDataURL("image/png") : canvas.toDataURL("image/jpeg", 0.68));
         };
         img.src = e.target.result;
       };
@@ -2179,6 +2374,7 @@
     };
 
     function renderAll() {
+      renderAdvent();
       renderMemories();
       renderMap();
       renderCapsules();
@@ -2189,6 +2385,83 @@
       renderPlans();
       renderVouchers();
     }
+
+    /* =========================================================
+       CALENDARIO DE ADVIENTO (1 AL 24 + DÍA 25 GRANDE YA ABIERTO)
+       ========================================================= */
+    function renderAdvent() {
+      const container = document.getElementById("advent-container");
+      if (!container || !state.adventDays) return;
+
+      const doorsHtml = state.adventDays.map(item => {
+        if (item.day === 25) {
+          return `
+            <div class="advent-day-25">
+              <div class="advent-door-tools">
+                <button class="mini-tool-btn" onclick="openAdventModal(25)" title="Editar mensaje del día 25">✏️</button>
+              </div>
+              <div class="advent-25-tag">🎄 DÍA 25 · REGALO FINAL DESBLOQUEADO</div>
+              <h3>✨ 25 de Diciembre · Nuestra Web ✨</h3>
+              <p>${item.gift}</p>
+            </div>
+          `;
+        }
+
+        if (item.opened) {
+          return `
+            <div class="advent-door opened">
+              <div class="advent-door-tools">
+                <button class="mini-tool-btn" onclick="openAdventModal(${item.day})" title="Editar regalo">✏️</button>
+                <button class="mini-tool-btn" onclick="toggleAdventDoor(${item.day})" title="Volver a cerrar">🔒</button>
+              </div>
+              <span class="advent-opened-badge">Día ${item.day}</span>
+              <div class="advent-gift-text">${item.gift}</div>
+              <span style="font-size:0.7rem; color:#1e3f32; font-weight:700;">✅ Abierto</span>
+            </div>
+          `;
+        }
+
+        return `
+          <div class="advent-door closed" onclick="toggleAdventDoor(${item.day})">
+            <div class="advent-door-tools" onclick="event.stopPropagation()">
+              <button class="mini-tool-btn" onclick="openAdventModal(${item.day})" title="Editar regalo">✏️</button>
+            </div>
+            <div class="advent-door-num">${item.day}</div>
+            <div class="advent-door-hint">🎁 Toca para abrir</div>
+          </div>
+        `;
+      }).join("");
+
+      container.innerHTML = doorsHtml;
+    }
+
+    window.toggleAdventDoor = async (dayNum) => {
+      const item = state.adventDays.find(d => d.day === dayNum);
+      if (!item || dayNum === 25) return;
+      item.opened = !item.opened;
+      renderAdvent();
+      await syncToCloud();
+    };
+
+    window.openAdventModal = (dayNum) => {
+      const item = state.adventDays.find(d => d.day === dayNum);
+      if (!item) return;
+      document.getElementById("advent-modal-title").textContent = `Editar Día ${dayNum}`;
+      document.getElementById("adv-day").value = dayNum;
+      document.getElementById("adv-gift").value = item.gift;
+      document.getElementById("advent-modal").classList.add("open");
+    };
+
+    window.saveAdventDay = async () => {
+      const dayNum = parseInt(document.getElementById("adv-day").value, 10);
+      const gift = document.getElementById("adv-gift").value.trim();
+      if (!gift) return;
+      const item = state.adventDays.find(d => d.day === dayNum);
+      if (item) item.gift = gift;
+      closeModal("advent-modal");
+      renderAdvent();
+      await syncToCloud();
+    };
 
     /* =========================================================
        MAPA DE NUESTRAS CITAS Y VIAJES (PINCHAR ESTRELLA/CORAZÓN Y ELIMINAR)
@@ -2684,7 +2957,7 @@
     }
 
     function formatSpotifyEmbed(url) {
-      const match = url.match(/open\.spotify\.com\/(track|album|playlist)\/([a-zA-Z0-9]+)/);
+      const match = url.match(/open\.spotify\.com\/(?:intl-[a-z]{2}\/)?(track|album|playlist)\/([a-zA-Z0-9]+)/);
       if (match) {
         return `<iframe class="spotify-embed" src="https://open.spotify.com/embed/${match[1]}/${match[2]}?utm_source=generator" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>`;
       }
