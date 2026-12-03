@@ -210,6 +210,11 @@
       color: var(--primary);
       border: 1.5px solid rgba(139, 30, 47, 0.28);
     }
+    .btn-danger-soft {
+      background: #fff5f5;
+      color: #b91c1c;
+      border: 1px solid #fecaca;
+    }
     .btn-sm { padding: 7px 14px; font-size: 0.81rem; }
     .icon-btn {
       background: rgba(255,255,255,0.94);
@@ -469,23 +474,44 @@
       gap: 8px;
       margin-top: 14px;
     }
-    .place-chip {
+    .place-chip-wrap {
+      display: inline-flex;
+      align-items: center;
       background: var(--bg-cream);
       border: 1px solid #e2cbb0;
       border-radius: 999px;
-      padding: 6px 13px;
+      overflow: hidden;
+      transition: 0.2s;
+    }
+    .place-chip-btn {
+      background: transparent;
+      border: none;
+      padding: 6px 11px 6px 13px;
+      font-family: inherit;
       font-size: 0.8rem;
       font-weight: 600;
+      color: var(--text-main);
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      transition: 0.2s;
     }
-    .place-chip:hover {
+    .place-chip-btn:hover {
       background: var(--primary);
       color: #fff;
-      border-color: var(--primary);
+    }
+    .place-chip-del {
+      background: transparent;
+      border: none;
+      border-left: 1px solid #e2cbb0;
+      padding: 6px 10px;
+      font-size: 0.78rem;
+      color: #9e4747;
+      cursor: pointer;
+    }
+    .place-chip-del:hover {
+      background: #fee2e2;
+      color: #b91c1c;
     }
 
     /* =========================================================
@@ -548,7 +574,6 @@
       to { opacity: 1; }
     }
 
-    /* Cámara cilíndrica de cristal */
     .lab-chamber {
       width: 210px;
       height: 220px;
@@ -596,7 +621,6 @@
       75% { transform: translateX(2px); }
     }
 
-    /* Núcleo giratorio dentro del tubo */
     .lab-core-rings {
       position: relative;
       width: 108px;
@@ -643,7 +667,6 @@
       transform: scale(1.18);
     }
 
-    /* Burbujas ascendentes dentro del cristal */
     .lab-bubble {
       position: absolute;
       bottom: -10px;
@@ -663,7 +686,6 @@
       100% { transform: translateY(-180px) scale(1.2); opacity: 0; }
     }
 
-    /* Display digital de cuenta atrás de 5 segundos */
     .lab-console {
       background: rgba(6, 14, 22, 0.82);
       border: 1.5px solid #2b5470;
@@ -691,7 +713,6 @@
       display: block;
     }
 
-    /* Cartas debajo de la máquina */
     .capsule-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
@@ -950,8 +971,10 @@
     }
     .sheet-header {
       display: flex;
+      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
+      gap: 10px;
       margin-bottom: 18px;
       padding-bottom: 10px;
       border-bottom: 1.5px dashed #dec59c;
@@ -988,7 +1011,7 @@
       align-items: center;
       text-align: center;
       position: relative;
-      min-height: 215px;
+      min-height: 230px;
       justify-content: space-between;
       transition: transform 0.25s ease;
     }
@@ -999,7 +1022,7 @@
       transform: rotate(var(--tilt, 0deg));
     }
     .sticker-slot.filled:hover {
-      transform: scale(1.04) rotate(0deg);
+      transform: scale(1.03) rotate(0deg);
       z-index: 5;
     }
     .sticker-slot.holo {
@@ -1020,6 +1043,24 @@
       border-radius: 999px;
       letter-spacing: 0.5px;
     }
+    .slot-delete-btn {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 1px solid rgba(0,0,0,0.1);
+      background: rgba(255,255,255,0.92);
+      color: #9e4747;
+      font-size: 0.72rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 4;
+    }
+    .slot-delete-btn:hover { background: #fee2e2; color: #b91c1c; }
     .sticker-num-badge {
       font-family: 'Playfair Display', serif;
       font-weight: 700;
@@ -1054,6 +1095,14 @@
       color: var(--primary-dark);
       margin-top: 7px;
       line-height: 1.25;
+    }
+    .sticker-slot-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 5px;
+      margin-top: 7px;
+      width: 100%;
     }
     .album-nav-bar {
       display: flex;
@@ -1092,7 +1141,7 @@
       box-shadow: 0 4px 12px rgba(0,0,0,0.1);
     }
 
-    /* VALES */
+    /* VALES (CON AÑADIR Y ELIMINAR) */
     .vouchers-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
@@ -1102,11 +1151,12 @@
       background: linear-gradient(135deg, #fffdf9, #f7ede0);
       border: 2px dashed var(--gold);
       border-radius: 16px;
-      padding: 20px;
+      padding: 36px 18px 20px;
       text-align: center;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      position: relative;
     }
     .voucher.redeemed { background: #f6f4f1; border-style: solid; border-color: #c8bfb5; }
     .voucher h3 { color: var(--primary-dark); margin-bottom: 6px; font-size: 1.12rem; }
@@ -1316,7 +1366,7 @@
       <div class="section-header">
         <div>
           <h2>🗺️ Mapa de Nuestras Citas y Viajes</h2>
-          <p class="section-sub">Toca cualquier punto del mapa para clavar una chincheta nueva de donde hemos estado o queremos ir.</p>
+          <p class="section-sub">Pincha en cualquier ❤️ o ⭐ para ver qué es y eliminarlo, o toca el mapa para clavar una ubicación nueva.</p>
         </div>
         <button class="btn btn-primary btn-sm" onclick="openMapModal(40.4168, -3.7038)">+ Añadir lugar</button>
       </div>
@@ -1340,7 +1390,6 @@
         <button class="btn btn-gold btn-sm" onclick="openCapsuleModal()">✉️ Introducir carta</button>
       </div>
 
-      <!-- MÁQUINA DEL TIEMPO ESTILO LABORATORIO -->
       <div class="lab-machine-wrapper" id="lab-machine">
         <div class="lab-top-bar">
           <span>CHRONO-LAB // UNIDAD D&L-09</span>
@@ -1368,7 +1417,6 @@
         </div>
       </div>
 
-      <!-- CARTAS SELLADAS ABAJO -->
       <div class="capsule-grid" id="capsule-container"></div>
     </section>
 
@@ -1414,13 +1462,13 @@
       <div class="songs-list" id="songs-container"></div>
     </section>
 
-    <!-- 7. ÁLBUM DE CROMOS INTERACTIVO (DEBAJO DE NUESTRA BANDA SONORA) -->
+    <!-- 7. ÁLBUM DE CROMOS INTERACTIVO -->
     <section id="album">
       <img src="sticker7.png" class="section-sticker" alt="" onerror="this.style.display='none'">
       <div class="section-header">
         <div>
           <h2>📒 Nuestro Álbum de Cromos</h2>
-          <p class="section-sub">Pincha en la portada para abrir el álbum, pasar páginas y pegar nuestros stickers.</p>
+          <p class="section-sub">Pincha en la portada para abrir el álbum, pegar o despegar cromos y añadir nuevos huecos u hojas.</p>
         </div>
       </div>
 
@@ -1437,7 +1485,10 @@
           <div class="album-sheet" id="album-sheet">
             <div class="sheet-header">
               <div class="sheet-title" id="sheet-title">Hoja 1 · Nuestros Primeros Cromos</div>
-              <div class="sheet-page-num" id="sheet-counter">Hoja 1 / 2</div>
+              <div style="display:flex; align-items:center; gap:8px;">
+                <button class="btn btn-gold btn-sm" onclick="addStickerSlotToCurrentPage()">+ Añadir hueco</button>
+                <div class="sheet-page-num" id="sheet-counter">Hoja 1 / 2</div>
+              </div>
             </div>
             <div class="stickers-slots-grid" id="stickers-grid"></div>
           </div>
@@ -1447,8 +1498,9 @@
               <button class="btn btn-outline btn-sm" id="btn-prev-page" onclick="changeAlbumPage(-1)">⬅️ Anterior</button>
               <button class="btn btn-outline btn-sm" id="btn-next-page" onclick="changeAlbumPage(1)">Siguiente ➡️</button>
             </div>
-            <div style="display:flex; gap:8px;">
+            <div style="display:flex; flex-wrap:wrap; gap:8px;">
               <button class="btn btn-gold btn-sm" onclick="addAlbumPage()">+ Nueva hoja</button>
+              <button class="btn btn-danger-soft btn-sm" id="btn-del-page" onclick="deleteCurrentAlbumPage()">🗑️ Eliminar hoja</button>
               <button class="btn btn-primary btn-sm" onclick="closeAlbum()">Cerrar álbum</button>
             </div>
           </div>
@@ -1469,14 +1521,15 @@
       <div class="plans-list" id="plans-container"></div>
     </section>
 
-    <!-- 9. VALES -->
+    <!-- 9. VALES (CON AÑADIR Y ELIMINAR) -->
     <section id="vales">
       <img src="sticker9.png" class="section-sticker" alt="" onerror="this.style.display='none'">
       <div class="section-header">
         <div>
-          <h2>🎟️ Tus 4 Vales Especiales</h2>
-          <p class="section-sub">Canjeables cuando tú quieras. Al usar uno quedará registrada la fecha.</p>
+          <h2>🎟️ Tus Vales Especiales</h2>
+          <p class="section-sub">Canjeables cuando tú quieras. Puedes añadir nuevos vales o eliminar los que quieras.</p>
         </div>
+        <button class="btn btn-gold btn-sm" onclick="openVoucherModal()">+ Añadir vale</button>
       </div>
       <div class="vouchers-grid" id="vouchers-container"></div>
     </section>
@@ -1514,6 +1567,25 @@
     <img src="sticker8.png" class="footer-sticker" alt="" onerror="this.style.display='none'">
     <div>Hecho con todo mi cariño para Lidia · Sincronizado en tiempo real ❤️</div>
   </footer>
+
+  <!-- MODAL NUEVO VALE -->
+  <div class="modal-backdrop" id="voucher-modal">
+    <div class="modal-card">
+      <h3>🎟️ Añadir nuevo vale especial</h3>
+      <div class="form-group">
+        <label>Título del vale</label>
+        <input type="text" id="vch-title" placeholder="Ej. Vale por un desayuno en la cama 🥐">
+      </div>
+      <div class="form-group">
+        <label>Descripción / condiciones</label>
+        <input type="text" id="vch-desc" placeholder="Ej. Válido cualquier domingo sin excusas">
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-outline btn-sm" onclick="closeModal('voucher-modal')">Cancelar</button>
+        <button class="btn btn-gold btn-sm" onclick="saveVoucher()">Guardar vale</button>
+      </div>
+    </div>
+  </div>
 
   <!-- MODAL CROMO DEL ÁLBUM -->
   <div class="modal-backdrop" id="sticker-modal">
@@ -2052,9 +2124,10 @@
         state = {
           ...structuredClone(defaultData),
           ...remote,
-          albumPages: remote.albumPages && remote.albumPages.length ? remote.albumPages : structuredClone(defaultData.albumPages),
-          mapPlaces: remote.mapPlaces && remote.mapPlaces.length ? remote.mapPlaces : structuredClone(defaultData.mapPlaces),
-          capsules: remote.capsules && remote.capsules.length ? remote.capsules : structuredClone(defaultData.capsules)
+          albumPages: Array.isArray(remote.albumPages) && remote.albumPages.length ? remote.albumPages : structuredClone(defaultData.albumPages),
+          mapPlaces: Array.isArray(remote.mapPlaces) ? remote.mapPlaces : structuredClone(defaultData.mapPlaces),
+          capsules: Array.isArray(remote.capsules) ? remote.capsules : structuredClone(defaultData.capsules),
+          vouchers: Array.isArray(remote.vouchers) ? remote.vouchers : structuredClone(defaultData.vouchers)
         };
         badge.textContent = "🟢 Sincronizado en ambos móviles";
         renderAll();
@@ -2118,7 +2191,7 @@
     }
 
     /* =========================================================
-       MAPA DE NUESTRAS CITAS Y VIAJES (OPENSTREETMAP OFICIAL)
+       MAPA DE NUESTRAS CITAS Y VIAJES (PINCHAR ESTRELLA/CORAZÓN Y ELIMINAR)
        ========================================================= */
     let mapMarkersLayer = null;
 
@@ -2148,33 +2221,60 @@
 
       state.mapPlaces.forEach(place => {
         const emoji = place.type === "dream" ? "⭐" : "❤️";
+        const typeLabel = place.type === "dream" ? "Viaje o cita soñada" : "Sitio vivido juntos";
         const customIcon = L.divIcon({
-          html: `<div style="font-size:24px; filter:drop-shadow(0 2px 4px rgba(0,0,0,0.35));">${emoji}</div>`,
+          html: `<div style="font-size:28px; line-height:1; cursor:pointer; filter:drop-shadow(0 2px 5px rgba(0,0,0,0.4));">${emoji}</div>`,
           className: "custom-pin",
-          iconSize: [28, 28],
-          iconAnchor: [14, 24]
+          iconSize: [32, 32],
+          iconAnchor: [16, 26],
+          popupAnchor: [0, -24]
         });
 
-        const popupHtml = `
-          <div style="min-width:170px; font-family:'Plus Jakarta Sans',sans-serif;">
-            <strong style="color:#5c0f1b; font-size:0.95rem;">${emoji} ${place.title}</strong>
-            <p style="font-size:0.82rem; margin:6px 0; color:#555;">${place.desc || ""}</p>
-            ${place.photo ? `<img src="${place.photo}" style="width:100%; border-radius:8px; margin-bottom:6px;">` : ""}
-            <button onclick="deleteMapPlace('${place.id}')" style="background:#eee; border:none; border-radius:6px; padding:4px 8px; font-size:0.74rem; cursor:pointer;">🗑️ Eliminar</button>
-          </div>
+        const popupContainer = document.createElement("div");
+        popupContainer.style.minWidth = "185px";
+        popupContainer.style.fontFamily = "'Plus Jakarta Sans', sans-serif";
+        popupContainer.innerHTML = `
+          <div style="font-size:0.7rem; font-weight:700; text-transform:uppercase; color:#c6964b; margin-bottom:2px;">${typeLabel}</div>
+          <strong style="color:#5c0f1b; font-size:0.98rem; display:block;">${emoji} ${place.title}</strong>
+          <p style="font-size:0.83rem; margin:6px 0 8px; color:#4b3b3d;">${place.desc || "Lugar especial en nuestro mapa."}</p>
+          ${place.photo ? `<img src="${place.photo}" style="width:100%; max-height:130px; object-fit:cover; border-radius:8px; margin-bottom:8px;">` : ""}
         `;
 
-        const marker = L.marker([place.lat, place.lng], { icon: customIcon }).bindPopup(popupHtml);
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.textContent = "🗑️ Eliminar ubicación";
+        delBtn.style.cssText = "width:100%; background:#fee2e2; color:#b91c1c; border:1px solid #fecaca; border-radius:8px; padding:6px 10px; font-size:0.78rem; font-weight:700; cursor:pointer;";
+        delBtn.onclick = (ev) => {
+          ev.stopPropagation();
+          window.deleteMapPlace(place.id);
+        };
+        popupContainer.appendChild(delBtn);
+
+        const marker = L.marker([place.lat, place.lng], { icon: customIcon }).bindPopup(popupContainer);
         mapMarkersLayer.addLayer(marker);
 
-        const chip = document.createElement("button");
-        chip.className = "place-chip";
-        chip.innerHTML = `${emoji} ${place.title}`;
-        chip.onclick = () => {
-          window.loveMapInstance.flyTo([place.lat, place.lng], place.type === "dream" ? 6 : 14, { duration: 1.2 });
+        const wrap = document.createElement("div");
+        wrap.className = "place-chip-wrap";
+
+        const chipBtn = document.createElement("button");
+        chipBtn.type = "button";
+        chipBtn.className = "place-chip-btn";
+        chipBtn.innerHTML = `${emoji} ${place.title}`;
+        chipBtn.onclick = () => {
+          window.loveMapInstance.flyTo([place.lat, place.lng], place.type === "dream" ? 6 : 14, { duration: 1.1 });
           marker.openPopup();
         };
-        chipsContainer.appendChild(chip);
+
+        const chipDel = document.createElement("button");
+        chipDel.type = "button";
+        chipDel.className = "place-chip-del";
+        chipDel.title = "Eliminar ubicación";
+        chipDel.textContent = "✕";
+        chipDel.onclick = () => window.deleteMapPlace(place.id);
+
+        wrap.appendChild(chipBtn);
+        wrap.appendChild(chipDel);
+        chipsContainer.appendChild(wrap);
       });
     }
 
@@ -2208,8 +2308,9 @@
     };
 
     window.deleteMapPlace = async (id) => {
-      if (!confirm("¿Quitar este lugar del mapa?")) return;
+      if (!confirm("¿Eliminar esta ubicación del mapa?")) return;
       state.mapPlaces = state.mapPlaces.filter(x => x.id !== id);
+      if (window.loveMapInstance) window.loveMapInstance.closePopup();
       renderMap();
       await syncToCloud();
     };
@@ -2279,7 +2380,6 @@
 
       closeModal("capsule-modal");
 
-      // Activar animación de 5 segundos en la máquina del tiempo
       const machine = document.getElementById("lab-machine");
       const ledText = document.getElementById("lab-led-text");
       const consoleMsg = document.getElementById("lab-console-msg");
@@ -2340,7 +2440,7 @@
     };
 
     /* =========================================================
-       ÁLBUM DE CROMOS (DEBAJO DE BANDA SONORA)
+       ÁLBUM DE CROMOS (PEGAR, DESPEGAR, AÑADIR Y ELIMINAR)
        ========================================================= */
     window.openAlbum = () => {
       document.getElementById("album-cover").style.display = "none";
@@ -2363,16 +2463,86 @@
       renderAlbum();
     };
 
+    function getNextStickerNumber() {
+      let maxNum = 0;
+      state.albumPages.forEach(p => {
+        p.slots.forEach(s => {
+          const parsed = parseInt((s.num || "").replace(/\D/g, ""), 10);
+          if (!isNaN(parsed) && parsed > maxNum) maxNum = parsed;
+        });
+      });
+      return "#" + String(maxNum + 1).padStart(2, "0");
+    }
+
+    window.addStickerSlotToCurrentPage = async () => {
+      const page = state.albumPages[currentAlbumPage];
+      if (!page) return;
+      page.slots.push({
+        id: "c" + Date.now(),
+        num: getNextStickerNumber(),
+        title: "Hueco libre",
+        img: "",
+        holo: false
+      });
+      renderAlbum();
+      await syncToCloud();
+    };
+
+    window.deleteStickerSlot = async (slotId) => {
+      const page = state.albumPages[currentAlbumPage];
+      if (!page) return;
+      if (page.slots.length <= 1) {
+        alert("Cada hoja debe tener al menos un hueco.");
+        return;
+      }
+      if (!confirm("¿Eliminar este hueco de cromo de la hoja?")) return;
+      page.slots = page.slots.filter(s => s.id !== slotId);
+      renderAlbum();
+      await syncToCloud();
+    };
+
+    window.peelSticker = async (slotId) => {
+      const page = state.albumPages[currentAlbumPage];
+      if (!page) return;
+      const slot = page.slots.find(s => s.id === slotId);
+      if (!slot) return;
+      if (!confirm(`¿Despegar el cromo ${slot.num} y dejar el hueco libre de nuevo?`)) return;
+      slot.img = "";
+      slot.title = "Hueco libre";
+      slot.holo = false;
+      renderAlbum();
+      await syncToCloud();
+    };
+
     window.addAlbumPage = async () => {
       const pageNum = state.albumPages.length + 1;
-      const startNum = (pageNum - 1) * 6 + 1;
+      let nextN = parseInt(getNextStickerNumber().replace(/\D/g, ""), 10) || 1;
       const slots = [];
       for (let i = 0; i < 6; i++) {
-        const n = String(startNum + i).padStart(2, "0");
-        slots.push({ id: "c" + Date.now() + "_" + i, num: "#" + n, title: "Hueco libre", img: "", holo: false });
+        slots.push({
+          id: "c" + Date.now() + "_" + i,
+          num: "#" + String(nextN + i).padStart(2, "0"),
+          title: "Hueco libre",
+          img: "",
+          holo: false
+        });
       }
       state.albumPages.push({ title: `Hoja ${pageNum} · Nuevos Recuerdos`, slots });
       currentAlbumPage = state.albumPages.length - 1;
+      renderAlbum();
+      await syncToCloud();
+    };
+
+    window.deleteCurrentAlbumPage = async () => {
+      if (state.albumPages.length <= 1) {
+        alert("El álbum debe conservar al menos una hoja.");
+        return;
+      }
+      if (!confirm("¿Eliminar esta hoja entera del álbum y todos sus cromos?")) return;
+      state.albumPages.splice(currentAlbumPage, 1);
+      if (currentAlbumPage >= state.albumPages.length) {
+        currentAlbumPage = state.albumPages.length - 1;
+      }
       renderAlbum();
       await syncToCloud();
     };
@@ -2385,12 +2555,21 @@
       document.getElementById("sheet-counter").textContent = `Hoja ${currentAlbumPage + 1} / ${state.albumPages.length}`;
       document.getElementById("btn-prev-page").disabled = currentAlbumPage === 0;
       document.getElementById("btn-next-page").disabled = currentAlbumPage === state.albumPages.length - 1;
+      document.getElementById("btn-del-page").style.display = state.albumPages.length > 1 ? "inline-flex" : "none";
 
       const tilts = ["-1.5deg", "1.2deg", "-0.8deg", "1.5deg", "-1.1deg", "0.9deg"];
       document.getElementById("stickers-grid").innerHTML = page.slots.map((slot, idx) => {
         const hasImg = Boolean(slot.img);
+        const actionsHtml = hasImg
+          ? `
+            <button class="btn btn-outline btn-sm" style="padding:4px 9px; font-size:0.72rem;" onclick="openStickerModal('${slot.id}')">Cambiar</button>
+            <button class="btn btn-danger-soft btn-sm" style="padding:4px 9px; font-size:0.72rem;" onclick="peelSticker('${slot.id}')">Despegar</button>
+          `
+          : `<button class="btn btn-outline btn-sm" style="padding:4px 12px; font-size:0.74rem;" onclick="openStickerModal('${slot.id}')">+ Pegar</button>`;
+
         return `
           <div class="sticker-slot ${hasImg ? 'filled' : ''} ${hasImg && slot.holo ? 'holo' : ''}" style="--tilt:${tilts[idx % tilts.length]}">
+            <button class="slot-delete-btn" onclick="deleteStickerSlot('${slot.id}')" title="Eliminar hueco">🗑️</button>
             <div class="sticker-num-badge">${slot.num}</div>
             <div class="sticker-photo-box" onclick="${hasImg ? `openLightbox('${slot.img}', '${slot.num} — ${slot.title}')` : `openStickerModal('${slot.id}')`}">
               ${hasImg
@@ -2398,9 +2577,7 @@
                 : `<span style="font-size:0.8rem; color:#9e7d4b; font-weight:600;">+ Pegar cromo</span>`}
             </div>
             <div class="sticker-caption">${hasImg ? slot.title : "Disponible"}</div>
-            <button class="btn btn-outline btn-sm" style="margin-top:6px; padding:4px 10px; font-size:0.74rem;" onclick="openStickerModal('${slot.id}')">
-              ${hasImg ? "Cambiar" : "Pegar"}
-            </button>
+            <div class="sticker-slot-actions">${actionsHtml}</div>
           </div>
         `;
       }).join("");
@@ -2593,10 +2770,16 @@
       });
     };
 
+    /* =========================================================
+       VALES ESPECIALES (AÑADIR, CANJEAR Y ELIMINAR)
+       ========================================================= */
     function renderVouchers() {
       const container = document.getElementById("vouchers-container");
       container.innerHTML = state.vouchers.map(v => `
         <div class="voucher ${v.redeemed ? 'redeemed' : ''}">
+          <div class="card-actions">
+            <button class="icon-btn" onclick="deleteVoucher('${v.id}')" title="Eliminar vale">🗑️</button>
+          </div>
           <div>
             <h3>${v.title}</h3>
             <p>${v.desc}</p>
@@ -2610,6 +2793,38 @@
         </div>
       `).join("");
     }
+
+    window.openVoucherModal = () => {
+      document.getElementById("vch-title").value = "";
+      document.getElementById("vch-desc").value = "";
+      document.getElementById("voucher-modal").classList.add("open");
+    };
+
+    window.saveVoucher = async () => {
+      const title = document.getElementById("vch-title").value.trim();
+      const desc = document.getElementById("vch-desc").value.trim();
+      if (!title) {
+        alert("Escribe un título para el vale.");
+        return;
+      }
+      state.vouchers.push({
+        id: "v" + Date.now(),
+        title,
+        desc: desc || "Canjeable cuando tú quieras ❤️",
+        redeemed: false,
+        redeemedDate: ""
+      });
+      closeModal("voucher-modal");
+      renderVouchers();
+      await syncToCloud();
+    };
+
+    window.deleteVoucher = async (id) => {
+      if (!confirm("¿Eliminar este vale?")) return;
+      state.vouchers = state.vouchers.filter(x => x.id !== id);
+      renderVouchers();
+      await syncToCloud();
+    };
 
     // CONTROLES GENERALES
     window.closeModal = (id) => document.getElementById(id).classList.remove("open");
