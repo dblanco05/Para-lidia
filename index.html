@@ -259,4 +259,1590 @@
       border-radius: 999px;
       font-size: 0.78rem;
       font-weight: 700;
-      margin
+      margin-bottom: 14px;
+    }
+    header h1 {
+      font-size: clamp(2.1rem, 5vw, 3.2rem);
+      color: var(--primary-dark);
+      margin-bottom: 10px;
+    }
+    header p.subtitle {
+      color: var(--text-muted);
+      max-width: 600px;
+      margin: 0 auto 24px;
+      font-size: 1rem;
+    }
+
+    .live-timer-box {
+      background: linear-gradient(145deg, #fffdf9, #f5ebdd);
+      border: 1.5px solid var(--gold);
+      border-radius: 22px;
+      padding: 18px 20px;
+      max-width: 620px;
+      margin: 0 auto;
+      box-shadow: var(--shadow);
+    }
+    .timer-label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+    .timer-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+    .timer-unit {
+      background: #fff;
+      border-radius: 14px;
+      padding: 10px 6px;
+      border: 1px solid #eadcc8;
+    }
+    .timer-unit span.num {
+      display: block;
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.4rem, 4vw, 2rem);
+      font-weight: 700;
+      color: var(--primary-dark);
+      line-height: 1.1;
+    }
+    .timer-unit span.lbl {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    /* NAVEGACIÓN */
+    nav.sticky-nav {
+      position: sticky;
+      top: 10px;
+      z-index: 100;
+      max-width: 960px;
+      margin: 10px auto 26px;
+      padding: 0 12px;
+    }
+    .nav-pill {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(198, 150, 75, 0.38);
+      border-radius: 999px;
+      padding: 8px;
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      box-shadow: 0 10px 28px rgba(42, 28, 30, 0.08);
+      scrollbar-width: none;
+    }
+    .nav-pill::-webkit-scrollbar { display: none; }
+    .nav-pill a {
+      text-decoration: none;
+      color: var(--text-main);
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 999px;
+      white-space: nowrap;
+      transition: 0.2s;
+    }
+    .nav-pill a:hover { background: var(--primary); color: #fff; }
+
+    /* SECCIONES */
+    main {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 0 16px 80px;
+      display: flex;
+      flex-direction: column;
+      gap: 54px;
+    }
+    section {
+      background: var(--card-bg);
+      border-radius: 26px;
+      padding: 34px 22px 30px;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(198, 150, 75, 0.24);
+      position: relative;
+    }
+    .section-sticker {
+      position: absolute;
+      top: -34px;
+      right: 14px;
+      width: 108px;
+      height: 108px;
+      object-fit: contain;
+      pointer-events: none;
+      transform: rotate(8deg);
+      z-index: 10;
+    }
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 22px;
+      border-bottom: 1px solid var(--bg-soft);
+      padding-bottom: 16px;
+      padding-right: 88px;
+    }
+    .section-header h2 { font-size: 1.7rem; color: var(--primary-dark); }
+    .section-sub { color: var(--text-muted); font-size: 0.9rem; margin-top: 2px; }
+
+    /* RECUERDOS */
+    .memories-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 22px;
+    }
+    .polaroid {
+      background: #fff;
+      border: 1px solid #ede2d4;
+      border-radius: 16px;
+      padding: 12px 12px 18px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+    .polaroid-media {
+      width: 100%;
+      aspect-ratio: 4/3;
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--bg-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .polaroid-media img, .polaroid-media video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .card-actions {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      display: flex;
+      gap: 6px;
+      z-index: 5;
+    }
+    .polaroid-date {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-top: 12px;
+    }
+    .polaroid h3 { font-size: 1.16rem; color: var(--primary-dark); margin: 4px 0 6px; }
+    .polaroid p { font-size: 0.89rem; color: var(--text-muted); }
+
+    /* 100 RAZONES */
+    .reasons-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 12px;
+      max-height: 460px;
+      overflow-y: auto;
+      padding: 4px;
+    }
+    .reason-card {
+      background: linear-gradient(145deg, #fffaf2, #f5e9d7);
+      border: 1.5px solid #e2c799;
+      border-radius: 14px;
+      min-height: 118px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.2s, background 0.2s;
+      user-select: none;
+    }
+    .reason-card:hover { transform: translateY(-2px); }
+    .reason-card.flipped {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      border-color: var(--primary-dark);
+      color: #fff;
+    }
+    .reason-num { font-family: 'Playfair Display', serif; font-size: 1.45rem; font-weight: 700; color: var(--primary); }
+    .reason-card.flipped .reason-num { font-size: 0.75rem; color: var(--gold-light); margin-bottom: 4px; }
+    .reason-text { font-size: 0.82rem; line-height: 1.35; font-weight: 500; }
+
+    /* MUSEO */
+    .museum-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 20px;
+    }
+    .museum-frame {
+      background: linear-gradient(145deg, #d7b26d, #9e7430);
+      padding: 10px;
+      border-radius: 14px;
+      box-shadow: 0 10px 24px rgba(62, 42, 14, 0.16);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+    .museum-inner { background: #fdfbf7; border-radius: 8px; padding: 10px; flex: 1; display: flex; flex-direction: column; }
+    .museum-img-box {
+      width: 100%;
+      aspect-ratio: 3/4;
+      background: #f3ece1;
+      border-radius: 6px;
+      overflow: hidden;
+      cursor: zoom-in;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .museum-img-box img { width: 100%; height: 100%; object-fit: cover; }
+    .museum-plaque {
+      margin-top: 10px;
+      background: #f5ebd9;
+      border: 1px solid #d4b170;
+      border-radius: 6px;
+      padding: 8px 10px;
+      text-align: center;
+    }
+    .museum-plaque .date { font-size: 0.75rem; font-weight: 700; color: #7c5619; display: block; }
+    .museum-plaque .note-title { font-family: 'Playfair Display', serif; font-size: 0.94rem; color: var(--text-main); margin-top: 2px; }
+
+    /* MÚSICA */
+    .songs-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 18px;
+    }
+    .song-card {
+      background: var(--bg-cream);
+      border: 1px solid rgba(198, 150, 75, 0.34);
+      border-radius: 16px;
+      padding: 18px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .song-card h3 { font-size: 1.14rem; color: var(--primary-dark); padding-right: 68px; }
+    .song-artist { font-size: 0.84rem; font-weight: 700; color: var(--gold); }
+    .song-note { font-size: 0.86rem; color: var(--text-muted); }
+    audio { width: 100%; height: 40px; margin-top: 4px; }
+    iframe.spotify-embed { width: 100%; height: 152px; border: none; border-radius: 12px; }
+    .audio-warning { font-size: 0.78rem; color: var(--primary); display: none; }
+
+    /* PLANES CON FOTO AL TACHAR */
+    .plans-list { display: flex; flex-direction: column; gap: 12px; }
+    .plan-item {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background: var(--bg-cream);
+      padding: 14px 16px;
+      border-radius: 16px;
+      border: 1px solid #eadfce;
+      transition: 0.2s;
+    }
+    .plan-item.done {
+      background: #f6faf7;
+      border-color: #c5dfd0;
+    }
+    .plan-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .plan-left { display: flex; align-items: center; gap: 12px; cursor: pointer; flex: 1; }
+    .plan-check { width: 22px; height: 22px; accent-color: var(--primary); cursor: pointer; flex-shrink: 0; }
+    .plan-item.done .plan-text { text-decoration: line-through; color: var(--text-muted); }
+    .plan-photo-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      padding-left: 34px;
+    }
+    .plan-thumb {
+      width: 84px;
+      height: 84px;
+      border-radius: 12px;
+      object-fit: cover;
+      border: 2px solid var(--gold);
+      cursor: zoom-in;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    /* VALES CON CONFIRMACIÓN Y FECHA DE CANJEO */
+    .vouchers-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+      gap: 16px;
+    }
+    .voucher {
+      background: linear-gradient(135deg, #fffdf9, #f7ede0);
+      border: 2px dashed var(--gold);
+      border-radius: 16px;
+      padding: 20px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .voucher.redeemed {
+      background: #f6f4f1;
+      border-style: solid;
+      border-color: #c8bfb5;
+    }
+    .voucher h3 { color: var(--primary-dark); margin-bottom: 6px; font-size: 1.12rem; }
+    .voucher p { font-size: 0.86rem; color: var(--text-muted); margin-bottom: 14px; }
+    .voucher-redeemed-tag {
+      background: rgba(30, 63, 50, 0.12);
+      color: var(--pine);
+      border-radius: 12px;
+      padding: 8px 10px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    /* CUBITO DE HIELO */
+    .ice-box {
+      background: linear-gradient(145deg, #e7f4fb, #cde7f5);
+      border: 2px solid #9ad0ec;
+      border-radius: 22px;
+      padding: 28px 20px;
+      text-align: center;
+      max-width: 620px;
+      margin: 0 auto;
+    }
+    .ice-visual {
+      width: 145px;
+      height: 145px;
+      margin: 0 auto 16px;
+      background: linear-gradient(135deg, rgba(255,255,255,0.92), rgba(164, 219, 245, 0.78));
+      border: 3px solid #fff;
+      border-radius: 26px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4rem;
+      box-shadow: 0 14px 30px rgba(49, 128, 168, 0.22);
+      position: relative;
+    }
+    .ice-visual.shake { animation: shakeIce 0.4s ease; }
+    @keyframes shakeIce {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(-7deg); }
+      75% { transform: rotate(7deg); }
+    }
+    .ice-cracks { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 3.3rem; pointer-events: none; }
+    .quiz-options { display: flex; flex-direction: column; gap: 10px; margin-top: 16px; }
+    .quiz-btn {
+      background: #fff;
+      border: 2px solid #b6dff3;
+      border-radius: 14px;
+      padding: 13px 16px;
+      font-family: inherit;
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: #17435c;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .quiz-btn:hover { background: #f0f9ff; border-color: #5bb4e0; }
+    .ice-feedback { margin-top: 14px; font-weight: 600; min-height: 24px; color: var(--primary-dark); }
+    .final-letter {
+      display: none;
+      background: #fffaf3;
+      border: 2px solid var(--gold);
+      border-radius: 18px;
+      padding: 26px 22px;
+      text-align: left;
+      margin-top: 16px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+    }
+    .final-letter.unlocked { display: block; }
+
+    /* MODALES */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(25, 12, 15, 0.68);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 2000;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      background: #fff;
+      border-radius: 22px;
+      padding: 24px;
+      max-width: 460px;
+      width: 100%;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.32);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+    .modal-card h3 { font-size: 1.4rem; color: var(--primary-dark); margin-bottom: 14px; }
+    .form-group { margin-bottom: 13px; text-align: left; }
+    .form-group label { display: block; font-size: 0.84rem; font-weight: 600; margin-bottom: 5px; }
+    .form-group input, .form-group textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid #dfd3c5;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 0.92rem;
+    }
+    .file-upload-box {
+      background: var(--bg-cream);
+      border: 1.5px dashed var(--gold);
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+      margin-bottom: 10px;
+    }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 16px; }
+
+    #lightbox img { max-width: 100%; max-height: 75vh; border-radius: 12px; display: block; margin: 0 auto 12px; }
+    footer {
+      text-align: center;
+      padding: 26px 16px 48px;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    .footer-sticker { width: 92px; height: 92px; object-fit: contain; }
+
+    @media (max-width: 600px) {
+      .header-sticker-left, .header-sticker-right { width: 78px; height: 78px; top: 8px; }
+      .section-sticker { width: 84px; height: 84px; top: -28px; right: 10px; }
+      .section-header { padding-right: 68px; }
+      .envelope-sticker { width: 80px; height: 80px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="snow-layer" id="snow-layer"></div>
+
+  <!-- SOBRE INICIAL CREMA CON ANIMACIÓN ROMÁNTICA DE 2 SEGUNDOS -->
+  <div id="envelope-screen">
+    <div class="envelope-wrapper" id="envelope-card">
+      <div class="envelope-flap"></div>
+      <div class="envelope-glow"></div>
+      <div class="wax-seal">D&L</div>
+      <div class="envelope-content">
+        <h1>Para Lidia ❤️</h1>
+        <p>He guardado aquí cada instante nuestro, tus notas del gym, nuestras canciones y todo lo que nos espera esta Navidad.</p>
+        <button class="btn btn-primary" id="open-gift-btn" onclick="openEnvelope()">Abrir nuestro regalo ✨</button>
+      </div>
+      <img src="sticker8.png" class="envelope-sticker" alt="" onerror="this.style.display='none'">
+    </div>
+  </div>
+
+  <header>
+    <img src="sticker9.png" class="header-sticker-left" alt="" onerror="this.style.display='none'">
+    <img src="sticker10.png" class="header-sticker-right" alt="" onerror="this.style.display='none'">
+    <div class="sync-badge" id="sync-status">🟢 Conectando en tiempo real...</div>
+    <h1>Nuestra Historia, Lidia</h1>
+    <p class="subtitle">Desde aquella piscina y el 13 de septiembre hasta cada segundo contigo.</p>
+
+    <div class="live-timer-box">
+      <div class="timer-label">⏳ Tiempo juntos desde el 13 de septiembre a las 22:00</div>
+      <div class="timer-grid">
+        <div class="timer-unit"><span class="num" id="t-days">0</span><span class="lbl">Días</span></div>
+        <div class="timer-unit"><span class="num" id="t-hours">0</span><span class="lbl">Horas</span></div>
+        <div class="timer-unit"><span class="num" id="t-mins">0</span><span class="lbl">Minutos</span></div>
+        <div class="timer-unit"><span class="num" id="t-secs">0</span><span class="lbl">Segundos</span></div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="sticky-nav">
+    <div class="nav-pill">
+      <a href="#recuerdos">📸 Recuerdos</a>
+      <a href="#razones">💌 100 Razones</a>
+      <a href="#museo">🖼️ Nuestro Museo</a>
+      <a href="#musica">🎵 Banda Sonora</a>
+      <a href="#planes">🎄 Planes Navidad</a>
+      <a href="#vales">🎟️ Vales</a>
+      <a href="#hielo">🧊 Cubito de Hielo</a>
+    </div>
+  </nav>
+
+  <main>
+    <!-- 1. NUESTROS RECUERDOS -->
+    <section id="recuerdos">
+      <img src="sticker1.png" class="section-sticker" alt="" onerror="this.style.display='none'">
+      <div class="section-header">
+        <div>
+          <h2>📸 Nuestros Recuerdos</h2>
+          <p class="section-sub">Sube fotos directamente desde la galería de tu móvil o añade nuevos momentos.</p>
+        </div>
+        <button class="btn btn-primary btn-sm" onclick="openMemoryModal()">+ Añadir desde galería</button>
+      </div>
+      <div class="memories-grid" id="memories-container"></div>
+    </section>
+
+    <!-- 2. 100 RAZONES -->
+    <section id="razones">
+      <img src="sticker2.png" class="section-sticker" alt="" onerror="this.style.display='none'">
+      <div class="section-header">
+        <div>
+          <h2>💌 100 Razones por las que te quiero</h2>
+          <p class="section-sub">Toca cualquier tarjeta para descubrirla.</p>
+        </div>
+        <div style="display:flex; gap:8px;">
+          <button class="btn btn-outline btn-sm" onclick="revealRandomReason()">🎲 Sorpresa</button>
+          <button class="btn btn-gold btn-sm" onclick="openReasonModal()">+ Añadir razón</button>
+        </div>
+      </div>
+      <div class="reasons-grid" id="reasons-container"></div>
+    </section>
+
+    <!-- 3. NUESTRO MUSEO -->
+    <section id="museo">
+      <img src="sticker3.png" class="section-sticker" alt="" onerror="this.style.display='none'">
+      <div class="section-header">
+        <div>
+          <h2>🖼️ Nuestro Museo de Notas</h2>
+          <p class="section-sub">Tus 16 notas del gym enmarcadas (y espacio para seguir pintando más desde el móvil).</p>
+        </div>
+        <button class="btn btn-gold btn-sm" onclick="openMuseumModal()">🎨 Pintar más cuadros</button>
+      </div>
+      <div class="museum-grid" id="museum-container"></div>
+    </section>
+
+    <!-- 4. BANDA SONORA -->
+    <section id="musica">
+      <img src="sticker4.png" class="section-sticker" alt="" onerror="this.style.display='none'">
+      <div class="section-header">
+        <div>
+          <h2>🎵 Nuestra Banda Sonora</h2>
+          <p class="section-sub">Añade enlaces de Spotify o archivos de audio directamente desde tu móvil.</p>
+        </div>
+        <button class="btn btn-primary btn-sm" onclick="openSongModal()">+ Añadir canción</button>
+      </div>
+      <div class="songs-list" id="songs-container"></div>
+    </section>
+
+    <!-- 5. PLANES NAVIDAD MADRID (CON FOTO AL TACHAR) -->
+    <section id="planes">
+      <img src="sticker5.png" class="section-sticker" alt="" onerror="this.style.display='none'">
+      <div class="section-header">
+        <div>
+          <h2>🎄 Nuestros Planes de Navidad</h2>
+          <p class="section-sub">Tacha cada plan cuando lo hagamos y sube vuestra foto recuerdo del momento.</p>
+        </div>
+        <button class="btn btn-outline btn-sm" onclick="openPlanModal()">+ Nuevo plan</button>
+      </div>
+      <div class="plans-list" id="plans-container"></div>
+    </section>
+
+    <!-- 6. VALES (CON CONFIRMACIÓN Y FECHA) -->
+    <section id="vales">
+      <img src="sticker6.png" class="section-sticker" alt="" onerror="this.style.display='none'">
+      <div class="section-header">
+        <div>
+          <h2>🎟️ Tus 4 Vales Especiales</h2>
+          <p class="section-sub">Canjeables cuando tú quieras. Al usar uno quedará registrada la fecha.</p>
+        </div>
+      </div>
+      <div class="vouchers-grid" id="vouchers-container"></div>
+    </section>
+
+    <!-- 7. CUBITO DE HIELO -->
+    <section id="hielo">
+      <img src="sticker7.png" class="section-sticker" alt="" onerror="this.style.display='none'">
+      <div class="section-header">
+        <div>
+          <h2>🧊 Rompe el Cubito de Hielo</h2>
+          <p class="section-sub">Supera las 5 preguntas para romper el hielo y leer tu carta final.</p>
+        </div>
+      </div>
+      <div class="ice-box">
+        <div class="ice-visual" id="ice-cube">
+          🧊
+          <div class="ice-cracks" id="ice-cracks"></div>
+        </div>
+        <p id="ice-progress" style="font-size:0.85rem; font-weight:700; color:#235b7a; margin-bottom:8px;">Golpe 1 de 5</p>
+        <h3 id="ice-question" style="font-size:1.28rem; color:#103449;"></h3>
+        <div class="quiz-options" id="ice-options"></div>
+        <div class="ice-feedback" id="ice-feedback"></div>
+
+        <div class="final-letter" id="final-letter">
+          <h3 style="color:var(--primary-dark); margin-bottom:12px;">Feliz Navidad, mi amor ❤️</h3>
+          <p style="margin-bottom:12px;">Si has llegado hasta aquí es porque conoces nuestra historia mejor que nadie (incluso cuando intentas colar a Taylor Swift por encima de Bad Bunny 😉).</p>
+          <p style="margin-bottom:12px;">No sabes lo feliz que me hace poder compartir esta Navidad contigo. Desde aquel día en la piscina y nuestra noche del 13 de septiembre con Los Chunguitos, cada detalle tuyo —cada nota cuando cerraba el gym, cada risa y hasta tus perdones por todo— me ha ido enamorando un poco más.</p>
+          <p style="font-weight:700; color:var(--primary);">Gracias por ser mi compañera, por hacerme sentir tan querido y por todo lo que nos queda por vivir juntos. Te quiero muchísimo, Lidia. ❤️</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <img src="sticker8.png" class="footer-sticker" alt="" onerror="this.style.display='none'">
+    <div>Hecho con todo mi cariño para Lidia · Sincronizado en tiempo real ❤️</div>
+  </footer>
+
+  <!-- MODAL RECUERDOS -->
+  <div class="modal-backdrop" id="memory-modal">
+    <div class="modal-card">
+      <h3 id="memory-modal-title">Añadir recuerdo</h3>
+      <input type="hidden" id="mem-id">
+      <div class="form-group">
+        <label>📷 Elegir foto directamente de tu galería</label>
+        <div class="file-upload-box">
+          <input type="file" id="mem-file" accept="image/*" onchange="handleImageFile(this, 'mem-media', 'mem-preview')">
+          <img id="mem-preview" style="max-height:110px; margin:8px auto 0; border-radius:8px; display:none;">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>O nombre de archivo / enlace</label>
+        <input type="text" id="mem-media" placeholder="Se rellena solo al elegir foto de galería">
+      </div>
+      <div class="form-group">
+        <label>Título del momento</label>
+        <input type="text" id="mem-title" placeholder="Ej. Patinando sobre hielo">
+      </div>
+      <div class="form-group">
+        <label>Fecha</label>
+        <input type="text" id="mem-date" placeholder="Ej. Diciembre de 2026">
+      </div>
+      <div class="form-group">
+        <label>Descripción</label>
+        <textarea id="mem-desc" rows="3" placeholder="Cuenta qué pasó ese día..."></textarea>
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-outline btn-sm" onclick="closeModal('memory-modal')">Cancelar</button>
+        <button class="btn btn-primary btn-sm" onclick="saveMemory()">Guardar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL MUSEO -->
+  <div class="modal-backdrop" id="museum-modal">
+    <div class="modal-card">
+      <h3 id="museum-modal-title">Pintar nuevo cuadro</h3>
+      <input type="hidden" id="mus-id">
+      <div class="form-group">
+        <label>🖼️ Elegir foto de la nota desde tu móvil</label>
+        <div class="file-upload-box">
+          <input type="file" id="mus-file" accept="image/*" onchange="handleImageFile(this, 'mus-img', 'mus-preview')">
+          <img id="mus-preview" style="max-height:110px; margin:8px auto 0; border-radius:8px; display:none;">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>O nombre de archivo (ej. nota17.jpg)</label>
+        <input type="text" id="mus-img" placeholder="Se rellena solo al elegir foto">
+      </div>
+      <div class="form-group">
+        <label>Fecha de la nota</label>
+        <input type="text" id="mus-date" placeholder="Ej. Diciembre de 2026">
+      </div>
+      <div class="form-group">
+        <label>Título del cuadro</label>
+        <input type="text" id="mus-title" placeholder="Ej. Nota #17">
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-outline btn-sm" onclick="closeModal('museum-modal')">Cancelar</button>
+        <button class="btn btn-gold btn-sm" onclick="saveMuseum()">Guardar cuadro</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL CANCIONES -->
+  <div class="modal-backdrop" id="song-modal">
+    <div class="modal-card">
+      <h3 id="song-modal-title">Añadir canción nuestra</h3>
+      <input type="hidden" id="song-id">
+      <div class="form-group">
+        <label>Título de la canción</label>
+        <input type="text" id="song-title" placeholder="Ej. Nuestra canción">
+      </div>
+      <div class="form-group">
+        <label>Artista</label>
+        <input type="text" id="song-artist" placeholder="Ej. Bad Bunny">
+      </div>
+      <div class="form-group">
+        <label>Enlace de Spotify (recomendado) o nombre de MP3</label>
+        <input type="text" id="song-src" placeholder="https://open.spotify.com/track/... o te-cantare.mp3">
+      </div>
+      <div class="form-group">
+        <label>¿Por qué es nuestra?</label>
+        <input type="text" id="song-note" placeholder="Ej. La que bailamos juntos">
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-outline btn-sm" onclick="closeModal('song-modal')">Cancelar</button>
+        <button class="btn btn-primary btn-sm" onclick="saveSong()">Guardar canción</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL RAZONES -->
+  <div class="modal-backdrop" id="reason-modal">
+    <div class="modal-card">
+      <h3>Añadir nueva razón ❤️</h3>
+      <div class="form-group">
+        <label>Escribe una razón más por la que te quiero</label>
+        <input type="text" id="reason-input" placeholder="Ej. Porque contigo cualquier plan es el mejor">
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-outline btn-sm" onclick="closeModal('reason-modal')">Cancelar</button>
+        <button class="btn btn-primary btn-sm" onclick="saveReason()">Añadir razón</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL PLANES -->
+  <div class="modal-backdrop" id="plan-modal">
+    <div class="modal-card">
+      <h3 id="plan-modal-title">Nuevo plan juntos</h3>
+      <input type="hidden" id="plan-id">
+      <div class="form-group">
+        <label>¿Qué plan añadimos?</label>
+        <input type="text" id="plan-text" placeholder="Ej. Ir a ver las luces del centro">
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-outline btn-sm" onclick="closeModal('plan-modal')">Cancelar</button>
+        <button class="btn btn-primary btn-sm" onclick="savePlan()">Guardar plan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- LIGHTBOX -->
+  <div class="modal-backdrop" id="lightbox" onclick="closeModal('lightbox')">
+    <div class="modal-card" style="text-align:center;" onclick="event.stopPropagation()">
+      <img id="lightbox-img" src="" alt="Ampliada">
+      <p id="lightbox-caption" style="font-weight:600; color:var(--primary-dark); margin-bottom:12px;"></p>
+      <button class="btn btn-primary btn-sm" onclick="closeModal('lightbox')">Cerrar</button>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    // ANIMACIÓN ROMÁNTICA DE 2 SEGUNDOS AL ABRIR EL REGALO
+    window.openEnvelope = () => {
+      const screen = document.getElementById("envelope-screen");
+      const btn = document.getElementById("open-gift-btn");
+      if (screen.classList.contains("opening")) return;
+      btn.disabled = true;
+      screen.classList.add("opening");
+
+      const rect = btn.getBoundingClientRect();
+      const centerX = rect.left + rect.width / 2;
+      const centerY = rect.top + rect.height / 2;
+      const symbols = ["❤️", "✨", "💛", "❄️", "💫", "🤍"];
+
+      for (let i = 0; i < 24; i++) {
+        const p = document.createElement("span");
+        p.className = "burst-particle";
+        p.textContent = symbols[i % symbols.length];
+        const angle = (Math.PI * 2 * i) / 24 + (Math.random() - 0.5) * 0.4;
+        const dist = 90 + Math.random() * 190;
+        p.style.left = centerX + "px";
+        p.style.top = centerY + "px";
+        p.style.setProperty("--tx", Math.cos(angle) * dist + "px");
+        p.style.setProperty("--ty", (Math.sin(angle) * dist - 60) + "px");
+        p.style.setProperty("--rot", (Math.random() * 360 - 180) + "deg");
+        p.style.animationDelay = (Math.random() * 0.25) + "s";
+        document.body.appendChild(p);
+        setTimeout(() => p.remove(), 2100);
+      }
+
+      setTimeout(() => {
+        screen.style.display = "none";
+      }, 2100);
+    };
+
+    // NIEVE DECORATIVA
+    const snowLayer = document.getElementById("snow-layer");
+    for (let i = 0; i < 18; i++) {
+      const flake = document.createElement("div");
+      flake.className = "snowflake";
+      flake.textContent = i % 2 === 0 ? "❄" : "✦";
+      flake.style.left = Math.random() * 100 + "vw";
+      flake.style.animationDuration = (7 + Math.random() * 8) + "s";
+      flake.style.animationDelay = (Math.random() * 6) + "s";
+      snowLayer.appendChild(flake);
+    }
+
+    // TEMPORIZADOR EN VIVO DESDE 13 SEPTIEMBRE 2026 22:00
+    const startDate = new Date("2026-09-13T22:00:00");
+    function updateTimer() {
+      const now = new Date();
+      let diff = Math.max(0, Math.floor((now - startDate) / 1000));
+      const days = Math.floor(diff / 86400);
+      diff %= 86400;
+      const hours = Math.floor(diff / 3600);
+      diff %= 3600;
+      const mins = Math.floor(diff / 60);
+      const secs = diff % 60;
+      document.getElementById("t-days").textContent = days;
+      document.getElementById("t-hours").textContent = String(hours).padStart(2, "0");
+      document.getElementById("t-mins").textContent = String(mins).padStart(2, "0");
+      document.getElementById("t-secs").textContent = String(secs).padStart(2, "0");
+    }
+    updateTimer();
+    setInterval(updateTimer, 1000);
+
+    // FIREBASE
+    const firebaseConfig = {
+      apiKey: "AIzaSyAdg600j2DsgF9F6y04cRf5bxpfZGx20H8",
+      authDomain: "regalo-lidia.firebaseapp.com",
+      projectId: "regalo-lidia",
+      storageBucket: "regalo-lidia.firebasestorage.app",
+      messagingSenderId: "380220071004",
+      appId: "1:380220071004:web:d5824aaf7aafb438c59a99",
+      measurementId: "G-QX5G0V18SR"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    const docRef = doc(db, "regaloLidia", "estadoCompletoV2");
+
+    const baseReasons = [
+      "Por cómo me miras cuando crees que no me doy cuenta.",
+      "Por tu sonrisa capaz de arreglarme cualquier día.",
+      "Por las notas que me dejabas cuando me tocaba cerrar el gym.",
+      "Por lo atenta y detallista que eres conmigo.",
+      "Por nuestra noche del 13 de septiembre con Los Chunguitos.",
+      "Por cómo empezó todo aquel día en la piscina.",
+      "Por lo bien que lo pasamos sin importar el plan.",
+      "Por tu risa contagiosa.",
+      "Por cómo te preocupas por mí cada día.",
+      "Por nuestros abrazos que lo curan todo.",
+      "Por la paz que siento cuando estoy contigo.",
+      "Por cómo te emocionas con las pequeñas cosas.",
+      "Por ser tan tú, sin filtros ni postureo.",
+      "Por nuestras canciones en el coche.",
+      "Por lo mucho que me haces reír.",
+      "Por tu forma de cuidar a los que quieres.",
+      "Por cada beso tuyo.",
+      "Por cómo me apoyas en todo lo que hago.",
+      "Por hacer que el tiempo vuele cuando estamos juntos.",
+      "Por tus mensajes de buenos días y buenas noches.",
+      "Por lo guapa que estás siempre, recién levantada o arreglada.",
+      "Por tu paciencia infinita.",
+      "Por nuestras bromas internas que nadie más entiende.",
+      "Por lo fácil que es hablar contigo de cualquier cosa.",
+      "Por cómo me escuchas de verdad.",
+      "Por la ilusión que le pones a nuestros planes.",
+      "Por tu corazón enorme.",
+      "Por hacerme sentir el chico más afortunado.",
+      "Por cómo me coges de la mano.",
+      "Por tu olor que se queda en mi ropa.",
+      "Por cada recuerdo que ya hemos construido.",
+      "Por todas las ganas que tengo de cumplir planes contigo.",
+      "Por tu sentido del humor.",
+      "Por cómo me miras cuando nos reímos a carcajadas.",
+      "Por lo cariñosa que eres.",
+      "Por estar ahí en los días buenos y en los cansados.",
+      "Por tu forma de ver la vida.",
+      "Por lo especial que haces cada cita.",
+      "Por tu espontaneidad.",
+      "Por cómo me haces sentir en casa esté donde esté.",
+      "Por tu dulzura.",
+      "Por la complicidad que tenemos con solo mirarnos.",
+      "Por cada foto y vídeo nuestro.",
+      "Por cómo te brillan los ojos cuando estás feliz.",
+      "Por tu sinceridad.",
+      "Por no rendirte nunca.",
+      "Por inspirarme a ser mejor cada día.",
+      "Por lo bien que encajamos.",
+      "Por cada paseo juntos.",
+      "Por tu ternura.",
+      "Por cómo celebras mis logros como si fueran tuyos.",
+      "Por nuestras tardes sin prisa.",
+      "Por tu energía tan bonita.",
+      "Por cómo me calmas cuando estoy estresado.",
+      "Por tu lealtad.",
+      "Por ser mi persona favorita.",
+      "Por cada sorpresa que nos damos.",
+      "Por lo mucho que te echo de menos en cuanto te vas.",
+      "Por cómo me entiendes sin necesidad de hablar.",
+      "Por tu valentía.",
+      "Por cada plan improvisado.",
+      "Por lo bien que lo pasamos comiendo juntos.",
+      "Por tu sonrisa tímida.",
+      "Por cómo me haces sentir querido cada día.",
+      "Por tu forma de abrazar.",
+      "Por ser mi mejor amiga y mi novia a la vez.",
+      "Por cada momento en el gym.",
+      "Por lo mucho que valoro tu esfuerzo en todo.",
+      "Por tu alegría.",
+      "Por cómo iluminas cualquier sitio al que llegas.",
+      "Por nuestras conversaciones eternas.",
+      "Por tu sensibilidad.",
+      "Por cada vez que me haces sonreír mirando el móvil.",
+      "Por lo auténtica que eres.",
+      "Por cómo me miras antes de darme un beso.",
+      "Por nuestra historia tan bonita.",
+      "Por tu generosidad.",
+      "Por cada plan que nos queda por tachar.",
+      "Por lo bien que me conoces ya.",
+      "Por tu fuerza.",
+      "Por hacer que cada semana merezca la pena.",
+      "Por tus detalles escritos a mano que guardo como un tesoro.",
+      "Por tu risa cuando te hago cosquillas.",
+      "Por lo mucho que confío en ti.",
+      "Por cada instante contigo.",
+      "Por tu forma de querer tan bonita.",
+      "Por ser mi lugar seguro.",
+      "Por cómo me animas siempre.",
+      "Por nuestra conexión desde el primer día.",
+      "Por tu mirada.",
+      "Por lo feliz que soy a tu lado.",
+      "Por cada aventura que nos espera.",
+      "Por tu forma de ser tan única.",
+      "Por hacerme sentir especial.",
+      "Por todo lo que hemos vivido este año.",
+      "Por todo lo que vamos a vivir juntos.",
+      "Por ser mi mejor regalo esta Navidad.",
+      "Porque contigo todo es mejor.",
+      "Porque no me imagino esto con nadie más.",
+      "Simplemente porque te quiero con locura, Lidia."
+    ];
+
+    const defaultData = {
+      memories: [
+        { id: "m1", title: "Final del Mundial 2026", date: "19 de julio de 2026", media: "mundial2026.mp4", desc: "Viviendo la final juntos y sumando momentos inolvidables." },
+        { id: "m2", title: "Nuestro primer beso", date: "11 de septiembre de 2026", media: "primer-beso.jpg", desc: "El instante en el que todo cambió para siempre." },
+        { id: "m3", title: "Los Chunguitos y fuegos artificiales", date: "13 de septiembre de 2026", media: "13-septiembre.jpg", desc: "Una noche mágica donde empezó nuestra historia." },
+        { id: "m4", title: "Nuestra primera cita oficial", date: "27 de septiembre de 2026", media: "primera-cita.jpg", desc: "Nervios, risas y ganas de que no acabara nunca." },
+        { id: "m5", title: "Tu cumpleaños", date: "8 de octubre de 2026", media: "cumple-lidia.jpg", desc: "Celebrando tu día como te mereces." }
+      ],
+      reasons: [...baseReasons],
+      museum: [
+        { id: "n1", date: "26 de octubre de 2026", title: "Nota #1", img: "nota1.jpg" },
+        { id: "n2", date: "27 de octubre de 2026", title: "Nota #2", img: "nota2.jpg" },
+        { id: "n3", date: "29 de octubre de 2026", title: "Nota #3", img: "nota3.jpg" },
+        { id: "n4", date: "5 de noviembre de 2026", title: "Nota #4", img: "nota4.jpg" },
+        { id: "n5", date: "9 de noviembre de 2026", title: "Nota #5", img: "nota5.jpg" },
+        { id: "n6", date: "10 de noviembre de 2026", title: "Nota #6", img: "nota6.jpg" },
+        { id: "n7", date: "16 de noviembre de 2026", title: "Nota #7", img: "nota7.jpg" },
+        { id: "n8", date: "17 de noviembre de 2026", title: "Nota #8", img: "nota8.jpg" },
+        { id: "n9", date: "19 de noviembre de 2026", title: "Nota #9", img: "nota9.jpg" },
+        { id: "n10", date: "23 de noviembre de 2026", title: "Nota #10", img: "nota10.jpg" },
+        { id: "n11", date: "24 de noviembre de 2026", title: "Nota #11", img: "nota11.jpg" },
+        { id: "n12", date: "26 de noviembre de 2026", title: "Nota #12", img: "nota12.jpg" },
+        { id: "n13", date: "30 de noviembre de 2026", title: "Nota #13", img: "nota13.jpg" },
+        { id: "n14", date: "1 de diciembre de 2026", title: "Nota #14", img: "nota14.jpg" },
+        { id: "n15", date: "Diciembre de 2026", title: "Nota #15", img: "nota15.jpg" },
+        { id: "n16", date: "Diciembre de 2026", title: "Nota #16", img: "nota16.jpg" }
+      ],
+      songs: [
+        { id: "s1", title: "Baile Inolvidable", artist: "Bad Bunny", type: "mp3", src: "baile-inolvidable.mp3", note: "Nuestro temazo por excelencia." },
+        { id: "s2", title: "Superestrella", artist: "Aitana", type: "mp3", src: "superestrella.mp3", note: "Porque brillas allá donde vas." },
+        { id: "s3", title: "Te Cantaré", artist: "Serko y Dilas", type: "mp3", src: "te-cantare.mp3", note: "De las que se quedan grabadas." }
+      ],
+      plans: [
+        { id: "p1", text: "Ver las luces de Navidad por el centro de Madrid ✨", done: false, photo: "" },
+        { id: "p2", text: "Visitar el mercadillo de Nuevos Ministerios y Cortylandia 🎄", done: false, photo: "" },
+        { id: "p3", text: "Tomar chocolate con churros en Vallecas ☕", done: false, photo: "" },
+        { id: "p4", text: "Patinar sobre hielo (con pingüino incluido 🐧⛸️)", done: false, photo: "" },
+        { id: "p5", text: "Ir a un buffet italiano a ponernos las botas 🍝", done: false, photo: "" },
+        { id: "p6", text: "Noche de tacos y sushi juntos 🌮🍣", done: false, photo: "" },
+        { id: "p7", text: "Ver las auroras boreales en Madrid 🌌", done: false, photo: "" }
+      ],
+      vouchers: [
+        { id: "v1", title: "Vale por una cena donde tú elijas 🍝", desc: "Sin discutir ni un segundo, tú mandas.", redeemed: false, redeemedDate: "" },
+        { id: "v2", title: "Vale por un masaje relajante sin prisa 💆‍♀️", desc: "Después de entrenar o cuando te apetezca.", redeemed: false, redeemedDate: "" },
+        { id: "v3", title: "Vale por una tarde de manta, peli y chuches 🎬", desc: "Tú eliges la película sin quejas.", redeemed: false, redeemedDate: "" },
+        { id: "v4", title: "Vale por un día entero de planes 100% tuyos ❤️", desc: "Tú organizas el horario de principio a fin.", redeemed: false, redeemedDate: "" }
+      ]
+    };
+
+    let state = structuredClone(defaultData);
+    let flippedReasons = new Set();
+
+    async function syncToCloud() {
+      try {
+        await setDoc(docRef, state);
+      } catch (e) {
+        alert("No se pudo guardar en la nube (comprueba tu conexión o el tamaño de la foto).");
+        console.error(e);
+      }
+    }
+
+    onSnapshot(docRef, async (snap) => {
+      const badge = document.getElementById("sync-status");
+      if (snap.exists()) {
+        state = { ...structuredClone(defaultData), ...snap.data() };
+        badge.textContent = "🟢 Sincronizado en ambos móviles";
+        renderAll();
+      } else {
+        await setDoc(docRef, state);
+        badge.textContent = "🟢 Sincronizado en ambos móviles";
+        renderAll();
+      }
+    }, () => {
+      document.getElementById("sync-status").textContent = "🟡 Modo local activo";
+      renderAll();
+    });
+
+    function compressImageFile(file, callback) {
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement("canvas");
+          const maxDim = 850;
+          let w = img.width;
+          let h = img.height;
+          if (w > maxDim || h > maxDim) {
+            if (w > h) { h = Math.round((h * maxDim) / w); w = maxDim; }
+            else { w = Math.round((w * maxDim) / h); h = maxDim; }
+          }
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0, w, h);
+          callback(canvas.toDataURL("image/jpeg", 0.7));
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    window.handleImageFile = (input, targetInputId, previewId) => {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      compressImageFile(file, (dataUrl) => {
+        document.getElementById(targetInputId).value = dataUrl;
+        const prev = document.getElementById(previewId);
+        prev.src = dataUrl;
+        prev.style.display = "block";
+      });
+    };
+
+    function renderAll() {
+      renderMemories();
+      renderReasons();
+      renderMuseum();
+      renderSongs();
+      renderPlans();
+      renderVouchers();
+    }
+
+    function renderMemories() {
+      const container = document.getElementById("memories-container");
+      container.innerHTML = state.memories.map(m => {
+        const isVideo = /\.(mp4|webm|mov)(\?.*)?$/i.test(m.media || "") || (m.media || "").startsWith("data:video");
+        const mediaHtml = isVideo
+          ? `<video src="${m.media}" controls playsinline preload="metadata"></video>`
+          : `<img src="${m.media}" alt="${m.title}" onerror="this.style.display='none';">`;
+        return `
+          <div class="polaroid">
+            <div class="card-actions">
+              <button class="icon-btn" onclick="editMemory('${m.id}')" title="Editar">✏️</button>
+              <button class="icon-btn" onclick="deleteMemory('${m.id}')" title="Eliminar">🗑️</button>
+            </div>
+            <div class="polaroid-media">${mediaHtml}</div>
+            <span class="polaroid-date">${m.date}</span>
+            <h3>${m.title}</h3>
+            <p>${m.desc}</p>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderReasons() {
+      const container = document.getElementById("reasons-container");
+      container.innerHTML = state.reasons.map((txt, idx) => {
+        const isFlipped = flippedReasons.has(idx);
+        return `
+          <div class="reason-card ${isFlipped ? 'flipped' : ''}" onclick="toggleReason(${idx})">
+            <div class="reason-num">#${idx + 1}</div>
+            ${isFlipped ? `<div class="reason-text">${txt}</div>` : `<div style="font-size:0.75rem; color:var(--text-muted); margin-top:4px;">Toca para abrir</div>`}
+          </div>
+        `;
+      }).join("");
+    }
+
+    window.toggleReason = (idx) => {
+      if (flippedReasons.has(idx)) flippedReasons.delete(idx);
+      else flippedReasons.add(idx);
+      renderReasons();
+    };
+
+    window.revealRandomReason = () => {
+      const idx = Math.floor(Math.random() * state.reasons.length);
+      flippedReasons.add(idx);
+      renderReasons();
+      const cards = document.querySelectorAll(".reason-card");
+      if (cards[idx]) cards[idx].scrollIntoView({ behavior: "smooth", block: "nearest" });
+    };
+
+    function renderMuseum() {
+      const container = document.getElementById("museum-container");
+      container.innerHTML = state.museum.map(item => `
+        <div class="museum-frame">
+          <div class="card-actions">
+            <button class="icon-btn" onclick="editMuseum('${item.id}')" title="Editar">✏️</button>
+            <button class="icon-btn" onclick="deleteMuseum('${item.id}')" title="Eliminar">🗑️</button>
+          </div>
+          <div class="museum-inner">
+            <div class="museum-img-box" onclick="openLightbox('${item.img}', '${item.date} — ${item.title}')">
+              <img src="${item.img}" alt="${item.title}" onerror="this.style.display='none';">
+            </div>
+            <div class="museum-plaque">
+              <span class="date">${item.date}</span>
+              <div class="note-title">${item.title}</div>
+            </div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function formatSpotifyEmbed(url) {
+      const match = url.match(/open\.spotify\.com\/(track|album|playlist)\/([a-zA-Z0-9]+)/);
+      if (match) {
+        return `<iframe class="spotify-embed" src="https://open.spotify.com/embed/${match[1]}/${match[2]}?utm_source=generator" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>`;
+      }
+      return `<a href="${url}" target="_blank" class="btn btn-outline btn-sm">Abrir en Spotify ↗</a>`;
+    }
+
+    window.handleAudioFallback = (el, origSrc) => {
+      if (!el.dataset.triedAlt && origSrc === "te-cantare.mp3") {
+        el.dataset.triedAlt = "1";
+        el.src = "Te-cantare.mp3";
+        el.load();
+      } else {
+        const warn = el.nextElementSibling;
+        if (warn) warn.style.display = "block";
+      }
+    };
+
+    function renderSongs() {
+      const container = document.getElementById("songs-container");
+      container.innerHTML = state.songs.map(s => {
+        const isSpotify = s.type === "spotify" || (s.src || "").includes("spotify.com");
+        const playerHtml = isSpotify
+          ? formatSpotifyEmbed(s.src)
+          : `<audio controls preload="metadata" src="${s.src}" onerror="handleAudioFallback(this, '${s.src}')"></audio>
+             <div class="audio-warning">⚠️ Revisa el nombre del archivo o pega el enlace de Spotify pulsando ✏️.</div>`;
+        return `
+          <div class="song-card">
+            <div class="card-actions">
+              <button class="icon-btn" onclick="editSong('${s.id}')" title="Editar">✏️</button>
+              <button class="icon-btn" onclick="deleteSong('${s.id}')" title="Eliminar">🗑️</button>
+            </div>
+            <div>
+              <h3>${s.title}</h3>
+              <div class="song-artist">${s.artist}</div>
+            </div>
+            <p class="song-note">${s.note || ""}</p>
+            ${playerHtml}
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderPlans() {
+      const container = document.getElementById("plans-container");
+      container.innerHTML = state.plans.map(p => {
+        const photoSection = p.done ? `
+          <div class="plan-photo-bar">
+            ${p.photo ? `<img src="${p.photo}" class="plan-thumb" alt="Foto del plan" onclick="openLightbox('${p.photo}', '${p.text.replace(/'/g, "\\'")}')">` : ""}
+            <label class="btn btn-gold btn-sm" style="cursor:pointer;">
+              📷 ${p.photo ? "Cambiar foto" : "Añadir foto del plan"}
+              <input type="file" accept="image/*" style="display:none;" onchange="uploadPlanPhoto('${p.id}', this)">
+            </label>
+          </div>
+        ` : "";
+        return `
+          <div class="plan-item ${p.done ? 'done' : ''}">
+            <div class="plan-top-row">
+              <label class="plan-left">
+                <input type="checkbox" class="plan-check" ${p.done ? 'checked' : ''} onchange="togglePlan('${p.id}')">
+                <span class="plan-text">${p.text}</span>
+              </label>
+              <div style="display:flex; gap:6px;">
+                <button class="icon-btn" onclick="editPlan('${p.id}')">✏️</button>
+                <button class="icon-btn" onclick="deletePlan('${p.id}')">🗑️</button>
+              </div>
+            </div>
+            ${photoSection}
+          </div>
+        `;
+      }).join("");
+    }
+
+    window.uploadPlanPhoto = (id, input) => {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      compressImageFile(file, async (dataUrl) => {
+        const p = state.plans.find(x => x.id === id);
+        if (p) {
+          p.photo = dataUrl;
+          renderPlans();
+          await syncToCloud();
+        }
+      });
+    };
+
+    function renderVouchers() {
+      const container = document.getElementById("vouchers-container");
+      container.innerHTML = state.vouchers.map(v => `
+        <div class="voucher ${v.redeemed ? 'redeemed' : ''}">
+          <div>
+            <h3>${v.title}</h3>
+            <p>${v.desc}</p>
+          </div>
+          <div>
+            ${v.redeemed && v.redeemedDate ? `<div class="voucher-redeemed-tag">✅ Canjeado el ${v.redeemedDate}</div>` : ""}
+            <button class="btn ${v.redeemed ? 'btn-outline' : 'btn-primary'} btn-sm" onclick="toggleVoucher('${v.id}')">
+              ${v.redeemed ? 'Restaurar vale' : 'Canjear vale'}
+            </button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    // CONTROLES GENERALES
+    window.closeModal = (id) => document.getElementById(id).classList.remove("open");
+    window.openLightbox = (src, caption) => {
+      document.getElementById("lightbox-img").src = src;
+      document.getElementById("lightbox-caption").textContent = caption;
+      document.getElementById("lightbox").classList.add("open");
+    };
+
+    // CRUD RECUERDOS
+    window.openMemoryModal = () => {
+      document.getElementById("memory-modal-title").textContent = "Añadir recuerdo";
+      document.getElementById("mem-id").value = "";
+      document.getElementById("mem-title").value = "";
+      document.getElementById("mem-date").value = "";
+      document.getElementById("mem-media").value = "";
+      document.getElementById("mem-desc").value = "";
+      document.getElementById("mem-file").value = "";
+      document.getElementById("mem-preview").style.display = "none";
+      document.getElementById("memory-modal").classList.add("open");
+    };
+    window.editMemory = (id) => {
+      const m = state.memories.find(x => x.id === id);
+      if (!m) return;
+      document.getElementById("memory-modal-title").textContent = "Editar recuerdo";
+      document.getElementById("mem-id").value = m.id;
+      document.getElementById("mem-title").value = m.title;
+      document.getElementById("mem-date").value = m.date;
+      document.getElementById("mem-media").value = m.media;
+      document.getElementById("mem-desc").value = m.desc;
+      document.getElementById("mem-preview").style.display = "none";
+      document.getElementById("memory-modal").classList.add("open");
+    };
+    window.saveMemory = async () => {
+      const id = document.getElementById("mem-id").value;
+      const item = {
+        id: id || "m" + Date.now(),
+        title: document.getElementById("mem-title").value.trim() || "Nuevo recuerdo",
+        date: document.getElementById("mem-date").value.trim() || "Diciembre de 2026",
+        media: document.getElementById("mem-media").value.trim(),
+        desc: document.getElementById("mem-desc").value.trim()
+      };
+      if (id) {
+        const idx = state.memories.findIndex(x => x.id === id);
+        if (idx > -1) state.memories[idx] = item;
+      } else {
+        state.memories.push(item);
+      }
+      closeModal("memory-modal");
+      renderMemories();
+      await syncToCloud();
+    };
+    window.deleteMemory = async (id) => {
+      if (!confirm("¿Eliminar este recuerdo?")) return;
+      state.memories = state.memories.filter(x => x.id !== id);
+      renderMemories();
+      await syncToCloud();
+    };
+
+    // CRUD RAZONES
+    window.openReasonModal = () => {
+      document.getElementById("reason-input").value = "";
+      document.getElementById("reason-modal").classList.add("open");
+    };
+    window.saveReason = async () => {
+      const txt = document.getElementById("reason-input").value.trim();
+      if (!txt) return;
+      state.reasons.push(txt);
+      closeModal("reason-modal");
+      renderReasons();
+      await syncToCloud();
+    };
+
+    // CRUD MUSEO
+    window.openMuseumModal = () => {
+      document.getElementById("museum-modal-title").textContent = "Pintar nuevo cuadro";
+      document.getElementById("mus-id").value = "";
+      document.getElementById("mus-date").value = "";
+      document.getElementById("mus-title").value = "";
+      document.getElementById("mus-img").value = "";
+      document.getElementById("mus-file").value = "";
+      document.getElementById("mus-preview").style.display = "none";
+      document.getElementById("museum-modal").classList.add("open");
+    };
+    window.editMuseum = (id) => {
+      const m = state.museum.find(x => x.id === id);
+      if (!m) return;
+      document.getElementById("museum-modal-title").textContent = "Editar cuadro";
+      document.getElementById("mus-id").value = m.id;
+      document.getElementById("mus-date").value = m.date;
+      document.getElementById("mus-title").value = m.title;
+      document.getElementById("mus-img").value = m.img;
+      document.getElementById("mus-preview").style.display = "none";
+      document.getElementById("museum-modal").classList.add("open");
+    };
+    window.saveMuseum = async () => {
+      const id = document.getElementById("mus-id").value;
+      const item = {
+        id: id || "n" + Date.now(),
+        date: document.getElementById("mus-date").value.trim() || "Diciembre de 2026",
+        title: document.getElementById("mus-title").value.trim() || "Nota especial",
+        img: document.getElementById("mus-img").value.trim()
+      };
+      if (id) {
+        const idx = state.museum.findIndex(x => x.id === id);
+        if (idx > -1) state.museum[idx] = item;
+      } else {
+        state.museum.push(item);
+      }
+      closeModal("museum-modal");
+      renderMuseum();
+      await syncToCloud();
+    };
+    window.deleteMuseum = async (id) => {
+      if (!confirm("¿Eliminar este cuadro?")) return;
+      state.museum = state.museum.filter(x => x.id !== id);
+      renderMuseum();
+      await syncToCloud();
+    };
+
+    // CRUD CANCIONES
+    window.openSongModal = () => {
+      document.getElementById("song-modal-title").textContent = "Añadir canción nuestra";
+      document.getElementById("song-id").value = "";
+      document.getElementById("song-title").value = "";
+      document.getElementById("song-artist").value = "";
+      document.getElementById("song-src").value = "";
+      document.getElementById("song-note").value = "";
+      document.getElementById("song-modal").classList.add("open");
+    };
+    window.editSong = (id) => {
+      const s = state.songs.find(x => x.id === id);
+      if (!s) return;
+      document.getElementById("song-modal-title").textContent = "Editar canción";
+      document.getElementById("song-id").value = s.id;
+      document.getElementById("song-title").value = s.title;
+      document.getElementById("song-artist").value = s.artist;
+      document.getElementById("song-src").value = s.src;
+      document.getElementById("song-note").value = s.note || "";
+      document.getElementById("song-modal").classList.add("open");
+    };
+    window.saveSong = async () => {
+      const id = document.getElementById("song-id").value;
+      const srcVal = document.getElementById("song-src").value.trim();
+      const autoType = srcVal.includes("spotify.com") ? "spotify" : "mp3";
+      const item = {
+        id: id || "s" + Date.now(),
+        title: document.getElementById("song-title").value.trim() || "Canción nuestra",
+        artist: document.getElementById("song-artist").value.trim() || "Nosotros",
+        type: autoType,
+        src: srcVal,
+        note: document.getElementById("song-note").value.trim()
+      };
+      if (id) {
+        const idx = state.songs.findIndex(x => x.id === id);
+        if (idx > -1) state.songs[idx] = item;
+      } else {
+        state.songs.push(item);
+      }
+      closeModal("song-modal");
+      renderSongs();
+      await syncToCloud();
+    };
+    window.deleteSong = async (id) => {
+      if (!confirm("¿Eliminar esta canción?")) return;
+      state.songs = state.songs.filter(x => x.id !== id);
+      renderSongs();
+      await syncToCloud();
+    };
+
+    // PLANES Y VALES
+    window.openPlanModal = () => {
+      document.getElementById("plan-modal-title").textContent = "Nuevo plan juntos";
+      document.getElementById("plan-id").value = "";
+      document.getElementById("plan-text").value = "";
+      document.getElementById("plan-modal").classList.add("open");
+    };
+    window.editPlan = (id) => {
+      const p = state.plans.find(x => x.id === id);
+      if (!p) return;
+      document.getElementById("plan-modal-title").textContent = "Editar plan";
+      document.getElementById("plan-id").value = p.id;
+      document.getElementById("plan-text").value = p.text;
+      document.getElementById("plan-modal").classList.add("open");
+    };
+    window.savePlan = async () => {
+      const id = document.getElementById("plan-id").value;
+      const text = document.getElementById("plan-text").value.trim();
+      if (!text) return;
+      if (id) {
+        const idx = state.plans.findIndex(x => x.id === id);
+        if (idx > -1) state.plans[idx].text = text;
+      } else {
+        state.plans.push({ id: "p" + Date.now(), text, done: false, photo: "" });
+      }
+      closeModal("plan-modal");
+      renderPlans();
+      await syncToCloud();
+    };
+    window.togglePlan = async (id) => {
+      const p = state.plans.find(x => x.id === id);
+      if (p) p.done = !p.done;
+      renderPlans();
+      await syncToCloud();
+    };
+    window.deletePlan = async (id) => {
+      state.plans = state.plans.filter(x => x.id !== id);
+      renderPlans();
+      await syncToCloud();
+    };
+    window.toggleVoucher = async (id) => {
+      const v = state.vouchers.find(x => x.id === id);
+      if (!v) return;
+      if (!v.redeemed) {
+        if (!confirm("¿Estás segura de que quieres utilizar este vale ahora? Quedará registrada la fecha de hoy.")) return;
+        v.redeemed = true;
+        const now = new Date();
+        v.redeemedDate = now.toLocaleDateString("es-ES", { day: "2-digit", month: "long", year: "numeric" }) +
+                         " a las " + now.toLocaleTimeString("es-ES", { hour: "2-digit", minute: "2-digit" });
+      } else {
+        if (!confirm("¿Quieres volver a dejar este vale disponible?")) return;
+        v.redeemed = false;
+        v.redeemedDate = "";
+      }
+      renderVouchers();
+      await syncToCloud();
+    };
+
+    // CUBITO DE HIELO
+    const quizData = [
+      {
+        q: "¿Qué día me empezaste a gustar?",
+        options: ["En la biblioteca", "La piscina", "En el supermercado"],
+        correct: 1
+      },
+      {
+        q: "¿A quién vimos juntos en concierto el 13 de septiembre?",
+        options: ["Los Chunguitos", "Coldplay", "Melendi"],
+        correct: 0
+      },
+      {
+        q: "¿Qué es lo que a veces 'no soporto' de ti?",
+        options: ["Que llegues tarde", "Que seas tan agradecida y pidiendo perdón todo el rato", "Que no te guste el chocolate"],
+        correct: 1
+      },
+      {
+        q: "¿En qué te echo más de menos?",
+        options: ["Solo los domingos", "Cuando voy al gym", "En todo"],
+        correct: 2
+      },
+      {
+        q: "¿Cuál es nuestro cantante favorito?",
+        options: ["Taylor Swift", "Bad Bunny", "Manuela"],
+        correct: 1,
+        isMusicJoke: true
+      }
+    ];
+
+    let currentStep = 0;
+    let taylorClicks = 0;
+    const crackIcons = ["", "⚡", "💥", "✨", "💧"];
+
+    function renderQuiz() {
+      const qObj = quizData[currentStep];
+      document.getElementById("ice-progress").textContent = `Golpe ${currentStep + 1} de ${quizData.length}`;
+      document.getElementById("ice-question").textContent = qObj.q;
+      document.getElementById("ice-feedback").textContent = "";
+      document.getElementById("ice-options").innerHTML = qObj.options.map((opt, idx) =>
+        `<button class="quiz-btn" onclick="answerQuiz(${idx})">${opt}</button>`
+      ).join("");
+    }
+
+    window.answerQuiz = (idx) => {
+      const qObj = quizData[currentStep];
+      const feedback = document.getElementById("ice-feedback");
+
+      if (qObj.isMusicJoke) {
+        if (idx === 0) {
+          taylorClicks++;
+          if (taylorClicks === 1) {
+            feedback.textContent = "❌ Error 404: gusto musical no encontrado... ¡intenta otra vez! 😉";
+            return;
+          } else if (taylorClicks === 2) {
+            feedback.textContent = "❌ ¿En serio otra vez? Que te veo venir, Lidia... dale al bueno 👀";
+            return;
+          } else {
+            feedback.textContent = "Vale, lo que tú digas... 🙄❤️ (¡Hielo roto!)";
+            advanceIce(true);
+            return;
+          }
+        } else if (idx === 2) {
+          feedback.textContent = "❌ Manuela tiene temazos, no te lo niego, pero no es nuestro número uno...";
+          return;
+        }
+      }
+
+      if (idx === qObj.correct) {
+        feedback.textContent = "¡Correcto! 💥";
+        advanceIce(false);
+      } else {
+        feedback.textContent = "❌ Casi... ¡prueba otra vez!";
+      }
+    };
+
+    function advanceIce(delayed) {
+      const cube = document.getElementById("ice-cube");
+      cube.classList.remove("shake");
+      void cube.offsetWidth;
+      cube.classList.add("shake");
+
+      setTimeout(() => {
+        currentStep++;
+        if (currentStep < quizData.length) {
+          document.getElementById("ice-cracks").textContent = crackIcons[currentStep] || "💥";
+          renderQuiz();
+        } else {
+          cube.innerHTML = "❤️";
+          document.getElementById("ice-progress").textContent = "¡Cubito roto por completo!";
+          document.getElementById("ice-question").textContent = "¡Lo conseguiste!";
+          document.getElementById("ice-options").innerHTML = "";
+          document.getElementById("final-letter").classList.add("unlocked");
+        }
+      }, delayed ? 1100 : 500);
+    }
+
+    renderQuiz();
+    renderAll();
+  </script>
+</body>
+</html>
