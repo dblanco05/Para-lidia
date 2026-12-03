@@ -7,6 +7,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Leaflet CSS para el Mapa Interactivo -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
   <style>
     :root {
       --bg-cream: #fbf6ef;
@@ -68,8 +70,7 @@
       padding: 20px;
       perspective: 1200px;
       transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1) 1.25s,
-                  visibility 0.85s ease 1.25s,
-                  backdrop-filter 0.85s ease 1.25s;
+                  visibility 0.85s ease 1.25s;
     }
     #envelope-screen.opening {
       opacity: 0;
@@ -124,9 +125,7 @@
       z-index: 3;
       transition: opacity 0.9s ease 0.35s;
     }
-    #envelope-screen.opening .envelope-glow {
-      opacity: 1;
-    }
+    #envelope-screen.opening .envelope-glow { opacity: 1; }
     .envelope-sticker {
       position: absolute;
       bottom: 10px;
@@ -165,13 +164,10 @@
       z-index: 4;
       transition: transform 1s cubic-bezier(0.22, 1, 0.36, 1) 0.35s, opacity 0.8s ease 0.9s;
     }
-    #envelope-screen.opening .envelope-content {
-      transform: translateY(-14px);
-    }
+    #envelope-screen.opening .envelope-content { transform: translateY(-14px); }
     .envelope-wrapper h1 { color: var(--primary-dark); font-size: 2.05rem; margin-bottom: 10px; }
     .envelope-wrapper p { color: var(--text-muted); font-size: 0.96rem; margin-bottom: 24px; }
 
-    /* PARTÍCULAS ROMÁNTICAS AL ABRIR EL SOBRE */
     .burst-particle {
       position: fixed;
       pointer-events: none;
@@ -320,13 +316,13 @@
     nav.sticky-nav {
       position: sticky;
       top: 10px;
-      z-index: 100;
-      max-width: 960px;
+      z-index: 500;
+      max-width: 1040px;
       margin: 10px auto 26px;
       padding: 0 12px;
     }
     .nav-pill {
-      background: rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.94);
       backdrop-filter: blur(12px);
       border: 1px solid rgba(198, 150, 75, 0.38);
       border-radius: 999px;
@@ -341,9 +337,9 @@
     .nav-pill a {
       text-decoration: none;
       color: var(--text-main);
-      font-size: 0.84rem;
+      font-size: 0.83rem;
       font-weight: 600;
-      padding: 8px 14px;
+      padding: 8px 13px;
       border-radius: 999px;
       white-space: nowrap;
       transition: 0.2s;
@@ -391,6 +387,344 @@
     }
     .section-header h2 { font-size: 1.7rem; color: var(--primary-dark); }
     .section-sub { color: var(--text-muted); font-size: 0.9rem; margin-top: 2px; }
+
+    /* =========================================================
+       1. ÁLBUM DE CROMOS INTERACTIVO CON PASO DE HOJA 3D
+       ========================================================= */
+    .album-stage {
+      perspective: 1600px;
+      max-width: 780px;
+      margin: 0 auto;
+    }
+    /* Portada cerrada en relieve */
+    .album-cover {
+      background: linear-gradient(145deg, #6e1423 0%, #3d0811 100%);
+      border: 3px solid var(--gold);
+      border-radius: 12px 26px 26px 12px;
+      padding: 44px 26px;
+      text-align: center;
+      color: #fdf6ea;
+      cursor: pointer;
+      position: relative;
+      box-shadow: -10px 0 0 #2b050b, 0 24px 50px rgba(45, 7, 13, 0.35), inset 0 0 0 8px rgba(198, 150, 75, 0.22);
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease;
+      max-width: 460px;
+      margin: 0 auto;
+    }
+    .album-cover:hover {
+      transform: translateY(-6px) rotateY(-6deg);
+      box-shadow: -12px 6px 0 #2b050b, 0 30px 60px rgba(45, 7, 13, 0.42), inset 0 0 0 8px rgba(198, 150, 75, 0.35);
+    }
+    .album-spine {
+      position: absolute;
+      left: 14px;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background: rgba(198, 150, 75, 0.45);
+    }
+    .album-emblem {
+      width: 92px;
+      height: 92px;
+      margin: 0 auto 18px;
+      border-radius: 50%;
+      border: 2px solid var(--gold);
+      background: radial-gradient(circle, rgba(198,150,75,0.28), transparent 70%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--gold-light);
+    }
+    .album-cover h3 {
+      font-size: 2rem;
+      color: var(--gold-light);
+      margin-bottom: 8px;
+    }
+    .album-cover p {
+      font-size: 0.92rem;
+      color: rgba(253, 246, 234, 0.85);
+      margin-bottom: 22px;
+    }
+
+    /* Interior del álbum abierto */
+    .album-open-view {
+      display: none;
+      animation: openBookAnim 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .album-open-view.active { display: block; }
+    @keyframes openBookAnim {
+      from { opacity: 0; transform: scale(0.94) rotateY(-12deg); }
+      to { opacity: 1; transform: scale(1) rotateY(0deg); }
+    }
+
+    .album-sheet {
+      background: linear-gradient(90deg, #f3e8d8 0%, #fffdf9 6%, #fffdf9 94%, #f3e8d8 100%);
+      border: 2px solid #dfc7a2;
+      border-radius: 20px;
+      padding: 24px 20px;
+      box-shadow: 0 18px 42px rgba(42, 28, 30, 0.12), inset 0 0 30px rgba(198, 150, 75, 0.08);
+      transform-origin: left center;
+      transition: transform 0.55s cubic-bezier(0.34, 1.26, 0.64, 1), opacity 0.45s ease;
+    }
+    .album-sheet.turning-next {
+      animation: pageTurnNext 0.55s ease;
+    }
+    .album-sheet.turning-prev {
+      animation: pageTurnPrev 0.55s ease;
+    }
+    @keyframes pageTurnNext {
+      0% { transform: rotateY(0deg); opacity: 1; }
+      45% { transform: rotateY(-22deg) scale(0.97); opacity: 0.35; }
+      100% { transform: rotateY(0deg); opacity: 1; }
+    }
+    @keyframes pageTurnPrev {
+      0% { transform: rotateY(0deg); opacity: 1; }
+      45% { transform: rotateY(22deg) scale(0.97); opacity: 0.35; }
+      100% { transform: rotateY(0deg); opacity: 1; }
+    }
+
+    .sheet-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+      padding-bottom: 10px;
+      border-bottom: 1.5px dashed #dec59c;
+    }
+    .sheet-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+      color: var(--primary-dark);
+      font-weight: 700;
+    }
+    .sheet-page-num {
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    .stickers-slots-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+    @media (min-width: 640px) {
+      .stickers-slots-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .sticker-slot {
+      background: #f9f2e7;
+      border: 2px dashed #cbb086;
+      border-radius: 14px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      position: relative;
+      min-height: 215px;
+      justify-content: space-between;
+      transition: transform 0.25s ease;
+    }
+    .sticker-slot.filled {
+      background: #fff;
+      border: 2px solid #e3cfa9;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.07);
+      transform: rotate(var(--tilt, 0deg));
+    }
+    .sticker-slot.filled:hover {
+      transform: scale(1.04) rotate(0deg);
+      z-index: 5;
+    }
+    /* Cromo dorado holográfico especial */
+    .sticker-slot.holo {
+      border: 2.5px solid var(--gold);
+      background: linear-gradient(135deg, #fffdf7 0%, #f9eccf 50%, #fffdf7 100%);
+      box-shadow: 0 10px 24px rgba(198, 150, 75, 0.28);
+    }
+    .sticker-slot.holo::after {
+      content: "✨ ESPECIAL";
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      background: linear-gradient(135deg, #d1a256, #9b6c22);
+      color: #fff;
+      font-size: 0.62rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      letter-spacing: 0.5px;
+    }
+    .sticker-num-badge {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 0.85rem;
+      color: #9e7d4b;
+      margin-bottom: 4px;
+    }
+    .sticker-photo-box {
+      width: 100%;
+      aspect-ratio: 1/1;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #efe5d5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .sticker-photo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      animation: slapSticker 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes slapSticker {
+      0% { transform: scale(1.35) rotate(-8deg); opacity: 0; }
+      100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    }
+    .sticker-caption {
+      font-size: 0.79rem;
+      font-weight: 600;
+      color: var(--primary-dark);
+      margin-top: 7px;
+      line-height: 1.25;
+    }
+
+    .album-nav-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    /* =========================================================
+       2. CÁPSULA DEL TIEMPO (CARTAS CON FECHA DE APERTURA)
+       ========================================================= */
+    .capsule-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+      gap: 18px;
+    }
+    .capsule-card {
+      border-radius: 18px;
+      padding: 20px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      transition: 0.25s;
+    }
+    .capsule-card.locked {
+      background: linear-gradient(145deg, #2b1419, #491621);
+      color: #fdf6ea;
+      border: 1.5px solid var(--gold);
+      box-shadow: 0 12px 28px rgba(43, 20, 25, 0.2);
+    }
+    .capsule-card.unlocked {
+      background: linear-gradient(145deg, #fffdf9, #f7ecdc);
+      color: var(--text-main);
+      border: 2px solid var(--gold);
+    }
+    .capsule-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 999px;
+      width: fit-content;
+    }
+    .capsule-card.locked .capsule-badge {
+      background: rgba(198, 150, 75, 0.22);
+      color: var(--gold-light);
+    }
+    .capsule-card.unlocked .capsule-badge {
+      background: rgba(30, 63, 50, 0.12);
+      color: var(--pine);
+    }
+    .capsule-countdown {
+      background: rgba(0, 0, 0, 0.28);
+      border: 1px solid rgba(235, 213, 173, 0.25);
+      border-radius: 12px;
+      padding: 10px;
+      text-align: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem;
+      color: var(--gold-light);
+    }
+    .capsule-message {
+      background: #fff;
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 0.9rem;
+      color: var(--text-main);
+      border: 1px solid #eadbc5;
+      white-space: pre-line;
+    }
+
+    /* =========================================================
+       3. MAPA INTERACTIVO DE NUESTRAS CITAS Y VIAJES
+       ========================================================= */
+    .map-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 14px;
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+    .legend-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-cream);
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid #e5d6c3;
+    }
+    #love-map {
+      width: 100%;
+      height: 390px;
+      border-radius: 18px;
+      border: 2px solid #e2cbb0;
+      z-index: 1;
+      overflow: hidden;
+    }
+    .places-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .place-chip {
+      background: var(--bg-cream);
+      border: 1px solid #e2cbb0;
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: 0.2s;
+    }
+    .place-chip:hover {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
 
     /* RECUERDOS */
     .memories-grid {
@@ -550,26 +884,12 @@
       border: 1px solid #eadfce;
       transition: 0.2s;
     }
-    .plan-item.done {
-      background: #f6faf7;
-      border-color: #c5dfd0;
-    }
-    .plan-top-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
+    .plan-item.done { background: #f6faf7; border-color: #c5dfd0; }
+    .plan-top-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
     .plan-left { display: flex; align-items: center; gap: 12px; cursor: pointer; flex: 1; }
     .plan-check { width: 22px; height: 22px; accent-color: var(--primary); cursor: pointer; flex-shrink: 0; }
     .plan-item.done .plan-text { text-decoration: line-through; color: var(--text-muted); }
-    .plan-photo-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 12px;
-      padding-left: 34px;
-    }
+    .plan-photo-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding-left: 34px; }
     .plan-thumb {
       width: 84px;
       height: 84px;
@@ -580,7 +900,7 @@
       box-shadow: 0 4px 12px rgba(0,0,0,0.1);
     }
 
-    /* VALES CON CONFIRMACIÓN Y FECHA DE CANJEO */
+    /* VALES */
     .vouchers-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
@@ -596,11 +916,7 @@
       flex-direction: column;
       justify-content: space-between;
     }
-    .voucher.redeemed {
-      background: #f6f4f1;
-      border-style: solid;
-      border-color: #c8bfb5;
-    }
+    .voucher.redeemed { background: #f6f4f1; border-style: solid; border-color: #c8bfb5; }
     .voucher h3 { color: var(--primary-dark); margin-bottom: 6px; font-size: 1.12rem; }
     .voucher p { font-size: 0.86rem; color: var(--text-muted); margin-bottom: 14px; }
     .voucher-redeemed-tag {
@@ -697,7 +1013,7 @@
     .modal-card h3 { font-size: 1.4rem; color: var(--primary-dark); margin-bottom: 14px; }
     .form-group { margin-bottom: 13px; text-align: left; }
     .form-group label { display: block; font-size: 0.84rem; font-weight: 600; margin-bottom: 5px; }
-    .form-group input, .form-group textarea {
+    .form-group input, .form-group textarea, .form-group select {
       width: 100%;
       padding: 10px 12px;
       border: 1.5px solid #dfd3c5;
@@ -748,7 +1064,7 @@
       <div class="wax-seal">D&L</div>
       <div class="envelope-content">
         <h1>Para Lidia ❤️</h1>
-        <p>He guardado aquí cada instante nuestro, tus notas del gym, nuestras canciones y todo lo que nos espera esta Navidad.</p>
+        <p>He guardado aquí cada instante nuestro, tus notas del gym, nuestro álbum de cromos, nuestras canciones y todo lo que nos espera esta Navidad.</p>
         <button class="btn btn-primary" id="open-gift-btn" onclick="openEnvelope()">Abrir nuestro regalo ✨</button>
       </div>
       <img src="sticker8.png" class="envelope-sticker" alt="" onerror="this.style.display='none'">
@@ -775,20 +1091,67 @@
 
   <nav class="sticky-nav">
     <div class="nav-pill">
+      <a href="#album">📒 Álbum Cromos</a>
       <a href="#recuerdos">📸 Recuerdos</a>
+      <a href="#mapa">🗺️ Nuestro Mapa</a>
+      <a href="#capsula">⏳ Cápsula Tiempo</a>
       <a href="#razones">💌 100 Razones</a>
-      <a href="#museo">🖼️ Nuestro Museo</a>
+      <a href="#museo">🖼️ Museo Notas</a>
       <a href="#musica">🎵 Banda Sonora</a>
-      <a href="#planes">🎄 Planes Navidad</a>
+      <a href="#planes">🎄 Planes</a>
       <a href="#vales">🎟️ Vales</a>
-      <a href="#hielo">🧊 Cubito de Hielo</a>
+      <a href="#hielo">🧊 Cubito</a>
     </div>
   </nav>
 
   <main>
-    <!-- 1. NUESTROS RECUERDOS -->
-    <section id="recuerdos">
+    <!-- 1. ÁLBUM DE CROMOS INTERACTIVO -->
+    <section id="album">
       <img src="sticker1.png" class="section-sticker" alt="" onerror="this.style.display='none'">
+      <div class="section-header">
+        <div>
+          <h2>📒 Nuestro Álbum de Cromos</h2>
+          <p class="section-sub">Pincha en la portada para abrir el álbum, pasar páginas y pegar nuestros stickers.</p>
+        </div>
+      </div>
+
+      <div class="album-stage">
+        <!-- PORTADA CERRADA -->
+        <div class="album-cover" id="album-cover" onclick="openAlbum()">
+          <div class="album-spine"></div>
+          <div class="album-emblem">D&L</div>
+          <h3>Colección Oficial</h3>
+          <p>Edición Limitada · Nuestros momentos, stickers y cromos especiales</p>
+          <span class="btn btn-gold">📖 Abrir Álbum</span>
+        </div>
+
+        <!-- INTERIOR DEL ÁLBUM ABIERTO -->
+        <div class="album-open-view" id="album-open-view">
+          <div class="album-sheet" id="album-sheet">
+            <div class="sheet-header">
+              <div class="sheet-title" id="sheet-title">Página 1 · Nuestros Inicios</div>
+              <div class="sheet-page-num" id="sheet-counter">Hoja 1 / 2</div>
+            </div>
+            <div class="stickers-slots-grid" id="stickers-grid"></div>
+          </div>
+
+          <div class="album-nav-bar">
+            <div style="display:flex; gap:8px;">
+              <button class="btn btn-outline btn-sm" id="btn-prev-page" onclick="changeAlbumPage(-1)">⬅️ Anterior</button>
+              <button class="btn btn-outline btn-sm" id="btn-next-page" onclick="changeAlbumPage(1)">Siguiente ➡️</button>
+            </div>
+            <div style="display:flex; gap:8px;">
+              <button class="btn btn-gold btn-sm" onclick="addAlbumPage()">+ Nueva hoja</button>
+              <button class="btn btn-primary btn-sm" onclick="closeAlbum()">Cerrar álbum</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. NUESTROS RECUERDOS -->
+    <section id="recuerdos">
+      <img src="sticker2.png" class="section-sticker" alt="" onerror="this.style.display='none'">
       <div class="section-header">
         <div>
           <h2>📸 Nuestros Recuerdos</h2>
@@ -799,9 +1162,41 @@
       <div class="memories-grid" id="memories-container"></div>
     </section>
 
-    <!-- 2. 100 RAZONES -->
+    <!-- 3. MAPA DE NUESTRAS CITAS Y VIAJES -->
+    <section id="mapa">
+      <img src="sticker3.png" class="section-sticker" alt="" onerror="this.style.display='none'">
+      <div class="section-header">
+        <div>
+          <h2>🗺️ Mapa de Nuestras Citas y Viajes</h2>
+          <p class="section-sub">Toca cualquier punto del mapa para clavar una chincheta nueva de donde hemos estado o queremos ir.</p>
+        </div>
+        <button class="btn btn-primary btn-sm" onclick="openMapModal(40.4168, -3.7038)">+ Añadir lugar</button>
+      </div>
+
+      <div class="map-legend">
+        <span class="legend-pill">❤️ Sitios donde hemos estado</span>
+        <span class="legend-pill">⭐ Próximos viajes y citas soñadas</span>
+      </div>
+      <div id="love-map"></div>
+      <div class="places-chips" id="places-chips"></div>
+    </section>
+
+    <!-- 4. CÁPSULA DEL TIEMPO -->
+    <section id="capsula">
+      <img src="sticker4.png" class="section-sticker" alt="" onerror="this.style.display='none'">
+      <div class="section-header">
+        <div>
+          <h2>⏳ Cápsula del Tiempo</h2>
+          <p class="section-sub">Cartas secretas que permanecen cerradas con candado hasta la fecha que elijamos.</p>
+        </div>
+        <button class="btn btn-gold btn-sm" onclick="openCapsuleModal()">✉️ Escribir carta al futuro</button>
+      </div>
+      <div class="capsule-grid" id="capsule-container"></div>
+    </section>
+
+    <!-- 5. 100 RAZONES -->
     <section id="razones">
-      <img src="sticker2.png" class="section-sticker" alt="" onerror="this.style.display='none'">
+      <img src="sticker5.png" class="section-sticker" alt="" onerror="this.style.display='none'">
       <div class="section-header">
         <div>
           <h2>💌 100 Razones por las que te quiero</h2>
@@ -815,9 +1210,9 @@
       <div class="reasons-grid" id="reasons-container"></div>
     </section>
 
-    <!-- 3. NUESTRO MUSEO -->
+    <!-- 6. NUESTRO MUSEO -->
     <section id="museo">
-      <img src="sticker3.png" class="section-sticker" alt="" onerror="this.style.display='none'">
+      <img src="sticker6.png" class="section-sticker" alt="" onerror="this.style.display='none'">
       <div class="section-header">
         <div>
           <h2>🖼️ Nuestro Museo de Notas</h2>
@@ -828,9 +1223,9 @@
       <div class="museum-grid" id="museum-container"></div>
     </section>
 
-    <!-- 4. BANDA SONORA -->
+    <!-- 7. BANDA SONORA -->
     <section id="musica">
-      <img src="sticker4.png" class="section-sticker" alt="" onerror="this.style.display='none'">
+      <img src="sticker7.png" class="section-sticker" alt="" onerror="this.style.display='none'">
       <div class="section-header">
         <div>
           <h2>🎵 Nuestra Banda Sonora</h2>
@@ -841,9 +1236,9 @@
       <div class="songs-list" id="songs-container"></div>
     </section>
 
-    <!-- 5. PLANES NAVIDAD MADRID (CON FOTO AL TACHAR) -->
+    <!-- 8. PLANES NAVIDAD MADRID -->
     <section id="planes">
-      <img src="sticker5.png" class="section-sticker" alt="" onerror="this.style.display='none'">
+      <img src="sticker8.png" class="section-sticker" alt="" onerror="this.style.display='none'">
       <div class="section-header">
         <div>
           <h2>🎄 Nuestros Planes de Navidad</h2>
@@ -854,9 +1249,9 @@
       <div class="plans-list" id="plans-container"></div>
     </section>
 
-    <!-- 6. VALES (CON CONFIRMACIÓN Y FECHA) -->
+    <!-- 9. VALES -->
     <section id="vales">
-      <img src="sticker6.png" class="section-sticker" alt="" onerror="this.style.display='none'">
+      <img src="sticker9.png" class="section-sticker" alt="" onerror="this.style.display='none'">
       <div class="section-header">
         <div>
           <h2>🎟️ Tus 4 Vales Especiales</h2>
@@ -866,9 +1261,9 @@
       <div class="vouchers-grid" id="vouchers-container"></div>
     </section>
 
-    <!-- 7. CUBITO DE HIELO -->
+    <!-- 10. CUBITO DE HIELO -->
     <section id="hielo">
-      <img src="sticker7.png" class="section-sticker" alt="" onerror="this.style.display='none'">
+      <img src="sticker10.png" class="section-sticker" alt="" onerror="this.style.display='none'">
       <div class="section-header">
         <div>
           <h2>🧊 Rompe el Cubito de Hielo</h2>
@@ -899,6 +1294,103 @@
     <img src="sticker8.png" class="footer-sticker" alt="" onerror="this.style.display='none'">
     <div>Hecho con todo mi cariño para Lidia · Sincronizado en tiempo real ❤️</div>
   </footer>
+
+  <!-- MODAL CROMO DEL ÁLBUM -->
+  <div class="modal-backdrop" id="sticker-modal">
+    <div class="modal-card">
+      <h3 id="sticker-modal-title">Pegar cromo en el álbum</h3>
+      <input type="hidden" id="stk-slot-id">
+      <div class="form-group">
+        <label>📷 Elegir foto o sticker desde tu galería</label>
+        <div class="file-upload-box">
+          <input type="file" id="stk-file" accept="image/*" onchange="handleImageFile(this, 'stk-img', 'stk-preview')">
+          <img id="stk-preview" style="max-height:110px; margin:8px auto 0; border-radius:8px; display:none;">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>O nombre de archivo (ej. sticker1.png)</label>
+        <input type="text" id="stk-img" placeholder="Se rellena solo al elegir de galería">
+      </div>
+      <div class="form-group">
+        <label>Título corto del cromo</label>
+        <input type="text" id="stk-title" placeholder="Ej. Noche de churros">
+      </div>
+      <div class="form-group">
+        <label>Tipo de cromo</label>
+        <select id="stk-holo">
+          <option value="normal">Clásico</option>
+          <option value="holo">✨ Especial Dorado (Holográfico)</option>
+        </select>
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-outline btn-sm" onclick="closeModal('sticker-modal')">Cancelar</button>
+        <button class="btn btn-gold btn-sm" onclick="saveStickerSlot()">Pegar cromo</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL MAPA (NUEVO LUGAR) -->
+  <div class="modal-backdrop" id="map-modal">
+    <div class="modal-card">
+      <h3>📍 Clavar chincheta en el mapa</h3>
+      <input type="hidden" id="map-lat">
+      <input type="hidden" id="map-lng">
+      <div class="form-group">
+        <label>Nombre del lugar</label>
+        <input type="text" id="map-title" placeholder="Ej. Chocolatería en Vallecas">
+      </div>
+      <div class="form-group">
+        <label>Categoría</label>
+        <select id="map-type">
+          <option value="visited">❤️ Sitio donde ya hemos estado</option>
+          <option value="dream">⭐ Próximo viaje o cita soñada</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Recuerdo o plan allí</label>
+        <textarea id="map-desc" rows="2" placeholder="Ej. Donde nos tomamos los mejores churros"></textarea>
+      </div>
+      <div class="form-group">
+        <label>📷 Foto de este lugar (opcional)</label>
+        <div class="file-upload-box">
+          <input type="file" id="map-file" accept="image/*" onchange="handleImageFile(this, 'map-photo', 'map-preview')">
+          <img id="map-preview" style="max-height:100px; margin:8px auto 0; border-radius:8px; display:none;">
+        </div>
+        <input type="hidden" id="map-photo">
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-outline btn-sm" onclick="closeModal('map-modal')">Cancelar</button>
+        <button class="btn btn-primary btn-sm" onclick="saveMapPlace()">Guardar lugar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL CÁPSULA DEL TIEMPO -->
+  <div class="modal-backdrop" id="capsule-modal">
+    <div class="modal-card">
+      <h3>⏳ Nueva carta en la Cápsula</h3>
+      <div class="form-group">
+        <label>De parte de</label>
+        <input type="text" id="cap-author" placeholder="Ej. Diego para Lidia">
+      </div>
+      <div class="form-group">
+        <label>Título de la carta</label>
+        <input type="text" id="cap-title" placeholder="Ej. Abrir en nuestro primer aniversario">
+      </div>
+      <div class="form-group">
+        <label>Fecha y hora de apertura</label>
+        <input type="datetime-local" id="cap-date">
+      </div>
+      <div class="form-group">
+        <label>Mensaje secreto (quedará bloqueado hasta esa fecha)</label>
+        <textarea id="cap-msg" rows="4" placeholder="Escribe aquí lo que quieres que lea ese día..."></textarea>
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-outline btn-sm" onclick="closeModal('capsule-modal')">Cancelar</button>
+        <button class="btn btn-gold btn-sm" onclick="saveCapsule()">Sellar cápsula 🔒</button>
+      </div>
+    </div>
+  </div>
 
   <!-- MODAL RECUERDOS -->
   <div class="modal-backdrop" id="memory-modal">
@@ -1034,6 +1526,9 @@
     </div>
   </div>
 
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
@@ -1069,6 +1564,7 @@
 
       setTimeout(() => {
         screen.style.display = "none";
+        if (window.loveMapInstance) window.loveMapInstance.invalidateSize();
       }, 2100);
     };
 
@@ -1222,6 +1718,52 @@
     ];
 
     const defaultData = {
+      albumPages: [
+        {
+          title: "Hoja 1 · Nuestros Primeros Cromos",
+          slots: [
+            { id: "c1", num: "#01", title: "13 de Septiembre", img: "13-septiembre.jpg", holo: true },
+            { id: "c2", num: "#02", title: "Primer Beso", img: "primer-beso.jpg", holo: true },
+            { id: "c3", num: "#03", title: "Primera Cita", img: "primera-cita.jpg", holo: false },
+            { id: "c4", num: "#04", title: "Tu Cumpleaños", img: "cumple-lidia.jpg", holo: false },
+            { id: "c5", num: "#05", title: "Sticker Especial", img: "sticker1.png", holo: false },
+            { id: "c6", num: "#06", title: "Hueco libre", img: "", holo: false }
+          ]
+        },
+        {
+          title: "Hoja 2 · Nuestra Colección Navidad",
+          slots: [
+            { id: "c7", num: "#07", title: "Hueco libre", img: "", holo: false },
+            { id: "c8", num: "#08", title: "Hueco libre", img: "", holo: false },
+            { id: "c9", num: "#09", title: "Hueco libre", img: "", holo: false },
+            { id: "c10", num: "#10", title: "Hueco libre", img: "", holo: false },
+            { id: "c11", num: "#11", title: "Hueco libre", img: "", holo: false },
+            { id: "c12", num: "#12", title: "Hueco libre", img: "", holo: false }
+          ]
+        }
+      ],
+      mapPlaces: [
+        { id: "mp1", title: "Vallecas · Chocolate con churros", type: "visited", lat: 40.3916, lng: -3.6589, desc: "Parada obligatoria para merendar juntos.", photo: "" },
+        { id: "mp2", title: "Centro de Madrid y Cortylandia", type: "visited", lat: 40.4189, lng: -3.7058, desc: "Paseando entre luces navideñas.", photo: "" },
+        { id: "mp3", title: "Nuevos Ministerios", type: "visited", lat: 40.4461, lng: -3.6924, desc: "Mercadillo navideño y planes juntos.", photo: "" },
+        { id: "mp4", title: "Anfield · Liverpool", type: "dream", lat: 53.4308, lng: -2.9608, desc: "Nuestro viaje pendiente para ver un partido juntos.", photo: "" }
+      ],
+      capsules: [
+        {
+          id: "cap1",
+          author: "Diego para Lidia",
+          title: "Para abrir el día de Reyes 👑",
+          unlockDate: "2027-01-06T10:00",
+          message: "Feliz día de Reyes, mi amor. Gracias por hacer que estas navidades sean las más especiales de mi vida. ¡Prepárate para todo lo que nos queda este 2027 juntos! ❤️"
+        },
+        {
+          id: "cap2",
+          author: "Diego para Lidia",
+          title: "Nuestro Primer Aniversario 🥂",
+          unlockDate: "2027-09-13T22:00",
+          message: "¡Un año entero desde aquella noche con Los Chunguitos! Si estás leyendo esto, llevamos 365 días sumando recuerdos, notas y risas. Te quiero muchísimo."
+        }
+      ],
       memories: [
         { id: "m1", title: "Final del Mundial 2026", date: "19 de julio de 2026", media: "mundial2026.mp4", desc: "Viviendo la final juntos y sumando momentos inolvidables." },
         { id: "m2", title: "Nuestro primer beso", date: "11 de septiembre de 2026", media: "primer-beso.jpg", desc: "El instante en el que todo cambió para siempre." },
@@ -1272,6 +1814,7 @@
 
     let state = structuredClone(defaultData);
     let flippedReasons = new Set();
+    let currentAlbumPage = 0;
 
     async function syncToCloud() {
       try {
@@ -1285,7 +1828,14 @@
     onSnapshot(docRef, async (snap) => {
       const badge = document.getElementById("sync-status");
       if (snap.exists()) {
-        state = { ...structuredClone(defaultData), ...snap.data() };
+        const remote = snap.data();
+        state = {
+          ...structuredClone(defaultData),
+          ...remote,
+          albumPages: remote.albumPages && remote.albumPages.length ? remote.albumPages : structuredClone(defaultData.albumPages),
+          mapPlaces: remote.mapPlaces && remote.mapPlaces.length ? remote.mapPlaces : structuredClone(defaultData.mapPlaces),
+          capsules: remote.capsules && remote.capsules.length ? remote.capsules : structuredClone(defaultData.capsules)
+        };
         badge.textContent = "🟢 Sincronizado en ambos móviles";
         renderAll();
       } else {
@@ -1304,7 +1854,7 @@
         const img = new Image();
         img.onload = () => {
           const canvas = document.createElement("canvas");
-          const maxDim = 850;
+          const maxDim = 800;
           let w = img.width;
           let h = img.height;
           if (w > maxDim || h > maxDim) {
@@ -1315,7 +1865,7 @@
           canvas.height = h;
           const ctx = canvas.getContext("2d");
           ctx.drawImage(img, 0, 0, w, h);
-          callback(canvas.toDataURL("image/jpeg", 0.7));
+          callback(canvas.toDataURL("image/jpeg", 0.68));
         };
         img.src = e.target.result;
       };
@@ -1328,13 +1878,18 @@
       compressImageFile(file, (dataUrl) => {
         document.getElementById(targetInputId).value = dataUrl;
         const prev = document.getElementById(previewId);
-        prev.src = dataUrl;
-        prev.style.display = "block";
+        if (prev) {
+          prev.src = dataUrl;
+          prev.style.display = "block";
+        }
       });
     };
 
     function renderAll() {
+      renderAlbum();
       renderMemories();
+      renderMap();
+      renderCapsules();
       renderReasons();
       renderMuseum();
       renderSongs();
@@ -1342,6 +1897,272 @@
       renderVouchers();
     }
 
+    /* =========================================================
+       RENDER ÁLBUM DE CROMOS
+       ========================================================= */
+    window.openAlbum = () => {
+      document.getElementById("album-cover").style.display = "none";
+      document.getElementById("album-open-view").classList.add("active");
+      renderAlbum();
+    };
+    window.closeAlbum = () => {
+      document.getElementById("album-open-view").classList.remove("active");
+      document.getElementById("album-cover").style.display = "block";
+    };
+
+    window.changeAlbumPage = (dir) => {
+      const next = currentAlbumPage + dir;
+      if (next < 0 || next >= state.albumPages.length) return;
+      currentAlbumPage = next;
+      const sheet = document.getElementById("album-sheet");
+      sheet.classList.remove("turning-next", "turning-prev");
+      void sheet.offsetWidth;
+      sheet.classList.add(dir > 0 ? "turning-next" : "turning-prev");
+      renderAlbum();
+    };
+
+    window.addAlbumPage = async () => {
+      const pageNum = state.albumPages.length + 1;
+      const startNum = (pageNum - 1) * 6 + 1;
+      const slots = [];
+      for (let i = 0; i < 6; i++) {
+        const n = String(startNum + i).padStart(2, "0");
+        slots.push({ id: "c" + Date.now() + "_" + i, num: "#" + n, title: "Hueco libre", img: "", holo: false });
+      }
+      state.albumPages.push({ title: `Hoja ${pageNum} · Nuevos Recuerdos`, slots });
+      currentAlbumPage = state.albumPages.length - 1;
+      renderAlbum();
+      await syncToCloud();
+    };
+
+    function renderAlbum() {
+      if (!state.albumPages || !state.albumPages.length) return;
+      if (currentAlbumPage >= state.albumPages.length) currentAlbumPage = state.albumPages.length - 1;
+      const page = state.albumPages[currentAlbumPage];
+      document.getElementById("sheet-title").textContent = page.title;
+      document.getElementById("sheet-counter").textContent = `Hoja ${currentAlbumPage + 1} / ${state.albumPages.length}`;
+      document.getElementById("btn-prev-page").disabled = currentAlbumPage === 0;
+      document.getElementById("btn-next-page").disabled = currentAlbumPage === state.albumPages.length - 1;
+
+      const tilts = ["-1.5deg", "1.2deg", "-0.8deg", "1.5deg", "-1.1deg", "0.9deg"];
+      document.getElementById("stickers-grid").innerHTML = page.slots.map((slot, idx) => {
+        const hasImg = Boolean(slot.img);
+        return `
+          <div class="sticker-slot ${hasImg ? 'filled' : ''} ${hasImg && slot.holo ? 'holo' : ''}" style="--tilt:${tilts[idx % tilts.length]}">
+            <div class="sticker-num-badge">${slot.num}</div>
+            <div class="sticker-photo-box" onclick="${hasImg ? `openLightbox('${slot.img}', '${slot.num} — ${slot.title}')` : `openStickerModal('${slot.id}')`}">
+              ${hasImg
+                ? `<img src="${slot.img}" alt="${slot.title}" onerror="this.style.display='none'">`
+                : `<span style="font-size:0.8rem; color:#9e7d4b; font-weight:600;">+ Pegar cromo</span>`}
+            </div>
+            <div class="sticker-caption">${hasImg ? slot.title : "Disponible"}</div>
+            <button class="btn btn-outline btn-sm" style="margin-top:6px; padding:4px 10px; font-size:0.74rem;" onclick="openStickerModal('${slot.id}')">
+              ${hasImg ? "Cambiar" : "Pegar"}
+            </button>
+          </div>
+        `;
+      }).join("");
+    }
+
+    window.openStickerModal = (slotId) => {
+      const page = state.albumPages[currentAlbumPage];
+      const slot = page.slots.find(s => s.id === slotId);
+      if (!slot) return;
+      document.getElementById("sticker-modal-title").textContent = `Cromo ${slot.num}`;
+      document.getElementById("stk-slot-id").value = slotId;
+      document.getElementById("stk-img").value = slot.img || "";
+      document.getElementById("stk-title").value = slot.img ? slot.title : "";
+      document.getElementById("stk-holo").value = slot.holo ? "holo" : "normal";
+      document.getElementById("stk-file").value = "";
+      document.getElementById("stk-preview").style.display = "none";
+      document.getElementById("sticker-modal").classList.add("open");
+    };
+
+    window.saveStickerSlot = async () => {
+      const slotId = document.getElementById("stk-slot-id").value;
+      const page = state.albumPages[currentAlbumPage];
+      const slot = page.slots.find(s => s.id === slotId);
+      if (!slot) return;
+      slot.img = document.getElementById("stk-img").value.trim();
+      slot.title = document.getElementById("stk-title").value.trim() || "Momento especial";
+      slot.holo = document.getElementById("stk-holo").value === "holo";
+      closeModal("sticker-modal");
+      renderAlbum();
+      await syncToCloud();
+    };
+
+    /* =========================================================
+       RENDER MAPA DE NUESTRAS CITAS Y VIAJES
+       ========================================================= */
+    let mapMarkersLayer = null;
+
+    function initMapIfNeeded() {
+      if (window.loveMapInstance || typeof L === "undefined") return;
+      const mapEl = document.getElementById("love-map");
+      if (!mapEl) return;
+      const map = L.map("love-map").setView([40.4168, -3.7038], 11);
+      L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", {
+        attribution: '&copy; OpenStreetMap',
+        maxZoom: 18
+      }).addTo(map);
+      mapMarkersLayer = L.layerGroup().addTo(map);
+      map.on("click", (e) => {
+        openMapModal(e.latlng.lat.toFixed(5), e.latlng.lng.toFixed(5));
+      });
+      window.loveMapInstance = map;
+    }
+
+    function renderMap() {
+      initMapIfNeeded();
+      if (!window.loveMapInstance || !mapMarkersLayer) return;
+      mapMarkersLayer.clearLayers();
+
+      const chipsContainer = document.getElementById("places-chips");
+      chipsContainer.innerHTML = "";
+
+      state.mapPlaces.forEach(place => {
+        const emoji = place.type === "dream" ? "⭐" : "❤️";
+        const customIcon = L.divIcon({
+          html: `<div style="font-size:24px; filter:drop-shadow(0 2px 4px rgba(0,0,0,0.35));">${emoji}</div>`,
+          className: "custom-pin",
+          iconSize: [28, 28],
+          iconAnchor: [14, 24]
+        });
+
+        const popupHtml = `
+          <div style="min-width:170px; font-family:'Plus Jakarta Sans',sans-serif;">
+            <strong style="color:#5c0f1b; font-size:0.95rem;">${emoji} ${place.title}</strong>
+            <p style="font-size:0.82rem; margin:6px 0; color:#555;">${place.desc || ""}</p>
+            ${place.photo ? `<img src="${place.photo}" style="width:100%; border-radius:8px; margin-bottom:6px;">` : ""}
+            <button onclick="deleteMapPlace('${place.id}')" style="background:#eee; border:none; border-radius:6px; padding:4px 8px; font-size:0.74rem; cursor:pointer;">🗑️ Eliminar</button>
+          </div>
+        `;
+
+        const marker = L.marker([place.lat, place.lng], { icon: customIcon }).bindPopup(popupHtml);
+        mapMarkersLayer.addLayer(marker);
+
+        const chip = document.createElement("button");
+        chip.className = "place-chip";
+        chip.innerHTML = `${emoji} ${place.title}`;
+        chip.onclick = () => {
+          window.loveMapInstance.flyTo([place.lat, place.lng], place.type === "dream" ? 6 : 14, { duration: 1.2 });
+          marker.openPopup();
+        };
+        chipsContainer.appendChild(chip);
+      });
+    }
+
+    window.openMapModal = (lat, lng) => {
+      document.getElementById("map-lat").value = lat;
+      document.getElementById("map-lng").value = lng;
+      document.getElementById("map-title").value = "";
+      document.getElementById("map-type").value = "visited";
+      document.getElementById("map-desc").value = "";
+      document.getElementById("map-photo").value = "";
+      document.getElementById("map-file").value = "";
+      document.getElementById("map-preview").style.display = "none";
+      document.getElementById("map-modal").classList.add("open");
+    };
+
+    window.saveMapPlace = async () => {
+      const title = document.getElementById("map-title").value.trim();
+      if (!title) return;
+      state.mapPlaces.push({
+        id: "mp" + Date.now(),
+        title,
+        type: document.getElementById("map-type").value,
+        lat: parseFloat(document.getElementById("map-lat").value) || 40.4168,
+        lng: parseFloat(document.getElementById("map-lng").value) || -3.7038,
+        desc: document.getElementById("map-desc").value.trim(),
+        photo: document.getElementById("map-photo").value.trim()
+      });
+      closeModal("map-modal");
+      renderMap();
+      await syncToCloud();
+    };
+
+    window.deleteMapPlace = async (id) => {
+      if (!confirm("¿Quitar este lugar del mapa?")) return;
+      state.mapPlaces = state.mapPlaces.filter(x => x.id !== id);
+      renderMap();
+      await syncToCloud();
+    };
+
+    /* =========================================================
+       RENDER CÁPSULA DEL TIEMPO
+       ========================================================= */
+    function renderCapsules() {
+      const container = document.getElementById("capsule-container");
+      const now = new Date();
+      container.innerHTML = state.capsules.map(c => {
+        const unlock = new Date(c.unlockDate);
+        const isUnlocked = now >= unlock;
+        const formattedDate = unlock.toLocaleDateString("es-ES", { day: "2-digit", month: "long", year: "numeric" }) +
+                              " · " + unlock.toLocaleTimeString("es-ES", { hour: "2-digit", minute: "2-digit" });
+
+        let bodyHtml = "";
+        if (isUnlocked) {
+          bodyHtml = `<div class="capsule-message">${c.message}</div>`;
+        } else {
+          const diffHours = Math.max(1, Math.ceil((unlock - now) / (1000 * 60 * 60)));
+          const diffDays = Math.floor(diffHours / 24);
+          const timeText = diffDays > 0 ? `Faltan ${diffDays} días` : `Faltan ${diffHours} horas`;
+          bodyHtml = `<div class="capsule-countdown">🔒 ${timeText}<div style="font-size:0.74rem; opacity:0.8; margin-top:4px;">Se abre el ${formattedDate}</div></div>`;
+        }
+
+        return `
+          <div class="capsule-card ${isUnlocked ? 'unlocked' : 'locked'}">
+            <div>
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                <span class="capsule-badge">${isUnlocked ? "🔓 Desbloqueada" : "⏳ Sellada"} · ${c.author}</span>
+                <button class="icon-btn" onclick="deleteCapsule('${c.id}')" title="Eliminar">🗑️</button>
+              </div>
+              <h3 style="font-size:1.18rem; margin-bottom:8px;">${c.title}</h3>
+            </div>
+            ${bodyHtml}
+          </div>
+        `;
+      }).join("");
+    }
+
+    window.openCapsuleModal = () => {
+      document.getElementById("cap-author").value = "";
+      document.getElementById("cap-title").value = "";
+      document.getElementById("cap-date").value = "";
+      document.getElementById("cap-msg").value = "";
+      document.getElementById("capsule-modal").classList.add("open");
+    };
+
+    window.saveCapsule = async () => {
+      const title = document.getElementById("cap-title").value.trim();
+      const unlockDate = document.getElementById("cap-date").value;
+      const message = document.getElementById("cap-msg").value.trim();
+      if (!title || !unlockDate || !message) {
+        alert("Rellena el título, la fecha de apertura y el mensaje.");
+        return;
+      }
+      state.capsules.push({
+        id: "cap" + Date.now(),
+        author: document.getElementById("cap-author").value.trim() || "Nosotros",
+        title,
+        unlockDate,
+        message
+      });
+      closeModal("capsule-modal");
+      renderCapsules();
+      await syncToCloud();
+    };
+
+    window.deleteCapsule = async (id) => {
+      if (!confirm("¿Eliminar esta carta de la cápsula?")) return;
+      state.capsules = state.capsules.filter(x => x.id !== id);
+      renderCapsules();
+      await syncToCloud();
+    };
+
+    /* =========================================================
+       RESTO DE SECCIONES (RECUERDOS, RAZONES, MUSEO, MÚSICA, PLANES, VALES, HIELO)
+       ========================================================= */
     function renderMemories() {
       const container = document.getElementById("memories-container");
       container.innerHTML = state.memories.map(m => {
