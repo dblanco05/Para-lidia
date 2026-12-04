@@ -194,6 +194,7 @@
       font-size: 0.92rem;
       cursor: pointer;
       transition: all 0.2s ease;
+      text-decoration: none;
     }
     .btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none !important; }
     .btn-primary {
@@ -208,6 +209,12 @@
       box-shadow: 0 8px 20px rgba(173, 125, 50, 0.28);
     }
     .btn-gold:hover:not(:disabled) { transform: translateY(-2px); }
+    .btn-spotify {
+      background: #1db954;
+      color: #fff;
+      box-shadow: 0 6px 16px rgba(29, 185, 84, 0.25);
+    }
+    .btn-spotify:hover { transform: translateY(-2px); background: #19a34a; }
     .btn-outline {
       background: #fff;
       color: var(--primary);
@@ -333,7 +340,7 @@
       text-transform: uppercase;
     }
 
-    /* NAVEGACIÓN (SIN SPOILERS: OCULTA LO BLOQUEADO) */
+    /* NAVEGACIÓN SIN SPOILERS Y SCROLL HORIZONTAL FLUIDO */
     nav.sticky-nav {
       position: sticky;
       top: 10px;
@@ -341,6 +348,8 @@
       max-width: 1060px;
       margin: 10px auto 26px;
       padding: 0 12px;
+      display: flex;
+      justify-content: center;
     }
     .nav-pill {
       background: rgba(255, 255, 255, 0.94);
@@ -349,13 +358,13 @@
       border-radius: 999px;
       padding: 8px;
       display: flex;
+      align-items: center;
       gap: 6px;
       overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
       box-shadow: 0 10px 28px rgba(42, 28, 30, 0.08);
       scrollbar-width: none;
-      width: fit-content;
       max-width: 100%;
-      margin: 0 auto;
     }
     .nav-pill::-webkit-scrollbar { display: none; }
     .nav-pill a {
@@ -366,10 +375,21 @@
       padding: 8px 13px;
       border-radius: 999px;
       white-space: nowrap;
+      flex-shrink: 0;
       transition: 0.2s;
     }
     .nav-pill a:hover { background: var(--primary); color: #fff; }
     .nav-pill a.nav-hidden { display: none !important; }
+    .nav-pill a.nav-pulse-voucher {
+      background: linear-gradient(135deg, #d1a256, #9e6f24);
+      color: #fff;
+      box-shadow: 0 0 16px rgba(209, 162, 86, 0.75);
+      animation: navVoucherPulse 0.75s ease-in-out infinite alternate;
+    }
+    @keyframes navVoucherPulse {
+      from { transform: scale(1); }
+      to { transform: scale(1.07); }
+    }
 
     /* SECCIONES Y BLOQUEO PROGRESIVO CENSURADO */
     main {
@@ -823,16 +843,27 @@
     }
     .mini-tool-btn:hover { transform: scale(1.1); }
 
+    /* CASILLA 25 CERRADA Y ABIERTA */
     .advent-day-25 {
       grid-column: 1 / -1;
-      background: linear-gradient(135deg, #fffaf0 0%, #f7e4be 50%, #fffaf0 100%);
-      border: 3px solid var(--gold);
       border-radius: 22px;
       padding: 26px 22px;
       text-align: center;
       position: relative;
-      box-shadow: 0 16px 36px rgba(198, 150, 75, 0.28);
       margin-top: 6px;
+      transition: all 0.35s ease;
+    }
+    .advent-day-25.locked-25 {
+      background: linear-gradient(145deg, #4b0d17, #27050b);
+      border: 2.5px dashed var(--gold);
+      color: var(--gold-light);
+      box-shadow: 0 14px 30px rgba(39, 5, 11, 0.28);
+    }
+    .advent-day-25.unlocked-25 {
+      background: linear-gradient(135deg, #fffaf0 0%, #f7e4be 50%, #fffaf0 100%);
+      border: 3px solid var(--gold);
+      color: var(--text-main);
+      box-shadow: 0 16px 36px rgba(198, 150, 75, 0.28);
     }
     .advent-25-tag {
       display: inline-flex;
@@ -846,9 +877,24 @@
       border-radius: 999px;
       margin-bottom: 10px;
       letter-spacing: 0.5px;
+      border: 1px solid rgba(235, 213, 173, 0.4);
     }
-    .advent-day-25 h3 { font-size: 1.55rem; color: var(--primary-dark); margin-bottom: 8px; }
-    .advent-day-25 p { font-size: 0.96rem; color: var(--text-main); max-width: 640px; margin: 0 auto; font-weight: 500; }
+    .advent-day-25.locked-25 h3 { font-size: 1.5rem; color: #fde047; margin-bottom: 8px; }
+    .advent-day-25.locked-25 p { font-size: 0.94rem; color: var(--gold-light); max-width: 600px; margin: 0 auto; }
+    .advent-day-25.unlocked-25 h3 { font-size: 1.55rem; color: var(--primary-dark); margin-bottom: 8px; }
+    .advent-day-25.unlocked-25 p { font-size: 0.96rem; color: var(--text-main); max-width: 640px; margin: 0 auto; font-weight: 500; }
+    .countdown-25-pill {
+      display: inline-block;
+      margin-top: 12px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1.5px solid var(--gold);
+      color: #fde047;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.95rem;
+      font-weight: 700;
+      padding: 8px 16px;
+      border-radius: 12px;
+    }
 
     /* TOAST NOTIFICACIÓN */
     .unlock-toast {
@@ -1524,6 +1570,23 @@
       flex-direction: column;
       justify-content: space-between;
       position: relative;
+      transition: transform 0.25s ease;
+    }
+    .voucher.from-advent {
+      border-color: var(--primary);
+      background: linear-gradient(135deg, #fffaf4, #f9e6e8);
+    }
+    .voucher-origin-tag {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #fff;
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      letter-spacing: 0.3px;
     }
     .voucher.redeemed { background: #f6f4f1; border-style: solid; border-color: #c8bfb5; }
     .voucher h3 { color: var(--primary-dark); margin-bottom: 6px; font-size: 1.12rem; }
@@ -1578,7 +1641,7 @@
       cursor: pointer;
       transition: 0.2s;
     }
-    .quiz-btn:hover { background: #f0f9ff; border-color: #5bb4e0; }
+    .quiz-btn:hover:not(:disabled) { background: #f0f9ff; border-color: #5bb4e0; }
     .ice-feedback { margin-top: 14px; font-weight: 600; min-height: 24px; color: var(--primary-dark); }
     .final-letter {
       display: none;
@@ -1703,6 +1766,7 @@
       <a href="#bola-suerte" data-sec="bola-suerte">🔮 Bola Cartas</a>
       <a href="#adviento" data-sec="adviento">🎁 Adviento</a>
       <a href="#recuerdos" data-sec="recuerdos" class="nav-hidden">📸 Recuerdos</a>
+      <a href="#vales" data-sec="vales" class="nav-hidden">🎟️ Vales</a>
       <a href="#planes" data-sec="planes" class="nav-hidden">🎄 Planes</a>
       <a href="#boutique" data-sec="boutique" class="nav-hidden">🛍️ Boutique OOTD</a>
       <a href="#mapa" data-sec="mapa" class="nav-hidden">🗺️ Nuestro Mapa</a>
@@ -1711,7 +1775,6 @@
       <a href="#museo" data-sec="museo" class="nav-hidden">🖼️ Museo Notas</a>
       <a href="#musica" data-sec="musica" class="nav-hidden">🎵 Banda Sonora</a>
       <a href="#album" data-sec="album" class="nav-hidden">📒 Álbum Cromos</a>
-      <a href="#vales" data-sec="vales" class="nav-hidden">🎟️ Vales</a>
       <a href="#hielo" data-sec="hielo" class="nav-hidden">🧊 Cubito</a>
     </div>
   </nav>
@@ -1788,8 +1851,24 @@
       </div>
     </section>
 
-    <!-- 2. PLANES NAVIDAD MADRID (4 CASILLAS) -->
-    <section id="planes" data-req="4" data-label="🎄 Nuestros Planes de Navidad" data-title="🎄 Nuestros Planes de Navidad" data-sub="Tacha cada plan cuando lo hagamos y sube vuestra foto recuerdo del momento.">
+    <!-- 2. VALES ESPECIALES (3 CASILLAS - SE DESBLOQUEA DE LAS PRIMERAS Y RECIBE LOS DEL CALENDARIO) -->
+    <section id="vales" data-req="3" data-label="🎟️ Tus Vales Especiales" data-title="🎟️ Tus Vales Especiales" data-sub="Canjeables cuando tú quieras. Cada vale que te toque en el Calendario de Adviento aparecerá aquí automáticamente.">
+      <img src="sticker10.png" class="section-sticker" alt="" onerror="this.style.display='none'">
+      <div class="section-header">
+        <div>
+          <h2>🔒 Sorpresa bloqueada</h2>
+          <p class="section-sub">Abre más casillas del Calendario de Adviento para descubrir esta sección.</p>
+        </div>
+        <button class="btn btn-gold btn-sm" onclick="openVoucherModal()">+ Añadir vale</button>
+      </div>
+      <div class="locked-gate-box"></div>
+      <div class="section-content-body">
+        <div class="vouchers-grid" id="vouchers-container"></div>
+      </div>
+    </section>
+
+    <!-- 3. PLANES NAVIDAD MADRID (5 CASILLAS) -->
+    <section id="planes" data-req="5" data-label="🎄 Nuestros Planes de Navidad" data-title="🎄 Nuestros Planes de Navidad" data-sub="Tacha cada plan cuando lo hagamos y sube vuestra foto recuerdo del momento.">
       <img src="sticker9.png" class="section-sticker" alt="" onerror="this.style.display='none'">
       <div class="section-header">
         <div>
@@ -1804,8 +1883,8 @@
       </div>
     </section>
 
-    <!-- 3. D&L BOUTIQUE · OUTFIT OF THE DAY (6 CASILLAS) -->
-    <section id="boutique" data-req="6" data-label="🛍️ D&L Boutique · Outfit of the Day" data-title="🛍️ D&L Boutique · Outfit of the Day" data-sub="Entra en nuestro escaparate, elige colección y selecciona una percha para vestir al maniquí con el vídeo del look.">
+    <!-- 4. D&L BOUTIQUE · OUTFIT OF THE DAY (7 CASILLAS) -->
+    <section id="boutique" data-req="7" data-label="🛍️ D&L Boutique · Outfit of the Day" data-title="🛍️ D&L Boutique · Outfit of the Day" data-sub="Entra en nuestro escaparate, elige colección y selecciona una percha para vestir al maniquí con el vídeo del look.">
       <img src="sticker7.png" class="section-sticker" alt="" onerror="this.style.display='none'">
       <div class="section-header">
         <div>
@@ -1864,8 +1943,8 @@
       </div>
     </section>
 
-    <!-- 4. MAPA DE NUESTRAS CITAS Y VIAJES (8 CASILLAS) -->
-    <section id="mapa" data-req="8" data-label="🗺️ Mapa de Nuestras Citas y Viajes" data-title="🗺️ Mapa de Nuestras Citas y Viajes" data-sub="Pincha en cualquier ❤️ o ⭐ para ver qué es y eliminarlo, o toca el mapa para clavar una ubicación nueva.">
+    <!-- 5. MAPA DE NUESTRAS CITAS Y VIAJES (9 CASILLAS) -->
+    <section id="mapa" data-req="9" data-label="🗺️ Mapa de Nuestras Citas y Viajes" data-title="🗺️ Mapa de Nuestras Citas y Viajes" data-sub="Pincha en cualquier ❤️ o ⭐ para ver qué es y eliminarlo, o toca el mapa para clavar una ubicación nueva.">
       <img src="sticker3.png" class="section-sticker" alt="" onerror="this.style.display='none'">
       <div class="section-header">
         <div>
@@ -1885,8 +1964,8 @@
       </div>
     </section>
 
-    <!-- 5. CÁPSULA DEL TIEMPO (10 CASILLAS) -->
-    <section id="capsula" data-req="10" data-label="⏳ Cápsula del Tiempo" data-title="⏳ Cápsula del Tiempo" data-sub="Introduce una carta en la cámara temporal; quedará sellada con candado hasta la fecha elegida.">
+    <!-- 6. CÁPSULA DEL TIEMPO (12 CASILLAS) -->
+    <section id="capsula" data-req="12" data-label="⏳ Cápsula del Tiempo" data-title="⏳ Cápsula del Tiempo" data-sub="Introduce una carta en la cámara temporal; quedará sellada con candado hasta la fecha elegida.">
       <img src="sticker4.png" class="section-sticker" alt="" onerror="this.style.display='none'">
       <div class="section-header">
         <div>
@@ -1928,8 +2007,8 @@
       </div>
     </section>
 
-    <!-- 6. 100 RAZONES (13 CASILLAS) -->
-    <section id="razones" data-req="13" data-label="💌 100 Razones por las que te quiero" data-title="💌 100 Razones por las que te quiero" data-sub="Toca cualquier tarjeta para descubrirla.">
+    <!-- 7. 100 RAZONES (15 CASILLAS) -->
+    <section id="razones" data-req="15" data-label="💌 100 Razones por las que te quiero" data-title="💌 100 Razones por las que te quiero" data-sub="Toca cualquier tarjeta para descubrirla.">
       <img src="sticker5.png" class="section-sticker" alt="" onerror="this.style.display='none'">
       <div class="section-header">
         <div>
@@ -1947,8 +2026,8 @@
       </div>
     </section>
 
-    <!-- 7. NUESTRO MUSEO (15 CASILLAS) -->
-    <section id="museo" data-req="15" data-label="🖼️ Nuestro Museo de Notas" data-title="🖼️ Nuestro Museo de Notas" data-sub="Tus 16 notas del gym enmarcadas (y espacio para seguir pintando más desde el móvil).">
+    <!-- 8. NUESTRO MUSEO (18 CASILLAS) -->
+    <section id="museo" data-req="18" data-label="🖼️ Nuestro Museo de Notas" data-title="🖼️ Nuestro Museo de Notas" data-sub="Tus 16 notas del gym enmarcadas (y espacio para seguir pintando más desde el móvil).">
       <img src="sticker6.png" class="section-sticker" alt="" onerror="this.style.display='none'">
       <div class="section-header">
         <div>
@@ -1963,8 +2042,8 @@
       </div>
     </section>
 
-    <!-- 8. BANDA SONORA (17 CASILLAS) -->
-    <section id="musica" data-req="17" data-label="🎵 Nuestra Banda Sonora" data-title="🎵 Nuestra Banda Sonora" data-sub="Añade enlaces de Spotify o archivos de audio directamente desde tu móvil.">
+    <!-- 9. BANDA SONORA (20 CASILLAS) -->
+    <section id="musica" data-req="20" data-label="🎵 Nuestra Banda Sonora" data-title="🎵 Nuestra Banda Sonora" data-sub="Escucha nuestras canciones aquí o ábrelas directamente en tu app de Spotify.">
       <img src="sticker7.png" class="section-sticker" alt="" onerror="this.style.display='none'">
       <div class="section-header">
         <div>
@@ -1979,8 +2058,8 @@
       </div>
     </section>
 
-    <!-- 9. ÁLBUM DE CROMOS INTERACTIVO (19 CASILLAS) -->
-    <section id="album" data-req="19" data-label="📒 Nuestro Álbum de Cromos" data-title="📒 Nuestro Álbum de Cromos" data-sub="Pincha en la portada para abrir el álbum, pegar o despegar cromos y añadir nuevos huecos u hojas.">
+    <!-- 10. ÁLBUM DE CROMOS INTERACTIVO (22 CASILLAS) -->
+    <section id="album" data-req="22" data-label="📒 Nuestro Álbum de Cromos" data-title="📒 Nuestro Álbum de Cromos" data-sub="Pincha en la portada para abrir el álbum, pegar o despegar cromos y añadir nuevos huecos u hojas.">
       <img src="sticker8.png" class="section-sticker" alt="" onerror="this.style.display='none'">
       <div class="section-header">
         <div>
@@ -2027,24 +2106,8 @@
       </div>
     </section>
 
-    <!-- 10. VALES ESPECIALES (22 CASILLAS) -->
-    <section id="vales" data-req="22" data-label="🎟️ Tus Vales Especiales" data-title="🎟️ Tus Vales Especiales" data-sub="Canjeables cuando tú quieras. Puedes añadir nuevos vales o eliminar los que quieras.">
-      <img src="sticker10.png" class="section-sticker" alt="" onerror="this.style.display='none'">
-      <div class="section-header">
-        <div>
-          <h2>🔒 Sorpresa bloqueada</h2>
-          <p class="section-sub">Abre más casillas del Calendario de Adviento para descubrir esta sección.</p>
-        </div>
-        <button class="btn btn-gold btn-sm" onclick="openVoucherModal()">+ Añadir vale</button>
-      </div>
-      <div class="locked-gate-box"></div>
-      <div class="section-content-body">
-        <div class="vouchers-grid" id="vouchers-container"></div>
-      </div>
-    </section>
-
     <!-- 11. CUBITO DE HIELO (24 CASILLAS) -->
-    <section id="hielo" data-req="24" data-label="🧊 Rompe el Cubito de Hielo" data-title="🧊 Rompe el Cubito de Hielo" data-sub="Supera las 5 preguntas para romper el hielo y leer tu carta final.">
+    <section id="hielo" data-req="24" data-label="🧊 Rompe el Cubito de Hielo" data-title="🧊 Rompe el Cubito de Hielo" data-sub="Supera las 10 preguntas sobre nuestra historia y esta web para romper el hielo y leer tu carta final.">
       <img src="sticker1.png" class="section-sticker" alt="" onerror="this.style.display='none'">
       <div class="section-header">
         <div>
@@ -2059,7 +2122,7 @@
             🧊
             <div class="ice-cracks" id="ice-cracks"></div>
           </div>
-          <p id="ice-progress" style="font-size:0.85rem; font-weight:700; color:#235b7a; margin-bottom:8px;">Golpe 1 de 5</p>
+          <p id="ice-progress" style="font-size:0.85rem; font-weight:700; color:#235b7a; margin-bottom:8px;">Golpe 1 de 10</p>
           <h3 id="ice-question" style="font-size:1.28rem; color:#103449;"></h3>
           <div class="quiz-options" id="ice-options"></div>
           <div class="ice-feedback" id="ice-feedback"></div>
@@ -2327,7 +2390,7 @@
         <input type="text" id="song-artist" placeholder="Ej. Bad Bunny">
       </div>
       <div class="form-group">
-        <label>Enlace de Spotify (recomendado) o nombre de MP3</label>
+        <label>Enlace de Spotify o nombre de MP3</label>
         <input type="text" id="song-src" placeholder="https://open.spotify.com/track/... o te-cantare.mp3">
       </div>
       <div class="form-group">
@@ -2411,12 +2474,12 @@
       applyProgressiveUnlocks(false);
     };
 
-    function showToast(msg) {
+    function showToast(msg, duration = 4500) {
       const toast = document.getElementById("unlock-toast");
       toast.textContent = msg;
       toast.classList.add("show");
       clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => toast.classList.remove("show"), 4200);
+      window._toastTimer = setTimeout(() => toast.classList.remove("show"), duration);
     }
 
     // ANIMACIÓN ROMÁNTICA DE 2 SEGUNDOS AL ABRIR EL REGALO
@@ -2466,8 +2529,10 @@
       snowLayer.appendChild(flake);
     }
 
-    // TEMPORIZADOR EN VIVO DESDE 13 SEPTIEMBRE 2026 22:00
+    // TEMPORIZADOR EN VIVO DESDE 13 SEPTIEMBRE 2026 22:00 + CUENTA ATRÁS CASILLA 25
     const startDate = new Date("2026-09-13T22:00:00");
+    const christmasNoonDate = new Date("2026-12-25T12:00:00");
+
     function updateTimer() {
       const now = new Date();
       let diff = Math.max(0, Math.floor((now - startDate) / 1000));
@@ -2481,6 +2546,25 @@
       document.getElementById("t-hours").textContent = String(hours).padStart(2, "0");
       document.getElementById("t-mins").textContent = String(mins).padStart(2, "0");
       document.getElementById("t-secs").textContent = String(secs).padStart(2, "0");
+
+      const cd25El = document.getElementById("countdown-25-live");
+      if (cd25El) {
+        const diff25 = christmasNoonDate - now;
+        if (diff25 <= 0) {
+          renderAdvent();
+        } else {
+          let s25 = Math.floor(diff25 / 1000);
+          const d25 = Math.floor(s25 / 86400);
+          s25 %= 86400;
+          const h25 = Math.floor(s25 / 3600);
+          s25 %= 3600;
+          const m25 = Math.floor(s25 / 60);
+          const sec25 = s25 % 60;
+          cd25El.textContent = d25 > 0
+            ? `⏳ Faltan ${d25}d ${String(h25).padStart(2,"0")}h ${String(m25).padStart(2,"0")}m ${String(sec25).padStart(2,"0")}s para las 12:00 del 25 de dic`
+            : `⏳ Faltan ${String(h25).padStart(2,"0")}h ${String(m25).padStart(2,"0")}m ${String(sec25).padStart(2,"0")}s para las 12:00`;
+        }
+      }
     }
     updateTimer();
     setInterval(updateTimer, 1000);
@@ -2658,7 +2742,7 @@
         { day: 22, gift: "Vale para ver cualquier cosa relacionada con Taylor 🎤", opened: false },
         { day: 23, gift: "Sorpresa pendiente de revelar ✨", opened: false },
         { day: 24, gift: "Sorpresa pendiente de revelar ✨", opened: false },
-        { day: 25, gift: "¡EL GRAN REGALO DEL DÍA 25 ES ESTA WEB! ❤️ Toda nuestra historia, nuestros recuerdos, boutique OOTD, álbum de cromos, cápsula del tiempo y todo lo que nos queda por vivir juntos.", opened: true }
+        { day: 25, gift: "¡EL GRAN REGALO DEL DÍA 25 ES ESTA WEB! ❤️ Toda nuestra historia, nuestros recuerdos, boutique OOTD, álbum de cromos, cápsula del tiempo y todo lo que nos queda por vivir juntos.", opened: false }
       ],
       albumPages: [
         {
@@ -2787,6 +2871,9 @@
           capsules: Array.isArray(remote.capsules) ? remote.capsules : structuredClone(defaultData.capsules),
           vouchers: Array.isArray(remote.vouchers) ? remote.vouchers : structuredClone(defaultData.vouchers)
         };
+        if (syncOpenedAdventVouchers()) {
+          await syncToCloud();
+        }
         badge.textContent = "🟢 Sincronizado en ambos móviles";
         renderAll();
       } else {
@@ -2798,6 +2885,71 @@
       document.getElementById("sync-status").textContent = "🟡 Modo local activo";
       renderAll();
     });
+
+    /* =========================================================
+       CONEXIÓN AUTOMÁTICA DE VALES DEL CALENDARIO DE ADVIENTO
+       ========================================================= */
+    const adventVoucherDescriptions = {
+      3: "Para disfrutar juntos del partidazo cuando tú digas ⚽",
+      6: "Tú eliges la peli, las palomitas y la manta 🎬",
+      8: "Una tarde entera sin prisas dedicada 100% a nosotros ❤️",
+      11: "Maletas listas para nuestra próxima escapada juntos ✈️",
+      12: "Una noche especial cenando en el sitio que más te apetezca 🍝",
+      22: "Maratón, concierto o documental de Taylor Swift sin quejas 🎤"
+    };
+
+    function isVoucherGiftText(giftText) {
+      return /^vale\b/i.test((giftText || "").trim());
+    }
+
+    function syncOpenedAdventVouchers() {
+      let changed = false;
+      (state.adventDays || []).forEach(d => {
+        if (d.day !== 25 && d.opened && isVoucherGiftText(d.gift)) {
+          const vId = `adv_v_${d.day}`;
+          if (!state.vouchers.some(v => v.id === vId)) {
+            state.vouchers.push({
+              id: vId,
+              title: d.gift,
+              desc: adventVoucherDescriptions[d.day] || `Desbloqueado en la casilla #${d.day} del Calendario de Adviento 🎁`,
+              redeemed: false,
+              redeemedDate: "",
+              fromAdventDay: d.day
+            });
+            changed = true;
+          }
+        }
+      });
+      return changed;
+    }
+
+    function awardAdventVoucherIfNeeded(adventItem) {
+      if (!adventItem || adventItem.day === 25) return null;
+      if (!isVoucherGiftText(adventItem.gift)) return null;
+
+      const vId = `adv_v_${adventItem.day}`;
+      const existing = state.vouchers.find(v => v.id === vId);
+      if (existing) return existing;
+
+      const newVoucher = {
+        id: vId,
+        title: adventItem.gift,
+        desc: adventVoucherDescriptions[adventItem.day] || `Desbloqueado en la casilla #${adventItem.day} del Calendario de Adviento 🎁`,
+        redeemed: false,
+        redeemedDate: "",
+        fromAdventDay: adventItem.day
+      };
+      state.vouchers.unshift(newVoucher);
+      return newVoucher;
+    }
+
+    function pulseVouchersNavTab() {
+      const navLink = document.querySelector('.nav-pill a[data-sec="vales"]');
+      if (navLink && !navLink.classList.contains("nav-hidden")) {
+        navLink.classList.add("nav-pulse-voucher");
+        setTimeout(() => navLink.classList.remove("nav-pulse-voucher"), 5500);
+      }
+    }
 
     function compressImageFile(file, callback) {
       const reader = new FileReader();
@@ -2845,7 +2997,7 @@
     /* =========================================================
        BLOQUEO PROGRESIVO SIN SPOILERS EN BARRA NI EN TÍTULOS
        ========================================================= */
-    function applyProgressiveUnlocks(announceNew = false) {
+    function applyProgressiveUnlocks(announceNew = false, unlockedVoucherTitle = null) {
       const openedCount = getOpenedAdventCount();
       const effectiveCount = adminPreviewMode ? 24 : openedCount;
 
@@ -2858,6 +3010,7 @@
 
       const sections = Array.from(document.querySelectorAll("section[data-req]"));
       let nextLockedSec = null;
+      let newlyUnlockedSectionLabel = null;
 
       sections.forEach((sec, index) => {
         const req = parseInt(sec.dataset.req, 10);
@@ -2879,7 +3032,7 @@
             setTimeout(() => window.loveMapInstance.invalidateSize(), 150);
           }
           if (announceNew && lastKnownOpenedCount !== null && lastKnownOpenedCount < req && openedCount >= req) {
-            showToast(`🎉 ¡Has desbloqueado: ${label}!`);
+            newlyUnlockedSectionLabel = label;
           }
         } else {
           sec.classList.add("section-locked");
@@ -2901,6 +3054,22 @@
         }
       });
 
+      if (unlockedVoucherTitle && newlyUnlockedSectionLabel) {
+        showToast(`🎟️ ¡Nuevo vale añadido: «${unlockedVoucherTitle}» y desbloqueado: ${newlyUnlockedSectionLabel}!`, 5500);
+        pulseVouchersNavTab();
+      } else if (unlockedVoucherTitle) {
+        const valesUnlocked = effectiveCount >= 3;
+        showToast(
+          valesUnlocked
+            ? `🎟️ ¡Nuevo vale añadido a tu cartera: ${unlockedVoucherTitle}!`
+            : `🎟️ ¡Nuevo vale ganado: ${unlockedVoucherTitle}! (Abre ${3 - openedCount} casilla${3 - openedCount === 1 ? "" : "s"} más para ver tu cartera)`,
+          5200
+        );
+        pulseVouchersNavTab();
+      } else if (newlyUnlockedSectionLabel) {
+        showToast(`🎉 ¡Has desbloqueado: ${newlyUnlockedSectionLabel}!`, 4500);
+      }
+
       if (nextHint) {
         if (openedCount >= 24) {
           nextHint.textContent = "✨ ¡Has desbloqueado toda la web al 100%!";
@@ -2917,6 +3086,7 @@
       renderChristmasGlobe();
       renderAdvent();
       renderMemories();
+      renderVouchers();
       renderPlans();
       renderBoutique();
       renderMap();
@@ -2925,7 +3095,6 @@
       renderMuseum();
       renderSongs();
       renderAlbum();
-      renderVouchers();
       applyProgressiveUnlocks(false);
     }
 
@@ -3220,26 +3389,53 @@
     };
 
     /* =========================================================
-       CALENDARIO DE ADVIENTO
+       CALENDARIO DE ADVIENTO (CASILLA 25 CERRADA + CUENTA ATRÁS)
        ========================================================= */
     function renderAdvent() {
       const container = document.getElementById("advent-container");
       if (!container || !state.adventDays) return;
 
+      const openedCount = getOpenedAdventCount();
+      const now = new Date();
+      const isTimeFor25 = now >= christmasNoonDate;
+      const isDay25Unlocked = adminPreviewMode || (openedCount >= 24 && isTimeFor25);
+
       const doorsHtml = state.adventDays.map(item => {
         if (item.day === 25) {
-          return `
-            <div class="advent-day-25">
-              ${adminPreviewMode ? `
-                <div class="advent-door-tools">
-                  <button class="mini-tool-btn" onclick="openAdventModal(25)" title="Editar mensaje del día 25">✏️</button>
-                </div>
-              ` : ""}
-              <div class="advent-25-tag">🎄 DÍA 25 · REGALO FINAL DESBLOQUEADO</div>
-              <h3>✨ 25 de Diciembre · Nuestra Web ✨</h3>
-              <p>${item.gift}</p>
-            </div>
-          `;
+          if (isDay25Unlocked) {
+            return `
+              <div class="advent-day-25 unlocked-25">
+                ${adminPreviewMode ? `
+                  <div class="advent-door-tools">
+                    <button class="mini-tool-btn" onclick="openAdventModal(25)" title="Editar mensaje del día 25">✏️</button>
+                  </div>
+                ` : ""}
+                <div class="advent-25-tag">🎄 DÍA 25 · GRAN REGALO FINAL DESBLOQUEADO</div>
+                <h3>✨ 25 de Diciembre · Nuestra Web ✨</h3>
+                <p>${item.gift}</p>
+              </div>
+            `;
+          } else {
+            const countdownBlock = openedCount >= 24
+              ? `<div class="countdown-25-pill" id="countdown-25-live">⏳ Calculando tiempo hasta las 12:00 del 25 de dic...</div>`
+              : `<div style="font-size:0.82rem; font-weight:700; color:#fde047; margin-top:10px;">Progreso: ${openedCount} / 24 cartas abiertas</div>`;
+
+            return `
+              <div class="advent-day-25 locked-25">
+                ${adminPreviewMode ? `
+                  <div class="advent-door-tools">
+                    <button class="mini-tool-btn" onclick="openAdventModal(25)" title="Editar mensaje del día 25">✏️</button>
+                  </div>
+                ` : ""}
+                <div class="advent-25-tag">🔒 DÍA 25 · GRAN SORPRESA FINAL</div>
+                <h3>⏳ Toca esperar al final...</h3>
+                <p>${openedCount >= 24
+                  ? "¡Ya has abierto las 24 cartas! Solo falta esperar a las 12:00 del 25 de diciembre para abrir el gran regalo final."
+                  : "Este último regalo permanecerá cerrado bajo llave hasta que saques las 24 cartas de la Bola de Navidad."}</p>
+                ${countdownBlock}
+              </div>
+            `;
+          }
         }
 
         if (item.opened) {
@@ -3282,9 +3478,16 @@
       if (adminPreviewMode) {
         item.opened = !item.opened;
         if (state.blinkingDay === dayNum && item.opened) state.blinkingDay = null;
+        let awardedVoucher = null;
+        if (item.opened) {
+          awardedVoucher = awardAdventVoucherIfNeeded(item);
+        } else {
+          state.vouchers = state.vouchers.filter(v => v.id !== `adv_v_${dayNum}`);
+        }
         renderChristmasGlobe();
         renderAdvent();
-        applyProgressiveUnlocks(true);
+        renderVouchers();
+        applyProgressiveUnlocks(true, awardedVoucher ? awardedVoucher.title : null);
         await syncToCloud();
         return;
       }
@@ -3292,9 +3495,11 @@
       if (!item.opened && state.blinkingDay === dayNum) {
         item.opened = true;
         state.blinkingDay = null;
+        const awardedVoucher = awardAdventVoucherIfNeeded(item);
         renderChristmasGlobe();
         renderAdvent();
-        applyProgressiveUnlocks(true);
+        renderVouchers();
+        applyProgressiveUnlocks(true, awardedVoucher ? awardedVoucher.title : null);
         await syncToCloud();
       } else if (!item.opened) {
         showToast("🔮 ¡Primero tienes que pedir un número en la Bola de Navidad!");
@@ -3309,8 +3514,14 @@
       if (!item || dayNum === 25) return;
       item.opened = !item.opened;
       if (state.blinkingDay === dayNum && item.opened) state.blinkingDay = null;
+      if (item.opened) {
+        awardAdventVoucherIfNeeded(item);
+      } else {
+        state.vouchers = state.vouchers.filter(v => v.id !== `adv_v_${dayNum}`);
+      }
       renderChristmasGlobe();
       renderAdvent();
+      renderVouchers();
       applyProgressiveUnlocks(false);
       await syncToCloud();
     };
@@ -3329,9 +3540,17 @@
       const gift = document.getElementById("adv-gift").value.trim();
       if (!gift) return;
       const item = state.adventDays.find(d => d.day === dayNum);
-      if (item) item.gift = gift;
+      if (item) {
+        item.gift = gift;
+        if (item.opened && isVoucherGiftText(gift)) {
+          const existingV = state.vouchers.find(v => v.id === `adv_v_${dayNum}`);
+          if (existingV) existingV.title = gift;
+          else awardAdventVoucherIfNeeded(item);
+        }
+      }
       closeModal("advent-modal");
       renderAdvent();
+      renderVouchers();
       await syncToCloud();
     };
 
@@ -3756,7 +3975,7 @@
     };
 
     /* =========================================================
-       RECUERDOS, RAZONES, MUSEO, MÚSICA, PLANES, VALES, HIELO
+       RECUERDOS, RAZONES, MUSEO, MÚSICA (CON APP SPOTIFY), PLANES, VALES
        ========================================================= */
     function renderMemories() {
       const container = document.getElementById("memories-container");
@@ -3831,15 +4050,19 @@
     function formatSpotifyEmbed(url) {
       const match = url.match(/open\.spotify\.com\/(?:intl-[a-z]{2}\/)?(track|album|playlist)\/([a-zA-Z0-9]+)/);
       if (match) {
-        return `<iframe class="spotify-embed" src="https://open.spotify.com/embed/${match[1]}/${match[2]}?utm_source=generator" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>`;
+        const directUrl = `https://open.spotify.com/${match[1]}/${match[2]}`;
+        return `
+          <iframe class="spotify-embed" src="https://open.spotify.com/embed/${match[1]}/${match[2]}?utm_source=generator" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+          <a href="${directUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-spotify btn-sm" style="margin-top:6px; width:100%;">🎧 Abrir canción entera en Spotify</a>
+        `;
       }
-      return `<a href="${url}" target="_blank" class="btn btn-outline btn-sm">Abrir en Spotify ↗</a>`;
+      return `<a href="${url}" target="_blank" rel="noopener noreferrer" class="btn btn-spotify btn-sm">🎧 Abrir en Spotify ↗</a>`;
     }
 
     window.handleAudioFallback = (el, origSrc) => {
-      if (!el.dataset.triedAlt && origSrc === "te-cantare.mp3") {
+      if (!el.dataset.triedAlt && origSrc.toLowerCase().includes("cantare")) {
         el.dataset.triedAlt = "1";
-        el.src = "Te-cantare.mp3";
+        el.src = origSrc === "te-cantare.mp3" ? "Te-cantare.mp3" : "te-cantare.mp3";
         el.load();
       } else {
         const warn = el.nextElementSibling;
@@ -3918,7 +4141,8 @@
     function renderVouchers() {
       const container = document.getElementById("vouchers-container");
       container.innerHTML = state.vouchers.map(v => `
-        <div class="voucher ${v.redeemed ? 'redeemed' : ''}">
+        <div class="voucher ${v.redeemed ? 'redeemed' : ''} ${v.fromAdventDay ? 'from-advent' : ''}">
+          ${v.fromAdventDay ? `<span class="voucher-origin-tag">🎁 Ganado en el Día ${v.fromAdventDay}</span>` : ""}
           <div class="card-actions">
             <button class="icon-btn" onclick="deleteVoucher('${v.id}')" title="Eliminar vale">🗑️</button>
           </div>
@@ -4193,21 +4417,67 @@
       await syncToCloud();
     };
 
-    // CUBITO DE HIELO
+    // CUBITO DE HIELO (10 PREGUNTAS SOBRE VUESTRA HISTORIA Y LA WEB)
     const quizData = [
-      { q: "¿Cuál es nuestra canción por excelencia?", options: ["Bad Bunny - Baile Inolvidable", "Taylor Swift"], correct: 0, prank: true },
-      { q: "¿Dónde empezó realmente nuestra historia?", options: ["En una cafetería", "En la piscina", "En un concierto"], correct: 1 },
-      { q: "¿Qué fecha marca nuestro contador en lo alto de la web?", options: ["13 de septiembre a las 22:00", "31 de octubre a las 20:00", "24 de diciembre a las 00:00"], correct: 0 },
-      { q: "¿Qué compañero indispensable necesitamos para ir a patinar sobre hielo?", options: ["Un trineo", "Un pingüino 🐧", "Dos bufandas"], correct: 1 },
-      { q: "¿Qué me dejabas cada vez que me tocaba cerrar el gym?", options: ["Un café frío", "Notas escritas a mano ❤️", "Una lista de tareas"], correct: 1 }
+      {
+        q: "¿Quién es nuestro artista favorito por excelencia?",
+        options: ["Bad Bunny", "Taylor Swift", "Manuela"],
+        correct: 0,
+        prank: true
+      },
+      {
+        q: "¿Qué día nos dimos nuestro primer beso (y aparece en el cromo #02 del álbum)?",
+        options: ["11 de septiembre", "13 de septiembre", "27 de septiembre"],
+        correct: 0
+      },
+      {
+        q: "¿Qué grupo tocó en directo aquella noche mágica del 13 de septiembre?",
+        options: ["Los Chunguitos", "Estopa", "Melendi"],
+        correct: 0
+      },
+      {
+        q: "¿Cuántas notas tuyas del gym tenemos enmarcadas en «Nuestro Museo»?",
+        options: ["16 notas", "10 notas", "24 notas"],
+        correct: 0
+      },
+      {
+        q: "¿Qué canción de Serko y Dilas suena en nuestra Banda Sonora?",
+        options: ["Te Cantaré", "Superestrella", "Baile Inolvidable"],
+        correct: 0
+      },
+      {
+        q: "¿Qué fecha y hora exacta marca el contador de «Tiempo juntos» en lo alto de la web?",
+        options: ["13 de septiembre a las 22:00", "11 de septiembre a las 20:00", "27 de septiembre a las 21:30"],
+        correct: 0
+      },
+      {
+        q: "¿Cómo se llama el laboratorio de nuestra Cápsula del Tiempo?",
+        options: ["CHRONO-LAB // UNIDAD D&L-09", "TIME-BOX 2026", "CÁPSULA SECRETA D&L"],
+        correct: 0
+      },
+      {
+        q: "¿Cuántos stickers distintos de nosotros hay repartidos por toda la web?",
+        options: ["10 stickers", "6 stickers", "15 stickers"],
+        correct: 0
+      },
+      {
+        q: "¿Cuál es el precio simbólico de todos los outfits en nuestra D&L Boutique?",
+        options: ["1000 besos 💋", "500 abrazos", "Una cena"],
+        correct: 0
+      },
+      {
+        q: "¿Qué estadio inglés tenemos marcado con una ⭐ en nuestro mapa de viajes soñados?",
+        options: ["Anfield · Liverpool", "Old Trafford", "Santiago Bernabéu"],
+        correct: 0
+      }
     ];
 
     let quizStep = 0;
-    const crackSymbols = ["", "⚡", "💥", "✨", "🔥", "🎉"];
+    const crackSymbols = ["", "❄️", "💧", "⚡", "🔨", "💥", "✨", "🔥", "💫", "❤️‍🔥", "🎉"];
 
     function renderQuiz() {
       const qObj = quizData[quizStep];
-      document.getElementById("ice-progress").textContent = `Golpe ${quizStep + 1} de 5`;
+      document.getElementById("ice-progress").textContent = `Golpe ${quizStep + 1} de ${quizData.length}`;
       document.getElementById("ice-question").textContent = qObj.q;
       document.getElementById("ice-feedback").textContent = "";
       const opts = document.getElementById("ice-options");
@@ -4247,7 +4517,7 @@
         document.getElementById("ice-cracks").textContent = crackSymbols[quizStep] || "💥";
 
         if (quizStep < quizData.length) {
-          feedback.textContent = "¡Golpe certero! El hielo se agrieta...";
+          feedback.textContent = `¡Golpe certero (${quizStep}/${quizData.length})! El hielo se agrieta...`;
           setTimeout(renderQuiz, 650);
         } else {
           cube.innerHTML = "❤️‍🔥";
