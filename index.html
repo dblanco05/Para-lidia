@@ -57,7 +57,7 @@
       to { transform: translateY(105vh) rotate(360deg); }
     }
 
-    /* SOBRE INICIAL CREMA CON ANIMACIÓN ROMÁNTICA DE 2 SEGUNDOS */
+    /* SOBRE INICIAL CREMA CON ANIMACIÓN ROMÁNTICA */
     #envelope-screen {
       position: fixed;
       inset: 0;
@@ -195,16 +195,19 @@
       cursor: pointer;
       transition: all 0.2s ease;
     }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none !important; }
     .btn-primary {
       background: linear-gradient(135deg, var(--primary), var(--primary-dark));
       color: #fff;
       box-shadow: 0 8px 20px rgba(139, 30, 47, 0.26);
     }
-    .btn-primary:hover { transform: translateY(-2px); }
+    .btn-primary:hover:not(:disabled) { transform: translateY(-2px); }
     .btn-gold {
       background: linear-gradient(135deg, #d1a256, #ad7d32);
       color: #fff;
+      box-shadow: 0 8px 20px rgba(173, 125, 50, 0.28);
     }
+    .btn-gold:hover:not(:disabled) { transform: translateY(-2px); }
     .btn-outline {
       background: #fff;
       color: var(--primary);
@@ -261,10 +264,24 @@
       font-weight: 700;
       margin-bottom: 14px;
     }
+    .preview-banner {
+      display: none;
+      background: linear-gradient(135deg, #d1a256, #9e6f24);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin: 0 auto 12px;
+      width: fit-content;
+      cursor: pointer;
+    }
+    .preview-banner.active { display: inline-flex; align-items: center; gap: 6px; }
     header h1 {
       font-size: clamp(2.1rem, 5vw, 3.2rem);
       color: var(--primary-dark);
       margin-bottom: 10px;
+      user-select: none;
     }
     header p.subtitle {
       color: var(--text-muted);
@@ -349,8 +366,13 @@
       transition: 0.2s;
     }
     .nav-pill a:hover { background: var(--primary); color: #fff; }
+    .nav-pill a.nav-locked {
+      opacity: 0.58;
+      background: #f5efe6;
+      color: #826e70;
+    }
 
-    /* SECCIONES */
+    /* SECCIONES Y BLOQUEO PROGRESIVO */
     main {
       max-width: 1060px;
       margin: 0 auto;
@@ -366,7 +388,49 @@
       box-shadow: var(--shadow);
       border: 1px solid rgba(198, 150, 75, 0.24);
       position: relative;
+      transition: all 0.4s ease;
     }
+    section.section-locked {
+      background: linear-gradient(145deg, #f8f1e7, #efe3d2);
+      border: 2px dashed rgba(198, 150, 75, 0.55);
+    }
+    section.section-locked .section-content-body { display: none; }
+    section.section-locked .section-header button,
+    section.section-locked .section-header .btn { display: none !important; }
+    .locked-gate-box {
+      display: none;
+      text-align: center;
+      padding: 28px 16px 20px;
+      background: rgba(255, 253, 249, 0.78);
+      border-radius: 18px;
+      border: 1px solid rgba(198, 150, 75, 0.35);
+    }
+    section.section-locked .locked-gate-box { display: block; }
+    .locked-gate-icon { font-size: 2.5rem; margin-bottom: 8px; }
+    .locked-gate-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+      color: var(--primary-dark);
+      margin-bottom: 6px;
+    }
+    .locked-gate-desc {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      max-width: 460px;
+      margin: 0 auto 14px;
+    }
+    .locked-progress-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(139, 30, 47, 0.1);
+      color: var(--primary);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 5px 14px;
+      border-radius: 999px;
+    }
+
     .section-sticker {
       position: absolute;
       top: -34px;
@@ -393,8 +457,259 @@
     .section-sub { color: var(--text-muted); font-size: 0.9rem; margin-top: 2px; }
 
     /* =========================================================
+       BOLA DE NAVIDAD DE CARTAS (SORTEO DE NÚMEROS)
+       ========================================================= */
+    .globe-machine-wrapper {
+      background: radial-gradient(circle at 50% 25%, #5c101d 0%, #2d060d 65%, #180307 100%);
+      border: 2.5px solid var(--gold);
+      border-radius: 26px;
+      padding: 28px 20px 26px;
+      text-align: center;
+      color: #fdf6ea;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 20px 48px rgba(45, 6, 13, 0.35), inset 0 0 40px rgba(198, 150, 75, 0.22);
+    }
+    .globe-top-ring {
+      width: 44px;
+      height: 22px;
+      border: 4px solid var(--gold);
+      border-bottom: none;
+      border-radius: 22px 22px 0 0;
+      margin: 0 auto -2px;
+    }
+    .globe-cap {
+      width: 96px;
+      height: 24px;
+      background: linear-gradient(90deg, #9a6c24, #f4d694, #b58334);
+      border-radius: 10px 10px 4px 4px;
+      margin: 0 auto -12px;
+      position: relative;
+      z-index: 4;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.45);
+    }
+    .christmas-globe-sphere {
+      width: 265px;
+      height: 265px;
+      margin: 0 auto;
+      border-radius: 50%;
+      background: radial-gradient(circle at 32% 28%,
+        rgba(255, 255, 255, 0.45) 0%,
+        rgba(255, 244, 224, 0.16) 28%,
+        rgba(139, 30, 47, 0.25) 68%,
+        rgba(255, 215, 140, 0.35) 100%);
+      border: 3px solid rgba(235, 213, 173, 0.78);
+      box-shadow:
+        inset 0 0 38px rgba(255, 232, 185, 0.42),
+        inset -16px -18px 34px rgba(24, 3, 7, 0.65),
+        0 18px 42px rgba(0, 0, 0, 0.45);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 3;
+    }
+    .christmas-globe-sphere::after {
+      content: "";
+      position: absolute;
+      top: 18px;
+      left: 34px;
+      width: 72px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.35);
+      transform: rotate(-28deg);
+      pointer-events: none;
+    }
+    .globe-base {
+      width: 190px;
+      height: 34px;
+      background: linear-gradient(180deg, #d8ab5c 0%, #875b19 100%);
+      border: 2px solid #f7e1b5;
+      border-radius: 10px 10px 22px 22px;
+      margin: -14px auto 18px;
+      position: relative;
+      z-index: 4;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 700;
+      font-size: 0.9rem;
+      letter-spacing: 1.5px;
+      color: #2b060c;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.45);
+    }
+
+    /* CARTAS DENTRO DE LA BOLA */
+    .globe-envelopes-layer {
+      position: absolute;
+      inset: 14px;
+      border-radius: 50%;
+    }
+    .mini-env {
+      position: absolute;
+      width: 38px;
+      height: 27px;
+      background: linear-gradient(145deg, #fffdf8, #f1dec0);
+      border: 1.5px solid var(--gold);
+      border-radius: 5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+      transition: transform 0.3s ease;
+      animation: gentleFloat 3.4s ease-in-out infinite alternate;
+    }
+    .mini-env::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 12px;
+      background: rgba(198, 150, 75, 0.25);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+    }
+    @keyframes gentleFloat {
+      0% { transform: translateY(0px) rotate(var(--r, 0deg)); }
+      100% { transform: translateY(-7px) rotate(calc(var(--r, 0deg) + 8deg)); }
+    }
+
+    /* ESTADO GIRANDO EN LA BOLA */
+    .globe-machine-wrapper.drawing .christmas-globe-sphere {
+      animation: globeShake 0.22s infinite alternate;
+      box-shadow:
+        inset 0 0 50px rgba(255, 223, 128, 0.8),
+        0 0 42px rgba(235, 213, 173, 0.55);
+    }
+    @keyframes globeShake {
+      0% { transform: rotate(-2.5deg) scale(1.01); }
+      100% { transform: rotate(2.5deg) scale(1.02); }
+    }
+    .globe-machine-wrapper.drawing .mini-env {
+      animation: swirlInside 0.52s linear infinite !important;
+    }
+    @keyframes swirlInside {
+      0% { transform: translate(0, 0) rotate(0deg) scale(1.05); }
+      25% { transform: translate(20px, -24px) rotate(90deg); }
+      50% { transform: translate(-18px, -32px) rotate(180deg); }
+      75% { transform: translate(-24px, 16px) rotate(270deg); }
+      100% { transform: translate(0, 0) rotate(360deg) scale(1.05); }
+    }
+
+    /* CARTAS FLOTANDO POR TODA LA WEB DURANTE LOS 5 SEGUNDOS */
+    .flying-web-envelope {
+      position: fixed;
+      z-index: 9800;
+      pointer-events: none;
+      width: 54px;
+      height: 38px;
+      background: linear-gradient(145deg, #fffdf8, #f3dfc1);
+      border: 2px solid var(--gold);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.35);
+      animation: flyAcrossScreen 5s cubic-bezier(0.25, 0.8, 0.35, 1) forwards;
+    }
+    .flying-web-envelope::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 16px;
+      background: rgba(139, 30, 47, 0.16);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+    }
+    @keyframes flyAcrossScreen {
+      0% { opacity: 0; transform: translate(0, 0) scale(0.3) rotate(0deg); }
+      12% { opacity: 1; }
+      45% { transform: translate(var(--mx1), var(--my1)) scale(1.15) rotate(190deg); }
+      82% { opacity: 1; transform: translate(var(--mx2), var(--my2)) scale(1.05) rotate(380deg); }
+      100% { opacity: 0; transform: translate(var(--mx3), var(--my3)) scale(0.4) rotate(520deg); }
+    }
+
+    /* RESULTADO DENTRO DE LA BOLA */
+    .globe-result-overlay {
+      position: relative;
+      z-index: 5;
+      background: rgba(34, 5, 10, 0.84);
+      backdrop-filter: blur(4px);
+      border: 1.5px solid var(--gold);
+      border-radius: 18px;
+      padding: 12px 16px;
+      max-width: 215px;
+      display: none;
+      animation: popWinner 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .globe-result-overlay.active { display: block; }
+    @keyframes popWinner {
+      0% { transform: scale(0.5); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .globe-countdown-big {
+      font-family: 'Playfair Display', serif;
+      font-size: 3.1rem;
+      font-weight: 700;
+      color: var(--gold-light);
+      line-height: 1;
+      text-shadow: 0 0 18px rgba(235, 213, 173, 0.7);
+    }
+    .globe-winner-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.8rem;
+      font-weight: 700;
+      color: #fde047;
+      line-height: 1.05;
+    }
+    .globe-status-bar {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(235, 213, 173, 0.28);
+      border-radius: 14px;
+      padding: 11px 16px;
+      max-width: 490px;
+      margin: 0 auto 16px;
+      font-size: 0.88rem;
+      color: var(--gold-light);
+    }
+
+    /* =========================================================
        CALENDARIO DE ADVIENTO (CASILLAS 1 A 24 + CASILLA 25 GRANDE)
        ========================================================= */
+    .advent-progress-bar-wrap {
+      background: var(--bg-cream);
+      border: 1px solid #e6d5be;
+      border-radius: 16px;
+      padding: 12px 16px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .advent-progress-track {
+      flex: 1;
+      min-width: 180px;
+      height: 10px;
+      background: #e9dccb;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .advent-progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), var(--gold));
+      border-radius: 999px;
+      transition: width 0.4s ease;
+    }
     .advent-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -433,6 +748,26 @@
     .advent-door.closed:nth-child(3n) {
       background: linear-gradient(145deg, #214738, #122920);
     }
+
+    /* PARPADEO LLAMATIVO EN LA CASILLA ELEGIDA POR LA BOLA */
+    .advent-door.blinking-target {
+      background: linear-gradient(145deg, #b82238, #780d1d) !important;
+      border: 3px solid #fde047 !important;
+      color: #fff !important;
+      animation: blinkChosenDoor 0.75s ease-in-out infinite alternate;
+      z-index: 6;
+    }
+    @keyframes blinkChosenDoor {
+      0% {
+        transform: scale(1);
+        box-shadow: 0 0 0 3px rgba(253, 224, 71, 0.65), 0 10px 24px rgba(139, 30, 47, 0.4);
+      }
+      100% {
+        transform: scale(1.07);
+        box-shadow: 0 0 0 8px rgba(253, 224, 71, 0.95), 0 0 34px rgba(253, 224, 71, 0.85);
+      }
+    }
+
     .advent-door-num {
       font-family: 'Playfair Display', serif;
       font-size: 2rem;
@@ -444,18 +779,26 @@
       font-size: 0.72rem;
       text-transform: uppercase;
       letter-spacing: 0.8px;
-      opacity: 0.85;
+      opacity: 0.9;
+    }
+    .advent-door.blinking-target .advent-door-hint {
+      background: #fde047;
+      color: #4a0b14;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+      opacity: 1;
     }
     .advent-door.opened {
       background: linear-gradient(145deg, #fffdf9, #f7ecdc);
       border: 2px solid var(--gold);
       color: var(--text-main);
       box-shadow: 0 8px 18px rgba(42, 28, 30, 0.08);
-      animation: revealDoor 0.45s cubic-bezier(0.22, 1, 0.36, 1);
       justify-content: space-between;
+      animation: revealDoor 0.45s cubic-bezier(0.22, 1, 0.36, 1);
     }
     @keyframes revealDoor {
-      0% { transform: scale(0.92) rotateY(25deg); opacity: 0.5; }
+      0% { transform: scale(0.9) rotateY(25deg); opacity: 0.5; }
       100% { transform: scale(1) rotateY(0deg); opacity: 1; }
     }
     .advent-opened-badge {
@@ -520,25 +863,33 @@
       margin-bottom: 10px;
       letter-spacing: 0.5px;
     }
-    .advent-day-25 h3 {
-      font-size: 1.55rem;
-      color: var(--primary-dark);
-      margin-bottom: 8px;
+    .advent-day-25 h3 { font-size: 1.55rem; color: var(--primary-dark); margin-bottom: 8px; }
+    .advent-day-25 p { font-size: 0.96rem; color: var(--text-main); max-width: 640px; margin: 0 auto; font-weight: 500; }
+
+    /* TOAST NOTIFICACIÓN DE SECCIÓN DESBLOQUEADA */
+    .unlock-toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(120px);
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #fff;
+      border: 2px solid var(--gold);
+      padding: 14px 22px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.35);
+      z-index: 9500;
+      opacity: 0;
+      transition: all 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      text-align: center;
+      max-width: 92vw;
     }
-    .advent-day-25 p {
-      font-size: 0.96rem;
-      color: var(--text-main);
-      max-width: 640px;
-      margin: 0 auto;
-      font-weight: 500;
-    }
+    .unlock-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
     /* RECUERDOS */
-    .memories-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
-      gap: 22px;
-    }
+    .memories-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 22px; }
     .polaroid {
       background: #fff;
       border: 1px solid #ede2d4;
@@ -559,39 +910,14 @@
       align-items: center;
       justify-content: center;
     }
-    .polaroid-media img, .polaroid-media video {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-    .card-actions {
-      position: absolute;
-      top: 10px;
-      right: 10px;
-      display: flex;
-      gap: 6px;
-      z-index: 5;
-    }
-    .polaroid-date {
-      font-size: 0.76rem;
-      font-weight: 700;
-      color: var(--gold);
-      text-transform: uppercase;
-      margin-top: 12px;
-    }
+    .polaroid-media img, .polaroid-media video { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .card-actions { position: absolute; top: 10px; right: 10px; display: flex; gap: 6px; z-index: 5; }
+    .polaroid-date { font-size: 0.76rem; font-weight: 700; color: var(--gold); text-transform: uppercase; margin-top: 12px; }
     .polaroid h3 { font-size: 1.16rem; color: var(--primary-dark); margin: 4px 0 6px; }
     .polaroid p { font-size: 0.89rem; color: var(--text-muted); }
 
-    /* MAPA INTERACTIVO DE NUESTRAS CITAS Y VIAJES */
-    .map-legend {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 14px;
-      font-size: 0.84rem;
-      font-weight: 600;
-    }
+    /* MAPA INTERACTIVO */
+    .map-legend { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 14px; font-size: 0.84rem; font-weight: 600; }
     .legend-pill {
       display: inline-flex;
       align-items: center;
@@ -601,20 +927,8 @@
       border-radius: 999px;
       border: 1px solid #e5d6c3;
     }
-    #love-map {
-      width: 100%;
-      height: 390px;
-      border-radius: 18px;
-      border: 2px solid #e2cbb0;
-      z-index: 1;
-      overflow: hidden;
-    }
-    .places-chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 14px;
-    }
+    #love-map { width: 100%; height: 390px; border-radius: 18px; border: 2px solid #e2cbb0; z-index: 1; overflow: hidden; }
+    .places-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
     .place-chip-wrap {
       display: inline-flex;
       align-items: center;
@@ -637,10 +951,7 @@
       align-items: center;
       gap: 6px;
     }
-    .place-chip-btn:hover {
-      background: var(--primary);
-      color: #fff;
-    }
+    .place-chip-btn:hover { background: var(--primary); color: #fff; }
     .place-chip-del {
       background: transparent;
       border: none;
@@ -650,10 +961,7 @@
       color: #9e4747;
       cursor: pointer;
     }
-    .place-chip-del:hover {
-      background: #fee2e2;
-      color: #b91c1c;
-    }
+    .place-chip-del:hover { background: #fee2e2; color: #b91c1c; }
 
     /* MÁQUINA DEL TIEMPO DE LABORATORIO + CÁPSULA */
     .lab-machine-wrapper {
@@ -696,23 +1004,9 @@
       padding: 4px 10px;
       border-radius: 999px;
     }
-    .led-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #38bdf8;
-      box-shadow: 0 0 8px #38bdf8;
-    }
-    .lab-machine-wrapper.sealing .led-dot {
-      background: #fbbf24;
-      box-shadow: 0 0 12px #fbbf24;
-      animation: blinkLed 0.35s infinite alternate;
-    }
-    @keyframes blinkLed {
-      from { opacity: 0.3; }
-      to { opacity: 1; }
-    }
-
+    .led-dot { width: 8px; height: 8px; border-radius: 50%; background: #38bdf8; box-shadow: 0 0 8px #38bdf8; }
+    .lab-machine-wrapper.sealing .led-dot { background: #fbbf24; box-shadow: 0 0 12px #fbbf24; animation: blinkLed 0.35s infinite alternate; }
+    @keyframes blinkLed { from { opacity: 0.3; } to { opacity: 1; } }
     .lab-chamber {
       width: 210px;
       height: 220px;
@@ -736,11 +1030,7 @@
     .lab-glass-tube {
       width: 156px;
       flex: 1;
-      background: linear-gradient(90deg,
-        rgba(56, 189, 248, 0.22) 0%,
-        rgba(255, 255, 255, 0.16) 22%,
-        rgba(14, 165, 233, 0.08) 55%,
-        rgba(56, 189, 248, 0.26) 100%);
+      background: linear-gradient(90deg, rgba(56, 189, 248, 0.22) 0%, rgba(255, 255, 255, 0.16) 22%, rgba(14, 165, 233, 0.08) 55%, rgba(56, 189, 248, 0.26) 100%);
       border-left: 2.5px solid rgba(186, 230, 253, 0.65);
       border-right: 2.5px solid rgba(186, 230, 253, 0.65);
       position: relative;
@@ -754,27 +1044,9 @@
       box-shadow: inset 0 0 38px rgba(251, 191, 36, 0.65), 0 0 28px rgba(56, 189, 248, 0.55);
       animation: chamberVibrate 0.18s infinite;
     }
-    @keyframes chamberVibrate {
-      0%, 100% { transform: translateX(0); }
-      25% { transform: translateX(-2px); }
-      75% { transform: translateX(2px); }
-    }
-
-    .lab-core-rings {
-      position: relative;
-      width: 108px;
-      height: 108px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .ring-outer {
-      position: absolute;
-      inset: 0;
-      border-radius: 50%;
-      border: 3px dashed #38bdf8;
-      animation: spinSlow 9s linear infinite;
-    }
+    @keyframes chamberVibrate { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-2px); } 75% { transform: translateX(2px); } }
+    .lab-core-rings { position: relative; width: 108px; height: 108px; display: flex; align-items: center; justify-content: center; }
+    .ring-outer { position: absolute; inset: 0; border-radius: 50%; border: 3px dashed #38bdf8; animation: spinSlow 9s linear infinite; }
     .ring-inner {
       position: absolute;
       inset: 14px;
@@ -784,47 +1056,15 @@
       border-bottom-color: transparent;
       animation: spinReverse 5s linear infinite;
     }
-    .lab-machine-wrapper.sealing .ring-outer {
-      border-color: #fbbf24;
-      animation: spinSlow 0.8s linear infinite;
-    }
-    .lab-machine-wrapper.sealing .ring-inner {
-      border-color: #38bdf8;
-      border-top-color: transparent;
-      animation: spinReverse 0.55s linear infinite;
-    }
+    .lab-machine-wrapper.sealing .ring-outer { border-color: #fbbf24; animation: spinSlow 0.8s linear infinite; }
+    .lab-machine-wrapper.sealing .ring-inner { border-color: #38bdf8; border-top-color: transparent; animation: spinReverse 0.55s linear infinite; }
     @keyframes spinSlow { to { transform: rotate(360deg); } }
     @keyframes spinReverse { to { transform: rotate(-360deg); } }
-
-    .lab-core-center {
-      font-size: 2.1rem;
-      z-index: 2;
-      filter: drop-shadow(0 0 10px rgba(56, 189, 248, 0.8));
-      transition: transform 0.3s ease;
-    }
-    .lab-machine-wrapper.sealing .lab-core-center {
-      transform: scale(1.18);
-    }
-
-    .lab-bubble {
-      position: absolute;
-      bottom: -10px;
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: rgba(186, 230, 253, 0.75);
-      animation: riseBubble 3.2s infinite ease-in;
-    }
-    .lab-machine-wrapper.sealing .lab-bubble {
-      animation-duration: 0.75s;
-      background: #fde047;
-    }
-    @keyframes riseBubble {
-      0% { transform: translateY(0) scale(0.6); opacity: 0; }
-      30% { opacity: 0.9; }
-      100% { transform: translateY(-180px) scale(1.2); opacity: 0; }
-    }
-
+    .lab-core-center { font-size: 2.1rem; z-index: 2; filter: drop-shadow(0 0 10px rgba(56, 189, 248, 0.8)); transition: transform 0.3s ease; }
+    .lab-machine-wrapper.sealing .lab-core-center { transform: scale(1.18); }
+    .lab-bubble { position: absolute; bottom: -10px; width: 7px; height: 7px; border-radius: 50%; background: rgba(186, 230, 253, 0.75); animation: riseBubble 3.2s infinite ease-in; }
+    .lab-machine-wrapper.sealing .lab-bubble { animation-duration: 0.75s; background: #fde047; }
+    @keyframes riseBubble { 0% { transform: translateY(0) scale(0.6); opacity: 0; } 30% { opacity: 0.9; } 100% { transform: translateY(-180px) scale(1.2); opacity: 0; } }
     .lab-console {
       background: rgba(6, 14, 22, 0.82);
       border: 1.5px solid #2b5470;
@@ -836,103 +1076,24 @@
       position: relative;
       z-index: 2;
     }
-    .lab-console-text {
-      font-size: 0.85rem;
-      color: #bae6fd;
-    }
-    .lab-countdown-big {
-      display: none;
-      font-size: 2rem;
-      font-weight: 700;
-      color: #fbbf24;
-      text-shadow: 0 0 14px rgba(251, 191, 36, 0.65);
-      margin-top: 4px;
-    }
-    .lab-machine-wrapper.sealing .lab-countdown-big {
-      display: block;
-    }
+    .lab-console-text { font-size: 0.85rem; color: #bae6fd; }
+    .lab-countdown-big { display: none; font-size: 2rem; font-weight: 700; color: #fbbf24; text-shadow: 0 0 14px rgba(251, 191, 36, 0.65); margin-top: 4px; }
+    .lab-machine-wrapper.sealing .lab-countdown-big { display: block; }
 
-    .capsule-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
-      gap: 18px;
-    }
-    .capsule-card {
-      border-radius: 18px;
-      padding: 20px;
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 12px;
-      transition: 0.3s;
-    }
-    .capsule-card.newly-sealed {
-      animation: popNewCapsule 0.75s cubic-bezier(0.22, 1, 0.36, 1);
-      box-shadow: 0 0 0 3px #fbbf24, 0 16px 36px rgba(43, 20, 25, 0.35);
-    }
-    @keyframes popNewCapsule {
-      0% { opacity: 0; transform: translateY(-24px) scale(0.9); }
-      100% { opacity: 1; transform: translateY(0) scale(1); }
-    }
-    .capsule-card.locked {
-      background: linear-gradient(145deg, #2b1419, #491621);
-      color: #fdf6ea;
-      border: 1.5px solid var(--gold);
-      box-shadow: 0 12px 28px rgba(43, 20, 25, 0.2);
-    }
-    .capsule-card.unlocked {
-      background: linear-gradient(145deg, #fffdf9, #f7ecdc);
-      color: var(--text-main);
-      border: 2px solid var(--gold);
-    }
-    .capsule-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 0.74rem;
-      font-weight: 700;
-      padding: 4px 11px;
-      border-radius: 999px;
-      width: fit-content;
-    }
-    .capsule-card.locked .capsule-badge {
-      background: rgba(198, 150, 75, 0.22);
-      color: var(--gold-light);
-    }
-    .capsule-card.unlocked .capsule-badge {
-      background: rgba(30, 63, 50, 0.12);
-      color: var(--pine);
-    }
-    .capsule-countdown {
-      background: rgba(0, 0, 0, 0.28);
-      border: 1px solid rgba(235, 213, 173, 0.25);
-      border-radius: 12px;
-      padding: 10px;
-      text-align: center;
-      font-family: 'Playfair Display', serif;
-      font-size: 1.05rem;
-      color: var(--gold-light);
-    }
-    .capsule-message {
-      background: #fff;
-      border-radius: 12px;
-      padding: 14px;
-      font-size: 0.9rem;
-      color: var(--text-main);
-      border: 1px solid #eadbc5;
-      white-space: pre-line;
-    }
+    .capsule-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(275px, 1fr)); gap: 18px; }
+    .capsule-card { border-radius: 18px; padding: 20px; position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; transition: 0.3s; }
+    .capsule-card.newly-sealed { animation: popNewCapsule 0.75s cubic-bezier(0.22, 1, 0.36, 1); box-shadow: 0 0 0 3px #fbbf24, 0 16px 36px rgba(43, 20, 25, 0.35); }
+    @keyframes popNewCapsule { 0% { opacity: 0; transform: translateY(-24px) scale(0.9); } 100% { opacity: 1; transform: translateY(0) scale(1); } }
+    .capsule-card.locked { background: linear-gradient(145deg, #2b1419, #491621); color: #fdf6ea; border: 1.5px solid var(--gold); box-shadow: 0 12px 28px rgba(43, 20, 25, 0.2); }
+    .capsule-card.unlocked { background: linear-gradient(145deg, #fffdf9, #f7ecdc); color: var(--text-main); border: 2px solid var(--gold); }
+    .capsule-badge { display: inline-flex; align-items: center; gap: 6px; font-size: 0.74rem; font-weight: 700; padding: 4px 11px; border-radius: 999px; width: fit-content; }
+    .capsule-card.locked .capsule-badge { background: rgba(198, 150, 75, 0.22); color: var(--gold-light); }
+    .capsule-card.unlocked .capsule-badge { background: rgba(30, 63, 50, 0.12); color: var(--pine); }
+    .capsule-countdown { background: rgba(0, 0, 0, 0.28); border: 1px solid rgba(235, 213, 173, 0.25); border-radius: 12px; padding: 10px; text-align: center; font-family: 'Playfair Display', serif; font-size: 1.05rem; color: var(--gold-light); }
+    .capsule-message { background: #fff; border-radius: 12px; padding: 14px; font-size: 0.9rem; color: var(--text-main); border: 1px solid #eadbc5; white-space: pre-line; }
 
     /* 100 RAZONES */
-    .reasons-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-      gap: 12px;
-      max-height: 460px;
-      overflow-y: auto;
-      padding: 4px;
-    }
+    .reasons-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; max-height: 460px; overflow-y: auto; padding: 4px; }
     .reason-card {
       background: linear-gradient(145deg, #fffaf2, #f5e9d7);
       border: 1.5px solid #e2c799;
@@ -949,70 +1110,24 @@
       user-select: none;
     }
     .reason-card:hover { transform: translateY(-2px); }
-    .reason-card.flipped {
-      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-      border-color: var(--primary-dark);
-      color: #fff;
-    }
+    .reason-card.flipped { background: linear-gradient(135deg, var(--primary), var(--primary-dark)); border-color: var(--primary-dark); color: #fff; }
     .reason-num { font-family: 'Playfair Display', serif; font-size: 1.45rem; font-weight: 700; color: var(--primary); }
     .reason-card.flipped .reason-num { font-size: 0.75rem; color: var(--gold-light); margin-bottom: 4px; }
     .reason-text { font-size: 0.82rem; line-height: 1.35; font-weight: 500; }
 
     /* MUSEO */
-    .museum-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
-      gap: 20px;
-    }
-    .museum-frame {
-      background: linear-gradient(145deg, #d7b26d, #9e7430);
-      padding: 10px;
-      border-radius: 14px;
-      box-shadow: 0 10px 24px rgba(62, 42, 14, 0.16);
-      position: relative;
-      display: flex;
-      flex-direction: column;
-    }
+    .museum-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 20px; }
+    .museum-frame { background: linear-gradient(145deg, #d7b26d, #9e7430); padding: 10px; border-radius: 14px; box-shadow: 0 10px 24px rgba(62, 42, 14, 0.16); position: relative; display: flex; flex-direction: column; }
     .museum-inner { background: #fdfbf7; border-radius: 8px; padding: 10px; flex: 1; display: flex; flex-direction: column; }
-    .museum-img-box {
-      width: 100%;
-      aspect-ratio: 3/4;
-      background: #f3ece1;
-      border-radius: 6px;
-      overflow: hidden;
-      cursor: zoom-in;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
+    .museum-img-box { width: 100%; aspect-ratio: 3/4; background: #f3ece1; border-radius: 6px; overflow: hidden; cursor: zoom-in; display: flex; align-items: center; justify-content: center; }
     .museum-img-box img { width: 100%; height: 100%; object-fit: cover; }
-    .museum-plaque {
-      margin-top: 10px;
-      background: #f5ebd9;
-      border: 1px solid #d4b170;
-      border-radius: 6px;
-      padding: 8px 10px;
-      text-align: center;
-    }
+    .museum-plaque { margin-top: 10px; background: #f5ebd9; border: 1px solid #d4b170; border-radius: 6px; padding: 8px 10px; text-align: center; }
     .museum-plaque .date { font-size: 0.75rem; font-weight: 700; color: #7c5619; display: block; }
     .museum-plaque .note-title { font-family: 'Playfair Display', serif; font-size: 0.94rem; color: var(--text-main); margin-top: 2px; }
 
     /* MÚSICA */
-    .songs-list {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
-      gap: 18px;
-    }
-    .song-card {
-      background: var(--bg-cream);
-      border: 1px solid rgba(198, 150, 75, 0.34);
-      border-radius: 16px;
-      padding: 18px;
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
+    .songs-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 18px; }
+    .song-card { background: var(--bg-cream); border: 1px solid rgba(198, 150, 75, 0.34); border-radius: 16px; padding: 18px; position: relative; display: flex; flex-direction: column; gap: 8px; }
     .song-card h3 { font-size: 1.14rem; color: var(--primary-dark); padding-right: 68px; }
     .song-artist { font-size: 0.84rem; font-weight: 700; color: var(--gold); }
     .song-note { font-size: 0.86rem; color: var(--text-muted); }
@@ -1020,12 +1135,8 @@
     iframe.spotify-embed { width: 100%; height: 152px; border: none; border-radius: 12px; }
     .audio-warning { font-size: 0.78rem; color: var(--primary); display: none; }
 
-    /* ÁLBUM DE CROMOS INTERACTIVO CON PASO DE HOJA 3D */
-    .album-stage {
-      perspective: 1600px;
-      max-width: 780px;
-      margin: 0 auto;
-    }
+    /* ÁLBUM DE CROMOS INTERACTIVO */
+    .album-stage { perspective: 1600px; max-width: 780px; margin: 0 auto; }
     .album-cover {
       background: linear-gradient(145deg, #6e1423 0%, #3d0811 100%);
       border: 3px solid var(--gold);
@@ -1044,14 +1155,7 @@
       transform: translateY(-6px) rotateY(-6deg);
       box-shadow: -12px 6px 0 #2b050b, 0 30px 60px rgba(45, 7, 13, 0.42), inset 0 0 0 8px rgba(198, 150, 75, 0.35);
     }
-    .album-spine {
-      position: absolute;
-      left: 14px;
-      top: 0;
-      bottom: 0;
-      width: 3px;
-      background: rgba(198, 150, 75, 0.45);
-    }
+    .album-spine { position: absolute; left: 14px; top: 0; bottom: 0; width: 3px; background: rgba(198, 150, 75, 0.45); }
     .album-emblem {
       width: 92px;
       height: 92px;
@@ -1067,25 +1171,11 @@
       font-weight: 700;
       color: var(--gold-light);
     }
-    .album-cover h3 {
-      font-size: 2rem;
-      color: var(--gold-light);
-      margin-bottom: 8px;
-    }
-    .album-cover p {
-      font-size: 0.92rem;
-      color: rgba(253, 246, 234, 0.85);
-      margin-bottom: 22px;
-    }
-    .album-open-view {
-      display: none;
-      animation: openBookAnim 0.65s cubic-bezier(0.22, 1, 0.36, 1);
-    }
+    .album-cover h3 { font-size: 2rem; color: var(--gold-light); margin-bottom: 8px; }
+    .album-cover p { font-size: 0.92rem; color: rgba(253, 246, 234, 0.85); margin-bottom: 22px; }
+    .album-open-view { display: none; animation: openBookAnim 0.65s cubic-bezier(0.22, 1, 0.36, 1); }
     .album-open-view.active { display: block; }
-    @keyframes openBookAnim {
-      from { opacity: 0; transform: scale(0.94) rotateY(-12deg); }
-      to { opacity: 1; transform: scale(1) rotateY(0deg); }
-    }
+    @keyframes openBookAnim { from { opacity: 0; transform: scale(0.94) rotateY(-12deg); } to { opacity: 1; transform: scale(1) rotateY(0deg); } }
     .album-sheet {
       background: linear-gradient(90deg, #f3e8d8 0%, #fffdf9 6%, #fffdf9 94%, #f3e8d8 100%);
       border: 2px solid #dfc7a2;
@@ -1096,16 +1186,8 @@
     }
     .album-sheet.turning-next { animation: pageTurnNext 0.55s ease; }
     .album-sheet.turning-prev { animation: pageTurnPrev 0.55s ease; }
-    @keyframes pageTurnNext {
-      0% { transform: rotateY(0deg); opacity: 1; }
-      45% { transform: rotateY(-22deg) scale(0.97); opacity: 0.35; }
-      100% { transform: rotateY(0deg); opacity: 1; }
-    }
-    @keyframes pageTurnPrev {
-      0% { transform: rotateY(0deg); opacity: 1; }
-      45% { transform: rotateY(22deg) scale(0.97); opacity: 0.35; }
-      100% { transform: rotateY(0deg); opacity: 1; }
-    }
+    @keyframes pageTurnNext { 0% { transform: rotateY(0deg); opacity: 1; } 45% { transform: rotateY(-22deg) scale(0.97); opacity: 0.35; } 100% { transform: rotateY(0deg); opacity: 1; } }
+    @keyframes pageTurnPrev { 0% { transform: rotateY(0deg); opacity: 1; } 45% { transform: rotateY(22deg) scale(0.97); opacity: 0.35; } 100% { transform: rotateY(0deg); opacity: 1; } }
     .sheet-header {
       display: flex;
       flex-wrap: wrap;
@@ -1116,28 +1198,10 @@
       padding-bottom: 10px;
       border-bottom: 1.5px dashed #dec59c;
     }
-    .sheet-title {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.25rem;
-      color: var(--primary-dark);
-      font-weight: 700;
-    }
-    .sheet-page-num {
-      background: var(--primary);
-      color: #fff;
-      font-size: 0.78rem;
-      font-weight: 700;
-      padding: 4px 12px;
-      border-radius: 999px;
-    }
-    .stickers-slots-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 16px;
-    }
-    @media (min-width: 640px) {
-      .stickers-slots-grid { grid-template-columns: repeat(3, 1fr); }
-    }
+    .sheet-title { font-family: 'Playfair Display', serif; font-size: 1.25rem; color: var(--primary-dark); font-weight: 700; }
+    .sheet-page-num { background: var(--primary); color: #fff; font-size: 0.78rem; font-weight: 700; padding: 4px 12px; border-radius: 999px; }
+    .stickers-slots-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    @media (min-width: 640px) { .stickers-slots-grid { grid-template-columns: repeat(3, 1fr); } }
     .sticker-slot {
       background: #f9f2e7;
       border: 2px dashed #cbb086;
@@ -1158,10 +1222,7 @@
       box-shadow: 0 8px 18px rgba(0,0,0,0.07);
       transform: rotate(var(--tilt, 0deg));
     }
-    .sticker-slot.filled:hover {
-      transform: scale(1.03) rotate(0deg);
-      z-index: 5;
-    }
+    .sticker-slot.filled:hover { transform: scale(1.03) rotate(0deg); z-index: 5; }
     .sticker-slot.holo {
       border: 2.5px solid var(--gold);
       background: linear-gradient(135deg, #fffdf7 0%, #f9eccf 50%, #fffdf7 100%);
@@ -1198,13 +1259,7 @@
       z-index: 4;
     }
     .slot-delete-btn:hover { background: #fee2e2; color: #b91c1c; }
-    .sticker-num-badge {
-      font-family: 'Playfair Display', serif;
-      font-weight: 700;
-      font-size: 0.85rem;
-      color: #9e7d4b;
-      margin-bottom: 4px;
-    }
+    .sticker-num-badge { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 0.85rem; color: #9e7d4b; margin-bottom: 4px; }
     .sticker-photo-box {
       width: 100%;
       aspect-ratio: 1/1;
@@ -1216,39 +1271,11 @@
       justify-content: center;
       cursor: pointer;
     }
-    .sticker-photo-box img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      animation: slapSticker 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    @keyframes slapSticker {
-      0% { transform: scale(1.35) rotate(-8deg); opacity: 0; }
-      100% { transform: scale(1) rotate(0deg); opacity: 1; }
-    }
-    .sticker-caption {
-      font-size: 0.79rem;
-      font-weight: 600;
-      color: var(--primary-dark);
-      margin-top: 7px;
-      line-height: 1.25;
-    }
-    .sticker-slot-actions {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 5px;
-      margin-top: 7px;
-      width: 100%;
-    }
-    .album-nav-bar {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      margin-top: 18px;
-    }
+    .sticker-photo-box img { width: 100%; height: 100%; object-fit: cover; animation: slapSticker 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+    @keyframes slapSticker { 0% { transform: scale(1.35) rotate(-8deg); opacity: 0; } 100% { transform: scale(1) rotate(0deg); opacity: 1; } }
+    .sticker-caption { font-size: 0.79rem; font-weight: 600; color: var(--primary-dark); margin-top: 7px; line-height: 1.25; }
+    .sticker-slot-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 5px; margin-top: 7px; width: 100%; }
+    .album-nav-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-top: 18px; }
 
     /* PLANES CON FOTO AL TACHAR */
     .plans-list { display: flex; flex-direction: column; gap: 12px; }
@@ -1278,12 +1305,8 @@
       box-shadow: 0 4px 12px rgba(0,0,0,0.1);
     }
 
-    /* VALES (CON AÑADIR Y ELIMINAR) */
-    .vouchers-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
-      gap: 16px;
-    }
+    /* VALES */
+    .vouchers-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(235px, 1fr)); gap: 16px; }
     .voucher {
       background: linear-gradient(135deg, #fffdf9, #f7ede0);
       border: 2px dashed var(--gold);
@@ -1333,11 +1356,7 @@
       position: relative;
     }
     .ice-visual.shake { animation: shakeIce 0.4s ease; }
-    @keyframes shakeIce {
-      0%, 100% { transform: rotate(0deg); }
-      25% { transform: rotate(-7deg); }
-      75% { transform: rotate(7deg); }
-    }
+    @keyframes shakeIce { 0%, 100% { transform: rotate(0deg); } 25% { transform: rotate(-7deg); } 75% { transform: rotate(7deg); } }
     .ice-cracks { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 3.3rem; pointer-events: none; }
     .quiz-options { display: flex; flex-direction: column; gap: 10px; margin-top: 16px; }
     .quiz-btn {
@@ -1428,14 +1447,16 @@
       .section-sticker { width: 84px; height: 84px; top: -28px; right: 10px; }
       .section-header { padding-right: 68px; }
       .envelope-sticker { width: 80px; height: 80px; }
+      .christmas-globe-sphere { width: 235px; height: 235px; }
     }
   </style>
 </head>
 <body>
 
   <div class="snow-layer" id="snow-layer"></div>
+  <div class="unlock-toast" id="unlock-toast"></div>
 
-  <!-- SOBRE INICIAL CREMA CON ANIMACIÓN ROMÁNTICA DE 2 SEGUNDOS -->
+  <!-- SOBRE INICIAL CREMA -->
   <div id="envelope-screen">
     <div class="envelope-wrapper" id="envelope-card">
       <div class="envelope-flap"></div>
@@ -1443,7 +1464,7 @@
       <div class="wax-seal">D&L</div>
       <div class="envelope-content">
         <h1>Para Lidia ❤️</h1>
-        <p>He guardado aquí cada instante nuestro, nuestro calendario de adviento, tus notas del gym, nuestro álbum de cromos y todo lo que nos espera esta Navidad.</p>
+        <p>Pulsa la Bola de Navidad para sacar tu número del día, abrir su casilla en el Calendario de Adviento y desbloquear poco a poco toda nuestra historia.</p>
         <button class="btn btn-primary" id="open-gift-btn" onclick="openEnvelope()">Abrir nuestro regalo ✨</button>
       </div>
       <img src="sticker8.png" class="envelope-sticker" alt="" onerror="this.style.display='none'">
@@ -1454,7 +1475,9 @@
     <img src="sticker9.png" class="header-sticker-left" alt="" onerror="this.style.display='none'">
     <img src="sticker10.png" class="header-sticker-right" alt="" onerror="this.style.display='none'">
     <div class="sync-badge" id="sync-status">🟢 Conectando en tiempo real...</div>
-    <h1>Nuestra Historia, Lidia</h1>
+    <br>
+    <div class="preview-banner" id="preview-banner" onclick="toggleAdminPreview()">👁️ Modo Vista Previa Activo (Toca para volver al modo normal)</div>
+    <h1 id="main-title" onclick="handleSecretAdminTap()">Nuestra Historia, Lidia</h1>
     <p class="subtitle">Desde aquella piscina y el 13 de septiembre hasta cada segundo contigo.</p>
 
     <div class="live-timer-box">
@@ -1469,37 +1492,81 @@
   </header>
 
   <nav class="sticky-nav">
-    <div class="nav-pill">
-      <a href="#adviento">🎁 Adviento</a>
-      <a href="#recuerdos">📸 Recuerdos</a>
-      <a href="#mapa">🗺️ Nuestro Mapa</a>
-      <a href="#capsula">⏳ Cápsula Tiempo</a>
-      <a href="#razones">💌 100 Razones</a>
-      <a href="#museo">🖼️ Museo Notas</a>
-      <a href="#musica">🎵 Banda Sonora</a>
-      <a href="#album">📒 Álbum Cromos</a>
-      <a href="#planes">🎄 Planes</a>
-      <a href="#vales">🎟️ Vales</a>
-      <a href="#hielo">🧊 Cubito</a>
+    <div class="nav-pill" id="nav-pill">
+      <a href="#bola-suerte" data-sec="bola-suerte">🔮 Bola Cartas</a>
+      <a href="#adviento" data-sec="adviento">🎁 Adviento</a>
+      <a href="#recuerdos" data-sec="recuerdos">📸 Recuerdos</a>
+      <a href="#mapa" data-sec="mapa">🗺️ Nuestro Mapa</a>
+      <a href="#capsula" data-sec="capsula">⏳ Cápsula Tiempo</a>
+      <a href="#razones" data-sec="razones">💌 100 Razones</a>
+      <a href="#museo" data-sec="museo">🖼️ Museo Notas</a>
+      <a href="#musica" data-sec="musica">🎵 Banda Sonora</a>
+      <a href="#album" data-sec="album">📒 Álbum Cromos</a>
+      <a href="#planes" data-sec="planes">🎄 Planes</a>
+      <a href="#vales" data-sec="vales">🎟️ Vales</a>
+      <a href="#hielo" data-sec="hielo">🧊 Cubito</a>
     </div>
   </nav>
 
   <main>
-    <!-- 0. CALENDARIO DE ADVIENTO (24 CASILLAS + CASILLA 25 EN GRANDE ABIERTA) -->
-    <section id="adviento">
+    <!-- 0A. BOLA DE NAVIDAD CON CARTAS DENTRO (SIEMPRE DESBLOQUEADA) -->
+    <section id="bola-suerte">
       <img src="sticker10.png" class="section-sticker" alt="" onerror="this.style.display='none'">
       <div class="section-header">
         <div>
-          <h2>🎁 Nuestro Calendario de Adviento</h2>
-          <p class="section-sub">Toca cada casilla del 1 al 24 para abrir tu sorpresa del día (el día 25 ya viene desbloqueado).</p>
+          <h2>🔮 La Bola de Navidad de las Cartas</h2>
+          <p class="section-sub">Pulsa «Solicitar número»; las cartas empezarán a flotar durante 5 segundos y la casilla elegida parpadeará abajo para que la abras.</p>
         </div>
+      </div>
+
+      <div class="globe-machine-wrapper" id="globe-machine">
+        <div class="globe-top-ring"></div>
+        <div class="globe-cap"></div>
+        <div class="christmas-globe-sphere" id="christmas-globe-sphere">
+          <div class="globe-envelopes-layer" id="globe-envelopes-layer"></div>
+          <div class="globe-result-overlay" id="globe-result-overlay">
+            <div id="globe-overlay-label" style="font-size:0.75rem; text-transform:uppercase; letter-spacing:1px; color:var(--gold-light); margin-bottom:4px;">Flotando cartas...</div>
+            <div class="globe-countdown-big" id="globe-countdown-big">5</div>
+            <div id="globe-winner-box" style="display:none;">
+              <div class="globe-winner-num" id="globe-winner-num">#12</div>
+              <div style="font-size:0.82rem; font-weight:700; color:#fff; margin-top:4px;">¡Toca la casilla parpadeante! 👇</div>
+            </div>
+          </div>
+        </div>
+        <div class="globe-base">NAVIDAD D&amp;L</div>
+
+        <div class="globe-status-bar" id="globe-status-bar">
+          Quedan <strong>24 cartas</strong> dentro de la bola esperando tu turno ✨
+        </div>
+
+        <button class="btn btn-gold" id="btn-request-number" onclick="requestEnvelopeNumber()" style="font-size:1rem; padding:14px 28px;">
+          ✨ Solicitar número
+        </button>
+      </div>
+    </section>
+
+    <!-- 0B. CALENDARIO DE ADVIENTO (SIEMPRE DESBLOQUEADO) -->
+    <section id="adviento">
+      <img src="sticker1.png" class="section-sticker" alt="" onerror="this.style.display='none'">
+      <div class="section-header">
+        <div>
+          <h2>🎁 Nuestro Calendario de Adviento</h2>
+          <p class="section-sub">Cuando salga tu número en la bola, su casilla parpadeará aquí para que la toques y descubras la sorpresa.</p>
+        </div>
+      </div>
+      <div class="advent-progress-bar-wrap">
+        <span id="advent-progress-label" style="font-size:0.84rem; font-weight:700; color:var(--primary-dark);">0 / 24 casillas abiertas</span>
+        <div class="advent-progress-track">
+          <div class="advent-progress-fill" id="advent-progress-fill" style="width:0%;"></div>
+        </div>
+        <span id="next-unlock-hint" style="font-size:0.8rem; font-weight:600; color:var(--pine);">Abre 2 casillas para desbloquear 📸 Recuerdos</span>
       </div>
       <div class="advent-grid" id="advent-container"></div>
     </section>
 
-    <!-- 1. NUESTROS RECUERDOS -->
-    <section id="recuerdos">
-      <img src="sticker1.png" class="section-sticker" alt="" onerror="this.style.display='none'">
+    <!-- 1. NUESTROS RECUERDOS (2 CASILLAS) -->
+    <section id="recuerdos" data-req="2" data-label="📸 Nuestros Recuerdos">
+      <img src="sticker2.png" class="section-sticker" alt="" onerror="this.style.display='none'">
       <div class="section-header">
         <div>
           <h2>📸 Nuestros Recuerdos</h2>
@@ -1507,12 +1574,15 @@
         </div>
         <button class="btn btn-primary btn-sm" onclick="openMemoryModal()">+ Añadir desde galería</button>
       </div>
-      <div class="memories-grid" id="memories-container"></div>
+      <div class="locked-gate-box"></div>
+      <div class="section-content-body">
+        <div class="memories-grid" id="memories-container"></div>
+      </div>
     </section>
 
-    <!-- 2. MAPA DE NUESTRAS CITAS Y VIAJES -->
-    <section id="mapa">
-      <img src="sticker2.png" class="section-sticker" alt="" onerror="this.style.display='none'">
+    <!-- 2. MAPA DE NUESTRAS CITAS Y VIAJES (4 CASILLAS) -->
+    <section id="mapa" data-req="4" data-label="🗺️ Mapa de Nuestras Citas y Viajes">
+      <img src="sticker3.png" class="section-sticker" alt="" onerror="this.style.display='none'">
       <div class="section-header">
         <div>
           <h2>🗺️ Mapa de Nuestras Citas y Viajes</h2>
@@ -1520,18 +1590,20 @@
         </div>
         <button class="btn btn-primary btn-sm" onclick="openMapModal(40.4168, -3.7038)">+ Añadir lugar</button>
       </div>
-
-      <div class="map-legend">
-        <span class="legend-pill">❤️ Sitios donde hemos estado</span>
-        <span class="legend-pill">⭐ Próximos viajes y citas soñadas</span>
+      <div class="locked-gate-box"></div>
+      <div class="section-content-body">
+        <div class="map-legend">
+          <span class="legend-pill">❤️ Sitios donde hemos estado</span>
+          <span class="legend-pill">⭐ Próximos viajes y citas soñadas</span>
+        </div>
+        <div id="love-map"></div>
+        <div class="places-chips" id="places-chips"></div>
       </div>
-      <div id="love-map"></div>
-      <div class="places-chips" id="places-chips"></div>
     </section>
 
-    <!-- 3. CÁPSULA DEL TIEMPO CON MÁQUINA DE LABORATORIO -->
-    <section id="capsula">
-      <img src="sticker3.png" class="section-sticker" alt="" onerror="this.style.display='none'">
+    <!-- 3. CÁPSULA DEL TIEMPO (7 CASILLAS) -->
+    <section id="capsula" data-req="7" data-label="⏳ Cápsula del Tiempo">
+      <img src="sticker4.png" class="section-sticker" alt="" onerror="this.style.display='none'">
       <div class="section-header">
         <div>
           <h2>⏳ Cápsula del Tiempo</h2>
@@ -1539,40 +1611,42 @@
         </div>
         <button class="btn btn-gold btn-sm" onclick="openCapsuleModal()">✉️ Introducir carta</button>
       </div>
-
-      <div class="lab-machine-wrapper" id="lab-machine">
-        <div class="lab-top-bar">
-          <span>CHRONO-LAB // UNIDAD D&L-09</span>
-          <span class="lab-status-led"><span class="led-dot"></span><span id="lab-led-text">EN REPOSO</span></span>
-        </div>
-
-        <div class="lab-chamber">
-          <div class="lab-cap-top"></div>
-          <div class="lab-glass-tube">
-            <span class="lab-bubble" style="left:22%; animation-delay:0s;"></span>
-            <span class="lab-bubble" style="left:50%; animation-delay:1.1s;"></span>
-            <span class="lab-bubble" style="left:76%; animation-delay:2.1s;"></span>
-            <div class="lab-core-rings">
-              <div class="ring-outer"></div>
-              <div class="ring-inner"></div>
-              <div class="lab-core-center" id="lab-core-icon">⚛️</div>
-            </div>
+      <div class="locked-gate-box"></div>
+      <div class="section-content-body">
+        <div class="lab-machine-wrapper" id="lab-machine">
+          <div class="lab-top-bar">
+            <span>CHRONO-LAB // UNIDAD D&L-09</span>
+            <span class="lab-status-led"><span class="led-dot"></span><span id="lab-led-text">EN REPOSO</span></span>
           </div>
-          <div class="lab-cap-bottom"></div>
+
+          <div class="lab-chamber">
+            <div class="lab-cap-top"></div>
+            <div class="lab-glass-tube">
+              <span class="lab-bubble" style="left:22%; animation-delay:0s;"></span>
+              <span class="lab-bubble" style="left:50%; animation-delay:1.1s;"></span>
+              <span class="lab-bubble" style="left:76%; animation-delay:2.1s;"></span>
+              <div class="lab-core-rings">
+                <div class="ring-outer"></div>
+                <div class="ring-inner"></div>
+                <div class="lab-core-center" id="lab-core-icon">⚛️</div>
+              </div>
+            </div>
+            <div class="lab-cap-bottom"></div>
+          </div>
+
+          <div class="lab-console">
+            <div class="lab-console-text" id="lab-console-msg">Cámara lista. Pulsa «Introducir carta» para sellar un mensaje en el tiempo.</div>
+            <div class="lab-countdown-big" id="lab-countdown-num">5</div>
+          </div>
         </div>
 
-        <div class="lab-console">
-          <div class="lab-console-text" id="lab-console-msg">Cámara lista. Pulsa «Introducir carta» para sellar un mensaje en el tiempo.</div>
-          <div class="lab-countdown-big" id="lab-countdown-num">5</div>
-        </div>
+        <div class="capsule-grid" id="capsule-container"></div>
       </div>
-
-      <div class="capsule-grid" id="capsule-container"></div>
     </section>
 
-    <!-- 4. 100 RAZONES -->
-    <section id="razones">
-      <img src="sticker4.png" class="section-sticker" alt="" onerror="this.style.display='none'">
+    <!-- 4. 100 RAZONES (9 CASILLAS) -->
+    <section id="razones" data-req="9" data-label="💌 100 Razones por las que te quiero">
+      <img src="sticker5.png" class="section-sticker" alt="" onerror="this.style.display='none'">
       <div class="section-header">
         <div>
           <h2>💌 100 Razones por las que te quiero</h2>
@@ -1583,12 +1657,15 @@
           <button class="btn btn-gold btn-sm" onclick="openReasonModal()">+ Añadir razón</button>
         </div>
       </div>
-      <div class="reasons-grid" id="reasons-container"></div>
+      <div class="locked-gate-box"></div>
+      <div class="section-content-body">
+        <div class="reasons-grid" id="reasons-container"></div>
+      </div>
     </section>
 
-    <!-- 5. NUESTRO MUSEO -->
-    <section id="museo">
-      <img src="sticker5.png" class="section-sticker" alt="" onerror="this.style.display='none'">
+    <!-- 5. NUESTRO MUSEO (12 CASILLAS) -->
+    <section id="museo" data-req="12" data-label="🖼️ Nuestro Museo de Notas">
+      <img src="sticker6.png" class="section-sticker" alt="" onerror="this.style.display='none'">
       <div class="section-header">
         <div>
           <h2>🖼️ Nuestro Museo de Notas</h2>
@@ -1596,12 +1673,15 @@
         </div>
         <button class="btn btn-gold btn-sm" onclick="openMuseumModal()">🎨 Pintar más cuadros</button>
       </div>
-      <div class="museum-grid" id="museum-container"></div>
+      <div class="locked-gate-box"></div>
+      <div class="section-content-body">
+        <div class="museum-grid" id="museum-container"></div>
+      </div>
     </section>
 
-    <!-- 6. BANDA SONORA -->
-    <section id="musica">
-      <img src="sticker6.png" class="section-sticker" alt="" onerror="this.style.display='none'">
+    <!-- 6. BANDA SONORA (14 CASILLAS) -->
+    <section id="musica" data-req="14" data-label="🎵 Nuestra Banda Sonora">
+      <img src="sticker7.png" class="section-sticker" alt="" onerror="this.style.display='none'">
       <div class="section-header">
         <div>
           <h2>🎵 Nuestra Banda Sonora</h2>
@@ -1609,58 +1689,63 @@
         </div>
         <button class="btn btn-primary btn-sm" onclick="openSongModal()">+ Añadir canción</button>
       </div>
-      <div class="songs-list" id="songs-container"></div>
+      <div class="locked-gate-box"></div>
+      <div class="section-content-body">
+        <div class="songs-list" id="songs-container"></div>
+      </div>
     </section>
 
-    <!-- 7. ÁLBUM DE CROMOS INTERACTIVO -->
-    <section id="album">
-      <img src="sticker7.png" class="section-sticker" alt="" onerror="this.style.display='none'">
+    <!-- 7. ÁLBUM DE CROMOS INTERACTIVO (17 CASILLAS) -->
+    <section id="album" data-req="17" data-label="📒 Nuestro Álbum de Cromos">
+      <img src="sticker8.png" class="section-sticker" alt="" onerror="this.style.display='none'">
       <div class="section-header">
         <div>
           <h2>📒 Nuestro Álbum de Cromos</h2>
           <p class="section-sub">Pincha en la portada para abrir el álbum, pegar o despegar cromos y añadir nuevos huecos u hojas.</p>
         </div>
       </div>
-
-      <div class="album-stage">
-        <div class="album-cover" id="album-cover" onclick="openAlbum()">
-          <div class="album-spine"></div>
-          <div class="album-emblem">D&L</div>
-          <h3>Colección Oficial</h3>
-          <p>Edición Limitada · Nuestros momentos, stickers y cromos especiales</p>
-          <span class="btn btn-gold">📖 Abrir Álbum</span>
-        </div>
-
-        <div class="album-open-view" id="album-open-view">
-          <div class="album-sheet" id="album-sheet">
-            <div class="sheet-header">
-              <div class="sheet-title" id="sheet-title">Hoja 1 · Nuestros Primeros Cromos</div>
-              <div style="display:flex; align-items:center; gap:8px;">
-                <button class="btn btn-gold btn-sm" onclick="addStickerSlotToCurrentPage()">+ Añadir hueco</button>
-                <div class="sheet-page-num" id="sheet-counter">Hoja 1 / 2</div>
-              </div>
-            </div>
-            <div class="stickers-slots-grid" id="stickers-grid"></div>
+      <div class="locked-gate-box"></div>
+      <div class="section-content-body">
+        <div class="album-stage">
+          <div class="album-cover" id="album-cover" onclick="openAlbum()">
+            <div class="album-spine"></div>
+            <div class="album-emblem">D&L</div>
+            <h3>Colección Oficial</h3>
+            <p>Edición Limitada · Nuestros momentos, stickers y cromos especiales</p>
+            <span class="btn btn-gold">📖 Abrir Álbum</span>
           </div>
 
-          <div class="album-nav-bar">
-            <div style="display:flex; gap:8px;">
-              <button class="btn btn-outline btn-sm" id="btn-prev-page" onclick="changeAlbumPage(-1)">⬅️ Anterior</button>
-              <button class="btn btn-outline btn-sm" id="btn-next-page" onclick="changeAlbumPage(1)">Siguiente ➡️</button>
+          <div class="album-open-view" id="album-open-view">
+            <div class="album-sheet" id="album-sheet">
+              <div class="sheet-header">
+                <div class="sheet-title" id="sheet-title">Hoja 1 · Nuestros Primeros Cromos</div>
+                <div style="display:flex; align-items:center; gap:8px;">
+                  <button class="btn btn-gold btn-sm" onclick="addStickerSlotToCurrentPage()">+ Añadir hueco</button>
+                  <div class="sheet-page-num" id="sheet-counter">Hoja 1 / 2</div>
+                </div>
+              </div>
+              <div class="stickers-slots-grid" id="stickers-grid"></div>
             </div>
-            <div style="display:flex; flex-wrap:wrap; gap:8px;">
-              <button class="btn btn-gold btn-sm" onclick="addAlbumPage()">+ Nueva hoja</button>
-              <button class="btn btn-danger-soft btn-sm" id="btn-del-page" onclick="deleteCurrentAlbumPage()">🗑️ Eliminar hoja</button>
-              <button class="btn btn-primary btn-sm" onclick="closeAlbum()">Cerrar álbum</button>
+
+            <div class="album-nav-bar">
+              <div style="display:flex; gap:8px;">
+                <button class="btn btn-outline btn-sm" id="btn-prev-page" onclick="changeAlbumPage(-1)">⬅️ Anterior</button>
+                <button class="btn btn-outline btn-sm" id="btn-next-page" onclick="changeAlbumPage(1)">Siguiente ➡️</button>
+              </div>
+              <div style="display:flex; flex-wrap:wrap; gap:8px;">
+                <button class="btn btn-gold btn-sm" onclick="addAlbumPage()">+ Nueva hoja</button>
+                <button class="btn btn-danger-soft btn-sm" id="btn-del-page" onclick="deleteCurrentAlbumPage()">🗑️ Eliminar hoja</button>
+                <button class="btn btn-primary btn-sm" onclick="closeAlbum()">Cerrar álbum</button>
+              </div>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 8. PLANES NAVIDAD MADRID -->
-    <section id="planes">
-      <img src="sticker8.png" class="section-sticker" alt="" onerror="this.style.display='none'">
+    <!-- 8. PLANES NAVIDAD MADRID (19 CASILLAS) -->
+    <section id="planes" data-req="19" data-label="🎄 Nuestros Planes de Navidad">
+      <img src="sticker9.png" class="section-sticker" alt="" onerror="this.style.display='none'">
       <div class="section-header">
         <div>
           <h2>🎄 Nuestros Planes de Navidad</h2>
@@ -1668,12 +1753,15 @@
         </div>
         <button class="btn btn-outline btn-sm" onclick="openPlanModal()">+ Nuevo plan</button>
       </div>
-      <div class="plans-list" id="plans-container"></div>
+      <div class="locked-gate-box"></div>
+      <div class="section-content-body">
+        <div class="plans-list" id="plans-container"></div>
+      </div>
     </section>
 
-    <!-- 9. VALES (CON AÑADIR Y ELIMINAR) -->
-    <section id="vales">
-      <img src="sticker9.png" class="section-sticker" alt="" onerror="this.style.display='none'">
+    <!-- 9. VALES ESPECIALES (22 CASILLAS) -->
+    <section id="vales" data-req="22" data-label="🎟️ Tus Vales Especiales">
+      <img src="sticker10.png" class="section-sticker" alt="" onerror="this.style.display='none'">
       <div class="section-header">
         <div>
           <h2>🎟️ Tus Vales Especiales</h2>
@@ -1681,33 +1769,39 @@
         </div>
         <button class="btn btn-gold btn-sm" onclick="openVoucherModal()">+ Añadir vale</button>
       </div>
-      <div class="vouchers-grid" id="vouchers-container"></div>
+      <div class="locked-gate-box"></div>
+      <div class="section-content-body">
+        <div class="vouchers-grid" id="vouchers-container"></div>
+      </div>
     </section>
 
-    <!-- 10. CUBITO DE HIELO -->
-    <section id="hielo">
-      <img src="sticker10.png" class="section-sticker" alt="" onerror="this.style.display='none'">
+    <!-- 10. CUBITO DE HIELO (24 CASILLAS) -->
+    <section id="hielo" data-req="24" data-label="🧊 Rompe el Cubito de Hielo">
+      <img src="sticker1.png" class="section-sticker" alt="" onerror="this.style.display='none'">
       <div class="section-header">
         <div>
           <h2>🧊 Rompe el Cubito de Hielo</h2>
           <p class="section-sub">Supera las 5 preguntas para romper el hielo y leer tu carta final.</p>
         </div>
       </div>
-      <div class="ice-box">
-        <div class="ice-visual" id="ice-cube">
-          🧊
-          <div class="ice-cracks" id="ice-cracks"></div>
-        </div>
-        <p id="ice-progress" style="font-size:0.85rem; font-weight:700; color:#235b7a; margin-bottom:8px;">Golpe 1 de 5</p>
-        <h3 id="ice-question" style="font-size:1.28rem; color:#103449;"></h3>
-        <div class="quiz-options" id="ice-options"></div>
-        <div class="ice-feedback" id="ice-feedback"></div>
+      <div class="locked-gate-box"></div>
+      <div class="section-content-body">
+        <div class="ice-box">
+          <div class="ice-visual" id="ice-cube">
+            🧊
+            <div class="ice-cracks" id="ice-cracks"></div>
+          </div>
+          <p id="ice-progress" style="font-size:0.85rem; font-weight:700; color:#235b7a; margin-bottom:8px;">Golpe 1 de 5</p>
+          <h3 id="ice-question" style="font-size:1.28rem; color:#103449;"></h3>
+          <div class="quiz-options" id="ice-options"></div>
+          <div class="ice-feedback" id="ice-feedback"></div>
 
-        <div class="final-letter" id="final-letter">
-          <h3 style="color:var(--primary-dark); margin-bottom:12px;">Feliz Navidad, mi amor ❤️</h3>
-          <p style="margin-bottom:12px;">Si has llegado hasta aquí es porque conoces nuestra historia mejor que nadie (incluso cuando intentas colar a Taylor Swift por encima de Bad Bunny 😉).</p>
-          <p style="margin-bottom:12px;">No sabes lo feliz que me hace poder compartir esta Navidad contigo. Desde aquel día en la piscina y nuestra noche del 13 de septiembre con Los Chunguitos, cada detalle tuyo —cada nota cuando cerraba el gym, cada risa y hasta tus perdones por todo— me ha ido enamorando un poco más.</p>
-          <p style="font-weight:700; color:var(--primary);">Gracias por ser mi compañera, por hacerme sentir tan querido y por todo lo que nos queda por vivir juntos. Te quiero muchísimo, Lidia. ❤️</p>
+          <div class="final-letter" id="final-letter">
+            <h3 style="color:var(--primary-dark); margin-bottom:12px;">Feliz Navidad, mi amor ❤️</h3>
+            <p style="margin-bottom:12px;">Si has llegado hasta aquí es porque conoces nuestra historia mejor que nadie (incluso cuando intentas colar a Taylor Swift por encima de Bad Bunny 😉).</p>
+            <p style="margin-bottom:12px;">No sabes lo feliz que me hace poder compartir esta Navidad contigo. Desde aquel día en la piscina y nuestra noche del 13 de septiembre con Los Chunguitos, cada detalle tuyo —cada nota cuando cerraba el gym, cada risa y hasta tus perdones por todo— me ha ido enamorando un poco más.</p>
+            <p style="font-weight:700; color:var(--primary);">Gracias por ser mi compañera, por hacerme sentir tan querido y por todo lo que nos queda por vivir juntos. Te quiero muchísimo, Lidia. ❤️</p>
+          </div>
         </div>
       </div>
     </section>
@@ -1990,6 +2084,37 @@
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
+    // MODO VISTA PREVIA SECRETO PARA DIEGO (5 TOQUES EN EL TÍTULO)
+    let adminPreviewMode = false;
+    let secretTapCount = 0;
+    let secretTapTimer = null;
+
+    window.handleSecretAdminTap = () => {
+      secretTapCount++;
+      clearTimeout(secretTapTimer);
+      secretTapTimer = setTimeout(() => { secretTapCount = 0; }, 1600);
+      if (secretTapCount >= 5) {
+        secretTapCount = 0;
+        window.toggleAdminPreview();
+      }
+    };
+
+    window.toggleAdminPreview = () => {
+      adminPreviewMode = !adminPreviewMode;
+      const banner = document.getElementById("preview-banner");
+      if (adminPreviewMode) banner.classList.add("active");
+      else banner.classList.remove("active");
+      applyProgressiveUnlocks(false);
+    };
+
+    function showToast(msg) {
+      const toast = document.getElementById("unlock-toast");
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => toast.classList.remove("show"), 4200);
+    }
+
     // ANIMACIÓN ROMÁNTICA DE 2 SEGUNDOS AL ABRIR EL REGALO
     window.openEnvelope = () => {
       const screen = document.getElementById("envelope-screen");
@@ -2175,6 +2300,7 @@
     ];
 
     const defaultData = {
+      blinkingDay: null,
       adventDays: [
         { day: 1, gift: "Libro 📖", opened: false },
         { day: 2, gift: "Camiseta 👕", opened: false },
@@ -2300,6 +2426,8 @@
     let flippedReasons = new Set();
     let currentAlbumPage = 0;
     let newlySealedCapsuleId = null;
+    let lastKnownOpenedCount = null;
+    let isGlobeSpinning = false;
 
     async function syncToCloud() {
       try {
@@ -2317,6 +2445,7 @@
         state = {
           ...structuredClone(defaultData),
           ...remote,
+          blinkingDay: remote.blinkingDay ?? null,
           adventDays: Array.isArray(remote.adventDays) && remote.adventDays.length ? remote.adventDays : structuredClone(defaultData.adventDays),
           albumPages: Array.isArray(remote.albumPages) && remote.albumPages.length ? remote.albumPages : structuredClone(defaultData.albumPages),
           mapPlaces: Array.isArray(remote.mapPlaces) ? remote.mapPlaces : structuredClone(defaultData.mapPlaces),
@@ -2373,7 +2502,79 @@
       });
     };
 
+    function getOpenedAdventCount() {
+      if (!state.adventDays) return 0;
+      return state.adventDays.filter(d => d.day !== 25 && d.opened).length;
+    }
+
+    function applyProgressiveUnlocks(announceNew = false) {
+      const openedCount = getOpenedAdventCount();
+      const effectiveCount = adminPreviewMode ? 24 : openedCount;
+
+      const pct = Math.min(100, Math.round((openedCount / 24) * 100));
+      const lbl = document.getElementById("advent-progress-label");
+      const fill = document.getElementById("advent-progress-fill");
+      const nextHint = document.getElementById("next-unlock-hint");
+      if (lbl) lbl.textContent = `${openedCount} / 24 casillas abiertas`;
+      if (fill) fill.style.width = `${pct}%`;
+
+      const sections = Array.from(document.querySelectorAll("section[data-req]"));
+      let nextLockedSec = null;
+
+      sections.forEach(sec => {
+        const req = parseInt(sec.dataset.req, 10);
+        const label = sec.dataset.label || "";
+        const isUnlocked = effectiveCount >= req;
+        const navLink = document.querySelector(`.nav-pill a[data-sec="${sec.id}"]`);
+
+        if (isUnlocked) {
+          sec.classList.remove("section-locked");
+          if (navLink) {
+            navLink.classList.remove("nav-locked");
+            navLink.textContent = navLink.textContent.replace(/^🔒\s*/, "");
+          }
+          if (sec.id === "mapa" && window.loveMapInstance) {
+            setTimeout(() => window.loveMapInstance.invalidateSize(), 150);
+          }
+          if (announceNew && lastKnownOpenedCount !== null && lastKnownOpenedCount < req && openedCount >= req) {
+            showToast(`🎉 ¡Has desbloqueado: ${label}!`);
+          }
+        } else {
+          sec.classList.add("section-locked");
+          if (!nextLockedSec) nextLockedSec = { req, label };
+          if (navLink) {
+            navLink.classList.add("nav-locked");
+            if (!navLink.textContent.startsWith("🔒")) {
+              navLink.textContent = "🔒 " + navLink.textContent;
+            }
+          }
+          const faltan = req - openedCount;
+          const gate = sec.querySelector(".locked-gate-box");
+          if (gate) {
+            gate.innerHTML = `
+              <div class="locked-gate-icon">🔒</div>
+              <div class="locked-gate-title">Sección bloqueada</div>
+              <p class="locked-gate-desc">Pide números en la Bola de Navidad y abre sus casillas para descubrir esta sorpresa.</p>
+              <span class="locked-progress-pill">🎁 Se abre con ${req} casillas abiertas (${openedCount}/${req} · faltan ${faltan})</span>
+            `;
+          }
+        }
+      });
+
+      if (nextHint) {
+        if (openedCount >= 24) {
+          nextHint.textContent = "✨ ¡Has desbloqueado toda la web al 100%!";
+        } else if (nextLockedSec) {
+          const faltan = nextLockedSec.req - openedCount;
+          nextHint.textContent = `Abre ${faltan} casilla${faltan === 1 ? "" : "s"} más para desbloquear ${nextLockedSec.label}`;
+        }
+      }
+
+      lastKnownOpenedCount = openedCount;
+    }
+
     function renderAll() {
+      renderChristmasGlobe();
       renderAdvent();
       renderMemories();
       renderMap();
@@ -2384,7 +2585,137 @@
       renderAlbum();
       renderPlans();
       renderVouchers();
+      applyProgressiveUnlocks(false);
     }
+
+    /* =========================================================
+       BOLA DE NAVIDAD CON CARTAS Y PARPADEO DE CASILLA ELEGIDA
+       ========================================================= */
+    const envelopePositions = [
+      { top: "58%", left: "16%", rot: "-14deg" }, { top: "64%", left: "34%", rot: "10deg" },
+      { top: "62%", left: "54%", rot: "-8deg" },  { top: "56%", left: "70%", rot: "16deg" },
+      { top: "44%", left: "12%", rot: "12deg" },  { top: "48%", left: "30%", rot: "-16deg" },
+      { top: "46%", left: "48%", rot: "8deg" },   { top: "44%", left: "66%", rot: "-12deg" },
+      { top: "32%", left: "18%", rot: "-10deg" }, { top: "34%", left: "38%", rot: "14deg" },
+      { top: "32%", left: "56%", rot: "-6deg" },  { top: "20%", left: "30%", rot: "18deg" },
+      { top: "20%", left: "48%", rot: "-14deg" }, { top: "72%", left: "26%", rot: "6deg" },
+      { top: "72%", left: "48%", rot: "-11deg" }, { top: "38%", left: "74%", rot: "9deg" },
+      { top: "52%", left: "20%", rot: "-5deg" },  { top: "52%", left: "42%", rot: "15deg" },
+      { top: "26%", left: "64%", rot: "-18deg" }, { top: "26%", left: "22%", rot: "7deg" },
+      { top: "66%", left: "64%", rot: "-9deg" },  { top: "38%", left: "24%", rot: "11deg" },
+      { top: "38%", left: "52%", rot: "-15deg" }, { top: "14%", left: "40%", rot: "5deg" }
+    ];
+
+    function renderChristmasGlobe() {
+      const layer = document.getElementById("globe-envelopes-layer");
+      const status = document.getElementById("globe-status-bar");
+      const btn = document.getElementById("btn-request-number");
+      if (!layer || !state.adventDays) return;
+
+      const remaining = state.adventDays.filter(d => d.day !== 25 && !d.opened);
+      const count = remaining.length;
+
+      layer.innerHTML = remaining.map((item, idx) => {
+        const pos = envelopePositions[idx % envelopePositions.length];
+        return `<div class="mini-env" style="top:${pos.top}; left:${pos.left}; --r:${pos.rot}; animation-delay:${(idx * 0.14).toFixed(2)}s;">💌</div>`;
+      }).join("");
+
+      if (!isGlobeSpinning) {
+        if (count === 0) {
+          status.innerHTML = "🎉 ¡Ya has sacado todas las cartas de la bola!";
+          btn.disabled = true;
+          btn.textContent = "✨ Todas las cartas abiertas";
+        } else if (state.blinkingDay) {
+          status.innerHTML = `✨ Te ha tocado el <strong>número #${state.blinkingDay}</strong>. ¡Toca su casilla parpadeante abajo para abrirla!`;
+          btn.disabled = false;
+        } else {
+          status.innerHTML = `Quedan <strong>${count} carta${count === 1 ? "" : "s"}</strong> dentro de la bola esperando tu turno ✨`;
+          btn.disabled = false;
+        }
+      }
+    }
+
+    function launchFlyingWebEnvelopes() {
+      for (let i = 0; i < 20; i++) {
+        const env = document.createElement("div");
+        env.className = "flying-web-envelope";
+        env.textContent = i % 3 === 0 ? "❤️" : "💌";
+
+        const startX = Math.random() * window.innerWidth;
+        const startY = Math.random() * window.innerHeight;
+        env.style.left = startX + "px";
+        env.style.top = startY + "px";
+
+        env.style.setProperty("--mx1", ((Math.random() - 0.5) * window.innerWidth * 1.3) + "px");
+        env.style.setProperty("--my1", ((Math.random() - 0.5) * window.innerHeight * 1.3) + "px");
+        env.style.setProperty("--mx2", ((Math.random() - 0.5) * window.innerWidth * 1.4) + "px");
+        env.style.setProperty("--my2", ((Math.random() - 0.5) * window.innerHeight * 1.4) + "px");
+        env.style.setProperty("--mx3", ((Math.random() - 0.5) * window.innerWidth * 1.2) + "px");
+        env.style.setProperty("--my3", ((Math.random() - 0.5) * window.innerHeight * 1.2) + "px");
+        env.style.animationDelay = (Math.random() * 0.45) + "s";
+
+        document.body.appendChild(env);
+        setTimeout(() => env.remove(), 5500);
+      }
+    }
+
+    window.requestEnvelopeNumber = () => {
+      if (isGlobeSpinning) return;
+      const remaining = state.adventDays.filter(d => d.day !== 25 && !d.opened);
+      if (remaining.length === 0) return;
+
+      isGlobeSpinning = true;
+      const machine = document.getElementById("globe-machine");
+      const btn = document.getElementById("btn-request-number");
+      const overlay = document.getElementById("globe-result-overlay");
+      const overlayLbl = document.getElementById("globe-overlay-label");
+      const countBig = document.getElementById("globe-countdown-big");
+      const winnerBox = document.getElementById("globe-winner-box");
+      const status = document.getElementById("globe-status-bar");
+
+      btn.disabled = true;
+      machine.classList.add("drawing");
+      overlay.classList.add("active");
+      overlayLbl.textContent = "Las cartas están flotando...";
+      countBig.style.display = "block";
+      winnerBox.style.display = "none";
+      status.innerHTML = "🌀 Las cartas están flotando por toda la web... ¡Espera 5 segundos!";
+
+      launchFlyingWebEnvelopes();
+
+      let secs = 5;
+      countBig.textContent = secs;
+
+      const timer = setInterval(async () => {
+        secs--;
+        if (secs > 0) {
+          countBig.textContent = secs;
+        } else {
+          clearInterval(timer);
+          machine.classList.remove("drawing");
+
+          const chosen = remaining[Math.floor(Math.random() * remaining.length)];
+          state.blinkingDay = chosen.day;
+
+          overlayLbl.textContent = "¡Tu número de hoy es!";
+          countBig.style.display = "none";
+          winnerBox.style.display = "block";
+          document.getElementById("globe-winner-num").textContent = `#${chosen.day}`;
+
+          isGlobeSpinning = false;
+          renderChristmasGlobe();
+          renderAdvent();
+          await syncToCloud();
+
+          setTimeout(() => {
+            const targetCard = document.getElementById(`advent-door-${chosen.day}`);
+            if (targetCard) {
+              targetCard.scrollIntoView({ behavior: "smooth", block: "center" });
+            }
+          }, 900);
+        }
+      }, 1000);
+    };
 
     /* =========================================================
        CALENDARIO DE ADVIENTO (1 AL 24 + DÍA 25 GRANDE YA ABIERTO)
@@ -2409,7 +2740,7 @@
 
         if (item.opened) {
           return `
-            <div class="advent-door opened">
+            <div id="advent-door-${item.day}" class="advent-door opened">
               <div class="advent-door-tools">
                 <button class="mini-tool-btn" onclick="openAdventModal(${item.day})" title="Editar regalo">✏️</button>
                 <button class="mini-tool-btn" onclick="toggleAdventDoor(${item.day})" title="Volver a cerrar">🔒</button>
@@ -2421,13 +2752,14 @@
           `;
         }
 
+        const isBlinking = state.blinkingDay === item.day;
         return `
-          <div class="advent-door closed" onclick="toggleAdventDoor(${item.day})">
+          <div id="advent-door-${item.day}" class="advent-door closed ${isBlinking ? 'blinking-target' : ''}" onclick="toggleAdventDoor(${item.day})">
             <div class="advent-door-tools" onclick="event.stopPropagation()">
               <button class="mini-tool-btn" onclick="openAdventModal(${item.day})" title="Editar regalo">✏️</button>
             </div>
             <div class="advent-door-num">${item.day}</div>
-            <div class="advent-door-hint">🎁 Toca para abrir</div>
+            <div class="advent-door-hint">${isBlinking ? '✨ ¡Toca para abrir!' : '🎁 Toca para abrir'}</div>
           </div>
         `;
       }).join("");
@@ -2439,7 +2771,12 @@
       const item = state.adventDays.find(d => d.day === dayNum);
       if (!item || dayNum === 25) return;
       item.opened = !item.opened;
+      if (state.blinkingDay === dayNum && item.opened) {
+        state.blinkingDay = null;
+      }
+      renderChristmasGlobe();
       renderAdvent();
+      applyProgressiveUnlocks(true);
       await syncToCloud();
     };
 
@@ -2464,7 +2801,7 @@
     };
 
     /* =========================================================
-       MAPA DE NUESTRAS CITAS Y VIAJES (PINCHAR ESTRELLA/CORAZÓN Y ELIMINAR)
+       MAPA DE NUESTRAS CITAS Y VIAJES
        ========================================================= */
     let mapMarkersLayer = null;
 
@@ -2713,7 +3050,7 @@
     };
 
     /* =========================================================
-       ÁLBUM DE CROMOS (PEGAR, DESPEGAR, AÑADIR Y ELIMINAR)
+       ÁLBUM DE CROMOS
        ========================================================= */
     window.openAlbum = () => {
       document.getElementById("album-cover").style.display = "none";
@@ -3043,9 +3380,6 @@
       });
     };
 
-    /* =========================================================
-       VALES ESPECIALES (AÑADIR, CANJEAR Y ELIMINAR)
-       ========================================================= */
     function renderVouchers() {
       const container = document.getElementById("vouchers-container");
       container.innerHTML = state.vouchers.map(v => `
@@ -3166,6 +3500,7 @@
       const txt = document.getElementById("reason-input").value.trim();
       if (!txt) return;
       state.reasons.push(txt);
+      flippedReasons.add(state.reasons.length - 1);
       closeModal("reason-modal");
       renderReasons();
       await syncToCloud();
@@ -3175,21 +3510,21 @@
     window.openMuseumModal = () => {
       document.getElementById("museum-modal-title").textContent = "Pintar nuevo cuadro";
       document.getElementById("mus-id").value = "";
-      document.getElementById("mus-date").value = "";
-      document.getElementById("mus-title").value = "";
       document.getElementById("mus-img").value = "";
+      document.getElementById("mus-date").value = "Diciembre de 2026";
+      document.getElementById("mus-title").value = `Nota #${state.museum.length + 1}`;
       document.getElementById("mus-file").value = "";
       document.getElementById("mus-preview").style.display = "none";
       document.getElementById("museum-modal").classList.add("open");
     };
     window.editMuseum = (id) => {
-      const m = state.museum.find(x => x.id === id);
-      if (!m) return;
+      const item = state.museum.find(x => x.id === id);
+      if (!item) return;
       document.getElementById("museum-modal-title").textContent = "Editar cuadro";
-      document.getElementById("mus-id").value = m.id;
-      document.getElementById("mus-date").value = m.date;
-      document.getElementById("mus-title").value = m.title;
-      document.getElementById("mus-img").value = m.img;
+      document.getElementById("mus-id").value = item.id;
+      document.getElementById("mus-img").value = item.img;
+      document.getElementById("mus-date").value = item.date;
+      document.getElementById("mus-title").value = item.title;
       document.getElementById("mus-preview").style.display = "none";
       document.getElementById("museum-modal").classList.add("open");
     };
@@ -3197,9 +3532,9 @@
       const id = document.getElementById("mus-id").value;
       const item = {
         id: id || "n" + Date.now(),
-        date: document.getElementById("mus-date").value.trim() || "Diciembre de 2026",
-        title: document.getElementById("mus-title").value.trim() || "Nota especial",
-        img: document.getElementById("mus-img").value.trim()
+        img: document.getElementById("mus-img").value.trim(),
+        date: document.getElementById("mus-date").value.trim(),
+        title: document.getElementById("mus-title").value.trim()
       };
       if (id) {
         const idx = state.museum.findIndex(x => x.id === id);
@@ -3212,13 +3547,13 @@
       await syncToCloud();
     };
     window.deleteMuseum = async (id) => {
-      if (!confirm("¿Eliminar este cuadro?")) return;
+      if (!confirm("¿Quitar este cuadro del museo?")) return;
       state.museum = state.museum.filter(x => x.id !== id);
       renderMuseum();
       await syncToCloud();
     };
 
-    // CRUD CANCIONES
+    // CRUD MÚSICA
     window.openSongModal = () => {
       document.getElementById("song-modal-title").textContent = "Añadir canción nuestra";
       document.getElementById("song-id").value = "";
@@ -3236,18 +3571,17 @@
       document.getElementById("song-title").value = s.title;
       document.getElementById("song-artist").value = s.artist;
       document.getElementById("song-src").value = s.src;
-      document.getElementById("song-note").value = s.note || "";
+      document.getElementById("song-note").value = s.note;
       document.getElementById("song-modal").classList.add("open");
     };
     window.saveSong = async () => {
       const id = document.getElementById("song-id").value;
       const srcVal = document.getElementById("song-src").value.trim();
-      const autoType = srcVal.includes("spotify.com") ? "spotify" : "mp3";
       const item = {
         id: id || "s" + Date.now(),
-        title: document.getElementById("song-title").value.trim() || "Canción nuestra",
-        artist: document.getElementById("song-artist").value.trim() || "Nosotros",
-        type: autoType,
+        title: document.getElementById("song-title").value.trim() || "Nueva canción",
+        artist: document.getElementById("song-artist").value.trim() || "Artista",
+        type: srcVal.includes("spotify.com") ? "spotify" : "mp3",
         src: srcVal,
         note: document.getElementById("song-note").value.trim()
       };
@@ -3268,7 +3602,13 @@
       await syncToCloud();
     };
 
-    // PLANES Y VALES
+    // CRUD PLANES Y VALES
+    window.togglePlan = async (id) => {
+      const p = state.plans.find(x => x.id === id);
+      if (p) p.done = !p.done;
+      renderPlans();
+      await syncToCloud();
+    };
     window.openPlanModal = () => {
       document.getElementById("plan-modal-title").textContent = "Nuevo plan juntos";
       document.getElementById("plan-id").value = "";
@@ -3288,8 +3628,8 @@
       const text = document.getElementById("plan-text").value.trim();
       if (!text) return;
       if (id) {
-        const idx = state.plans.findIndex(x => x.id === id);
-        if (idx > -1) state.plans[idx].text = text;
+        const p = state.plans.find(x => x.id === id);
+        if (p) p.text = text;
       } else {
         state.plans.push({ id: "p" + Date.now(), text, done: false, photo: "" });
       }
@@ -3297,30 +3637,22 @@
       renderPlans();
       await syncToCloud();
     };
-    window.togglePlan = async (id) => {
-      const p = state.plans.find(x => x.id === id);
-      if (p) p.done = !p.done;
-      renderPlans();
-      await syncToCloud();
-    };
     window.deletePlan = async (id) => {
+      if (!confirm("¿Eliminar este plan?")) return;
       state.plans = state.plans.filter(x => x.id !== id);
       renderPlans();
       await syncToCloud();
     };
     window.toggleVoucher = async (id) => {
       const v = state.vouchers.find(x => x.id === id);
-      if (!v) return;
-      if (!v.redeemed) {
-        if (!confirm("¿Estás segura de que quieres utilizar este vale ahora? Quedará registrada la fecha de hoy.")) return;
-        v.redeemed = true;
-        const now = new Date();
-        v.redeemedDate = now.toLocaleDateString("es-ES", { day: "2-digit", month: "long", year: "numeric" }) +
-                         " a las " + now.toLocaleTimeString("es-ES", { hour: "2-digit", minute: "2-digit" });
-      } else {
-        if (!confirm("¿Quieres volver a dejar este vale disponible?")) return;
-        v.redeemed = false;
-        v.redeemedDate = "";
+      if (v) {
+        v.redeemed = !v.redeemed;
+        if (v.redeemed) {
+          const now = new Date();
+          v.redeemedDate = now.toLocaleDateString("es-ES", { day: "2-digit", month: "long", year: "numeric" });
+        } else {
+          v.redeemedDate = "";
+        }
       }
       renderVouchers();
       await syncToCloud();
@@ -3328,99 +3660,74 @@
 
     // CUBITO DE HIELO
     const quizData = [
-      {
-        q: "¿Qué día me empezaste a gustar?",
-        options: ["En la biblioteca", "La piscina", "En el supermercado"],
-        correct: 1
-      },
-      {
-        q: "¿A quién vimos juntos en concierto el 13 de septiembre?",
-        options: ["Los Chunguitos", "Coldplay", "Melendi"],
-        correct: 0
-      },
-      {
-        q: "¿Qué es lo que a veces 'no soporto' de ti?",
-        options: ["Que llegues tarde", "Que seas tan agradecida y pidiendo perdón todo el rato", "Que no te guste el chocolate"],
-        correct: 1
-      },
-      {
-        q: "¿En qué te echo más de menos?",
-        options: ["Solo los domingos", "Cuando voy al gym", "En todo"],
-        correct: 2
-      },
-      {
-        q: "¿Cuál es nuestro cantante favorito?",
-        options: ["Taylor Swift", "Bad Bunny", "Manuela"],
-        correct: 1,
-        isMusicJoke: true
-      }
+      { q: "¿Cuál es nuestra canción por excelencia?", options: ["Bad Bunny - Baile Inolvidable", "Taylor Swift"], correct: 0, prank: true },
+      { q: "¿Dónde empezó realmente nuestra historia?", options: ["En una cafetería", "En la piscina", "En un concierto"], correct: 1 },
+      { q: "¿Qué fecha marca nuestro contador en lo alto de la web?", options: ["13 de septiembre a las 22:00", "31 de octubre a las 20:00", "24 de diciembre a las 00:00"], correct: 0 },
+      { q: "¿Qué compañero indispensable necesitamos para ir a patinar sobre hielo?", options: ["Un trineo", "Un pingüino 🐧", "Dos bufandas"], correct: 1 },
+      { q: "¿Qué me dejabas cada vez que me tocaba cerrar el gym?", options: ["Un café frío", "Notas escritas a mano ❤️", "Una lista de tareas"], correct: 1 }
     ];
 
-    let currentStep = 0;
-    let taylorClicks = 0;
-    const crackIcons = ["", "⚡", "💥", "✨", "💧"];
+    let quizStep = 0;
+    const crackSymbols = ["", "⚡", "💥", "✨", "🔥", "🎉"];
 
     function renderQuiz() {
-      const qObj = quizData[currentStep];
-      document.getElementById("ice-progress").textContent = `Golpe ${currentStep + 1} de ${quizData.length}`;
+      const qObj = quizData[quizStep];
+      document.getElementById("ice-progress").textContent = `Golpe ${quizStep + 1} de 5`;
       document.getElementById("ice-question").textContent = qObj.q;
       document.getElementById("ice-feedback").textContent = "";
-      document.getElementById("ice-options").innerHTML = qObj.options.map((opt, idx) =>
-        `<button class="quiz-btn" onclick="answerQuiz(${idx})">${opt}</button>`
-      ).join("");
+      const opts = document.getElementById("ice-options");
+      opts.innerHTML = "";
+      qObj.options.forEach((opt, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "quiz-btn";
+        btn.textContent = opt;
+        btn.onclick = () => handleQuizAnswer(idx, btn);
+        opts.appendChild(btn);
+      });
     }
 
-    window.answerQuiz = (idx) => {
-      const qObj = quizData[currentStep];
+    function handleQuizAnswer(idx, btn) {
+      const qObj = quizData[quizStep];
+      const cube = document.getElementById("ice-cube");
       const feedback = document.getElementById("ice-feedback");
 
-      if (qObj.isMusicJoke) {
-        if (idx === 0) {
-          taylorClicks++;
-          if (taylorClicks === 1) {
-            feedback.textContent = "❌ Error 404: gusto musical no encontrado... ¡intenta otra vez! 😉";
-            return;
-          } else if (taylorClicks === 2) {
-            feedback.textContent = "❌ ¿En serio otra vez? Que te veo venir, Lidia... dale al bueno 👀";
-            return;
-          } else {
-            feedback.textContent = "Vale, lo que tú digas... 🙄❤️ (¡Hielo roto!)";
-            advanceIce(true);
-            return;
-          }
-        } else if (idx === 2) {
-          feedback.textContent = "❌ Manuela tiene temazos, no te lo niego, pero no es nuestro número uno...";
-          return;
-        }
+      if (qObj.prank && idx === 1) {
+        btn.textContent = "Error 404: Gusto musical no encontrado 😜";
+        btn.style.background = "#fee2e2";
+        btn.style.borderColor = "#ef4444";
+        btn.style.color = "#991b1b";
+        btn.disabled = true;
+        feedback.textContent = "¡Buen intento! Pero aquí manda Bad Bunny 😉";
+        cube.classList.remove("shake");
+        void cube.offsetWidth;
+        cube.classList.add("shake");
+        return;
       }
 
       if (idx === qObj.correct) {
-        feedback.textContent = "¡Correcto! 💥";
-        advanceIce(false);
-      } else {
-        feedback.textContent = "❌ Casi... ¡prueba otra vez!";
-      }
-    };
+        quizStep++;
+        cube.classList.remove("shake");
+        void cube.offsetWidth;
+        cube.classList.add("shake");
+        document.getElementById("ice-cracks").textContent = crackSymbols[quizStep] || "💥";
 
-    function advanceIce(delayed) {
-      const cube = document.getElementById("ice-cube");
-      cube.classList.remove("shake");
-      void cube.offsetWidth;
-      cube.classList.add("shake");
-
-      setTimeout(() => {
-        currentStep++;
-        if (currentStep < quizData.length) {
-          document.getElementById("ice-cracks").textContent = crackIcons[currentStep] || "💥";
-          renderQuiz();
+        if (quizStep < quizData.length) {
+          feedback.textContent = "¡Golpe certero! El hielo se agrieta...";
+          setTimeout(renderQuiz, 650);
         } else {
-          cube.innerHTML = "❤️";
-          document.getElementById("ice-progress").textContent = "¡Cubito roto por completo!";
-          document.getElementById("ice-question").textContent = "¡Lo conseguiste!";
+          cube.innerHTML = "❤️‍🔥";
+          document.getElementById("ice-progress").textContent = "¡Hielo roto al 100%!";
+          document.getElementById("ice-question").textContent = "¡Lo conseguiste, mi amor!";
           document.getElementById("ice-options").innerHTML = "";
+          feedback.textContent = "";
           document.getElementById("final-letter").classList.add("unlocked");
         }
-      }, delayed ? 1100 : 500);
+      } else {
+        feedback.textContent = "Casi... ¡prueba otra respuesta para agrietar el hielo!";
+        cube.classList.remove("shake");
+        void cube.offsetWidth;
+        cube.classList.add("shake");
+      }
     }
 
     renderQuiz();
