@@ -731,7 +731,6 @@
       align-items: center;
       justify-content: center;
       text-align: center;
-      cursor: pointer;
       transition: transform 0.25s ease, box-shadow 0.25s ease;
       user-select: none;
     }
@@ -740,13 +739,16 @@
       border: 2px solid var(--gold);
       color: var(--gold-light);
       box-shadow: 0 10px 22px rgba(77, 11, 21, 0.24);
-    }
-    .advent-door.closed:hover {
-      transform: translateY(-4px) scale(1.02);
-      box-shadow: 0 14px 28px rgba(77, 11, 21, 0.34);
+      cursor: not-allowed;
     }
     .advent-door.closed:nth-child(3n) {
       background: linear-gradient(145deg, #214738, #122920);
+    }
+    .advent-door.closed.admin-clickable {
+      cursor: pointer;
+    }
+    .advent-door.closed.admin-clickable:hover {
+      transform: translateY(-4px) scale(1.02);
     }
 
     /* PARPADEO LLAMATIVO EN LA CASILLA ELEGIDA POR LA BOLA */
@@ -754,6 +756,7 @@
       background: linear-gradient(145deg, #b82238, #780d1d) !important;
       border: 3px solid #fde047 !important;
       color: #fff !important;
+      cursor: pointer !important;
       animation: blinkChosenDoor 0.75s ease-in-out infinite alternate;
       z-index: 6;
     }
@@ -779,7 +782,7 @@
       font-size: 0.72rem;
       text-transform: uppercase;
       letter-spacing: 0.8px;
-      opacity: 0.9;
+      opacity: 0.85;
     }
     .advent-door.blinking-target .advent-door-hint {
       background: #fde047;
@@ -866,7 +869,7 @@
     .advent-day-25 h3 { font-size: 1.55rem; color: var(--primary-dark); margin-bottom: 8px; }
     .advent-day-25 p { font-size: 0.96rem; color: var(--text-main); max-width: 640px; margin: 0 auto; font-weight: 500; }
 
-    /* TOAST NOTIFICACIÓN DE SECCIÓN DESBLOQUEADA */
+    /* TOAST NOTIFICACIÓN */
     .unlock-toast {
       position: fixed;
       bottom: 24px;
@@ -915,6 +918,34 @@
     .polaroid-date { font-size: 0.76rem; font-weight: 700; color: var(--gold); text-transform: uppercase; margin-top: 12px; }
     .polaroid h3 { font-size: 1.16rem; color: var(--primary-dark); margin: 4px 0 6px; }
     .polaroid p { font-size: 0.89rem; color: var(--text-muted); }
+
+    /* PLANES CON FOTO AL TACHAR */
+    .plans-list { display: flex; flex-direction: column; gap: 12px; }
+    .plan-item {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background: var(--bg-cream);
+      padding: 14px 16px;
+      border-radius: 16px;
+      border: 1px solid #eadfce;
+      transition: 0.2s;
+    }
+    .plan-item.done { background: #f6faf7; border-color: #c5dfd0; }
+    .plan-top-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .plan-left { display: flex; align-items: center; gap: 12px; cursor: pointer; flex: 1; }
+    .plan-check { width: 22px; height: 22px; accent-color: var(--primary); cursor: pointer; flex-shrink: 0; }
+    .plan-item.done .plan-text { text-decoration: line-through; color: var(--text-muted); }
+    .plan-photo-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding-left: 34px; }
+    .plan-thumb {
+      width: 84px;
+      height: 84px;
+      border-radius: 12px;
+      object-fit: cover;
+      border: 2px solid var(--gold);
+      cursor: zoom-in;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
 
     /* MAPA INTERACTIVO */
     .map-legend { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 14px; font-size: 0.84rem; font-weight: 600; }
@@ -1277,34 +1308,6 @@
     .sticker-slot-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 5px; margin-top: 7px; width: 100%; }
     .album-nav-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-top: 18px; }
 
-    /* PLANES CON FOTO AL TACHAR */
-    .plans-list { display: flex; flex-direction: column; gap: 12px; }
-    .plan-item {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      background: var(--bg-cream);
-      padding: 14px 16px;
-      border-radius: 16px;
-      border: 1px solid #eadfce;
-      transition: 0.2s;
-    }
-    .plan-item.done { background: #f6faf7; border-color: #c5dfd0; }
-    .plan-top-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-    .plan-left { display: flex; align-items: center; gap: 12px; cursor: pointer; flex: 1; }
-    .plan-check { width: 22px; height: 22px; accent-color: var(--primary); cursor: pointer; flex-shrink: 0; }
-    .plan-item.done .plan-text { text-decoration: line-through; color: var(--text-muted); }
-    .plan-photo-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding-left: 34px; }
-    .plan-thumb {
-      width: 84px;
-      height: 84px;
-      border-radius: 12px;
-      object-fit: cover;
-      border: 2px solid var(--gold);
-      cursor: zoom-in;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-    }
-
     /* VALES */
     .vouchers-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(235px, 1fr)); gap: 16px; }
     .voucher {
@@ -1496,13 +1499,13 @@
       <a href="#bola-suerte" data-sec="bola-suerte">🔮 Bola Cartas</a>
       <a href="#adviento" data-sec="adviento">🎁 Adviento</a>
       <a href="#recuerdos" data-sec="recuerdos">📸 Recuerdos</a>
+      <a href="#planes" data-sec="planes">🎄 Planes</a>
       <a href="#mapa" data-sec="mapa">🗺️ Nuestro Mapa</a>
       <a href="#capsula" data-sec="capsula">⏳ Cápsula Tiempo</a>
       <a href="#razones" data-sec="razones">💌 100 Razones</a>
       <a href="#museo" data-sec="museo">🖼️ Museo Notas</a>
       <a href="#musica" data-sec="musica">🎵 Banda Sonora</a>
       <a href="#album" data-sec="album">📒 Álbum Cromos</a>
-      <a href="#planes" data-sec="planes">🎄 Planes</a>
       <a href="#vales" data-sec="vales">🎟️ Vales</a>
       <a href="#hielo" data-sec="hielo">🧊 Cubito</a>
     </div>
@@ -1551,7 +1554,7 @@
       <div class="section-header">
         <div>
           <h2>🎁 Nuestro Calendario de Adviento</h2>
-          <p class="section-sub">Cuando salga tu número en la bola, su casilla parpadeará aquí para que la toques y descubras la sorpresa.</p>
+          <p class="section-sub">Solo puedes abrir la casilla que haya salido en la Bola de Navidad y esté parpadeando.</p>
         </div>
       </div>
       <div class="advent-progress-bar-wrap">
@@ -1564,7 +1567,7 @@
       <div class="advent-grid" id="advent-container"></div>
     </section>
 
-    <!-- 1. NUESTROS RECUERDOS (2 CASILLAS) -->
+    <!-- 1. NUESTROS RECUERDOS / MOMENTOS (2 CASILLAS) -->
     <section id="recuerdos" data-req="2" data-label="📸 Nuestros Recuerdos">
       <img src="sticker2.png" class="section-sticker" alt="" onerror="this.style.display='none'">
       <div class="section-header">
@@ -1580,8 +1583,24 @@
       </div>
     </section>
 
-    <!-- 2. MAPA DE NUESTRAS CITAS Y VIAJES (4 CASILLAS) -->
-    <section id="mapa" data-req="4" data-label="🗺️ Mapa de Nuestras Citas y Viajes">
+    <!-- 2. PLANES NAVIDAD MADRID (4 CASILLAS - JUSTO DEBAJO DE NUESTROS MOMENTOS) -->
+    <section id="planes" data-req="4" data-label="🎄 Nuestros Planes de Navidad">
+      <img src="sticker9.png" class="section-sticker" alt="" onerror="this.style.display='none'">
+      <div class="section-header">
+        <div>
+          <h2>🎄 Nuestros Planes de Navidad</h2>
+          <p class="section-sub">Tacha cada plan cuando lo hagamos y sube vuestra foto recuerdo del momento.</p>
+        </div>
+        <button class="btn btn-outline btn-sm" onclick="openPlanModal()">+ Nuevo plan</button>
+      </div>
+      <div class="locked-gate-box"></div>
+      <div class="section-content-body">
+        <div class="plans-list" id="plans-container"></div>
+      </div>
+    </section>
+
+    <!-- 3. MAPA DE NUESTRAS CITAS Y VIAJES (6 CASILLAS) -->
+    <section id="mapa" data-req="6" data-label="🗺️ Mapa de Nuestras Citas y Viajes">
       <img src="sticker3.png" class="section-sticker" alt="" onerror="this.style.display='none'">
       <div class="section-header">
         <div>
@@ -1601,8 +1620,8 @@
       </div>
     </section>
 
-    <!-- 3. CÁPSULA DEL TIEMPO (7 CASILLAS) -->
-    <section id="capsula" data-req="7" data-label="⏳ Cápsula del Tiempo">
+    <!-- 4. CÁPSULA DEL TIEMPO (9 CASILLAS) -->
+    <section id="capsula" data-req="9" data-label="⏳ Cápsula del Tiempo">
       <img src="sticker4.png" class="section-sticker" alt="" onerror="this.style.display='none'">
       <div class="section-header">
         <div>
@@ -1644,8 +1663,8 @@
       </div>
     </section>
 
-    <!-- 4. 100 RAZONES (9 CASILLAS) -->
-    <section id="razones" data-req="9" data-label="💌 100 Razones por las que te quiero">
+    <!-- 5. 100 RAZONES (12 CASILLAS) -->
+    <section id="razones" data-req="12" data-label="💌 100 Razones por las que te quiero">
       <img src="sticker5.png" class="section-sticker" alt="" onerror="this.style.display='none'">
       <div class="section-header">
         <div>
@@ -1663,8 +1682,8 @@
       </div>
     </section>
 
-    <!-- 5. NUESTRO MUSEO (12 CASILLAS) -->
-    <section id="museo" data-req="12" data-label="🖼️ Nuestro Museo de Notas">
+    <!-- 6. NUESTRO MUSEO (14 CASILLAS) -->
+    <section id="museo" data-req="14" data-label="🖼️ Nuestro Museo de Notas">
       <img src="sticker6.png" class="section-sticker" alt="" onerror="this.style.display='none'">
       <div class="section-header">
         <div>
@@ -1679,8 +1698,8 @@
       </div>
     </section>
 
-    <!-- 6. BANDA SONORA (14 CASILLAS) -->
-    <section id="musica" data-req="14" data-label="🎵 Nuestra Banda Sonora">
+    <!-- 7. BANDA SONORA (17 CASILLAS) -->
+    <section id="musica" data-req="17" data-label="🎵 Nuestra Banda Sonora">
       <img src="sticker7.png" class="section-sticker" alt="" onerror="this.style.display='none'">
       <div class="section-header">
         <div>
@@ -1695,8 +1714,8 @@
       </div>
     </section>
 
-    <!-- 7. ÁLBUM DE CROMOS INTERACTIVO (17 CASILLAS) -->
-    <section id="album" data-req="17" data-label="📒 Nuestro Álbum de Cromos">
+    <!-- 8. ÁLBUM DE CROMOS INTERACTIVO (19 CASILLAS) -->
+    <section id="album" data-req="19" data-label="📒 Nuestro Álbum de Cromos">
       <img src="sticker8.png" class="section-sticker" alt="" onerror="this.style.display='none'">
       <div class="section-header">
         <div>
@@ -1740,22 +1759,6 @@
             </div>
           </div>
         </div>
-      </div>
-    </section>
-
-    <!-- 8. PLANES NAVIDAD MADRID (19 CASILLAS) -->
-    <section id="planes" data-req="19" data-label="🎄 Nuestros Planes de Navidad">
-      <img src="sticker9.png" class="section-sticker" alt="" onerror="this.style.display='none'">
-      <div class="section-header">
-        <div>
-          <h2>🎄 Nuestros Planes de Navidad</h2>
-          <p class="section-sub">Tacha cada plan cuando lo hagamos y sube vuestra foto recuerdo del momento.</p>
-        </div>
-        <button class="btn btn-outline btn-sm" onclick="openPlanModal()">+ Nuevo plan</button>
-      </div>
-      <div class="locked-gate-box"></div>
-      <div class="section-content-body">
-        <div class="plans-list" id="plans-container"></div>
       </div>
     </section>
 
@@ -2104,6 +2107,7 @@
       const banner = document.getElementById("preview-banner");
       if (adminPreviewMode) banner.classList.add("active");
       else banner.classList.remove("active");
+      renderAdvent();
       applyProgressiveUnlocks(false);
     };
 
@@ -2577,13 +2581,13 @@
       renderChristmasGlobe();
       renderAdvent();
       renderMemories();
+      renderPlans();
       renderMap();
       renderCapsules();
       renderReasons();
       renderMuseum();
       renderSongs();
       renderAlbum();
-      renderPlans();
       renderVouchers();
       applyProgressiveUnlocks(false);
     }
@@ -2728,9 +2732,11 @@
         if (item.day === 25) {
           return `
             <div class="advent-day-25">
-              <div class="advent-door-tools">
-                <button class="mini-tool-btn" onclick="openAdventModal(25)" title="Editar mensaje del día 25">✏️</button>
-              </div>
+              ${adminPreviewMode ? `
+                <div class="advent-door-tools">
+                  <button class="mini-tool-btn" onclick="openAdventModal(25)" title="Editar mensaje del día 25">✏️</button>
+                </div>
+              ` : ""}
               <div class="advent-25-tag">🎄 DÍA 25 · REGALO FINAL DESBLOQUEADO</div>
               <h3>✨ 25 de Diciembre · Nuestra Web ✨</h3>
               <p>${item.gift}</p>
@@ -2741,10 +2747,12 @@
         if (item.opened) {
           return `
             <div id="advent-door-${item.day}" class="advent-door opened">
-              <div class="advent-door-tools">
-                <button class="mini-tool-btn" onclick="openAdventModal(${item.day})" title="Editar regalo">✏️</button>
-                <button class="mini-tool-btn" onclick="toggleAdventDoor(${item.day})" title="Volver a cerrar">🔒</button>
-              </div>
+              ${adminPreviewMode ? `
+                <div class="advent-door-tools">
+                  <button class="mini-tool-btn" onclick="openAdventModal(${item.day})" title="Editar regalo">✏️</button>
+                  <button class="mini-tool-btn" onclick="adminToggleAdventDoor(${item.day})" title="Volver a cerrar">🔒</button>
+                </div>
+              ` : ""}
               <span class="advent-opened-badge">Día ${item.day}</span>
               <div class="advent-gift-text">${item.gift}</div>
               <span style="font-size:0.7rem; color:#1e3f32; font-weight:700;">✅ Abierto</span>
@@ -2754,12 +2762,14 @@
 
         const isBlinking = state.blinkingDay === item.day;
         return `
-          <div id="advent-door-${item.day}" class="advent-door closed ${isBlinking ? 'blinking-target' : ''}" onclick="toggleAdventDoor(${item.day})">
-            <div class="advent-door-tools" onclick="event.stopPropagation()">
-              <button class="mini-tool-btn" onclick="openAdventModal(${item.day})" title="Editar regalo">✏️</button>
-            </div>
+          <div id="advent-door-${item.day}" class="advent-door closed ${isBlinking ? 'blinking-target' : ''} ${adminPreviewMode ? 'admin-clickable' : ''}" onclick="handleAdventDoorClick(${item.day})">
+            ${adminPreviewMode ? `
+              <div class="advent-door-tools" onclick="event.stopPropagation()">
+                <button class="mini-tool-btn" onclick="openAdventModal(${item.day})" title="Editar regalo">✏️</button>
+              </div>
+            ` : ""}
             <div class="advent-door-num">${item.day}</div>
-            <div class="advent-door-hint">${isBlinking ? '✨ ¡Toca para abrir!' : '🎁 Toca para abrir'}</div>
+            <div class="advent-door-hint">${isBlinking ? '✨ ¡Toca para abrir!' : '🔒 Pide bola'}</div>
           </div>
         `;
       }).join("");
@@ -2767,16 +2777,45 @@
       container.innerHTML = doorsHtml;
     }
 
-    window.toggleAdventDoor = async (dayNum) => {
+    window.handleAdventDoorClick = async (dayNum) => {
+      const item = state.adventDays.find(d => d.day === dayNum);
+      if (!item || dayNum === 25) return;
+
+      // Si Diego tiene activo el modo admin (5 toques), puede abrir/cerrar manualmente
+      if (adminPreviewMode) {
+        item.opened = !item.opened;
+        if (state.blinkingDay === dayNum && item.opened) state.blinkingDay = null;
+        renderChristmasGlobe();
+        renderAdvent();
+        applyProgressiveUnlocks(true);
+        await syncToCloud();
+        return;
+      }
+
+      // En modo normal, Lidia solo puede abrir la casilla que está parpadeando tras salir en la bola
+      if (!item.opened && state.blinkingDay === dayNum) {
+        item.opened = true;
+        state.blinkingDay = null;
+        renderChristmasGlobe();
+        renderAdvent();
+        applyProgressiveUnlocks(true);
+        await syncToCloud();
+      } else if (!item.opened) {
+        showToast("🔮 ¡Primero tienes que pedir un número en la Bola de Navidad!");
+        const globe = document.getElementById("bola-suerte");
+        if (globe) globe.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+    };
+
+    window.adminToggleAdventDoor = async (dayNum) => {
+      if (!adminPreviewMode) return;
       const item = state.adventDays.find(d => d.day === dayNum);
       if (!item || dayNum === 25) return;
       item.opened = !item.opened;
-      if (state.blinkingDay === dayNum && item.opened) {
-        state.blinkingDay = null;
-      }
+      if (state.blinkingDay === dayNum && item.opened) state.blinkingDay = null;
       renderChristmasGlobe();
       renderAdvent();
-      applyProgressiveUnlocks(true);
+      applyProgressiveUnlocks(false);
       await syncToCloud();
     };
 
