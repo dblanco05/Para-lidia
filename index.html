@@ -333,7 +333,7 @@
       text-transform: uppercase;
     }
 
-    /* NAVEGACIÓN */
+    /* NAVEGACIÓN (SIN SPOILERS: OCULTA LO BLOQUEADO) */
     nav.sticky-nav {
       position: sticky;
       top: 10px;
@@ -353,6 +353,9 @@
       overflow-x: auto;
       box-shadow: 0 10px 28px rgba(42, 28, 30, 0.08);
       scrollbar-width: none;
+      width: fit-content;
+      max-width: 100%;
+      margin: 0 auto;
     }
     .nav-pill::-webkit-scrollbar { display: none; }
     .nav-pill a {
@@ -366,13 +369,9 @@
       transition: 0.2s;
     }
     .nav-pill a:hover { background: var(--primary); color: #fff; }
-    .nav-pill a.nav-locked {
-      opacity: 0.58;
-      background: #f5efe6;
-      color: #826e70;
-    }
+    .nav-pill a.nav-hidden { display: none !important; }
 
-    /* SECCIONES Y BLOQUEO PROGRESIVO */
+    /* SECCIONES Y BLOQUEO PROGRESIVO CENSURADO */
     main {
       max-width: 1060px;
       margin: 0 auto;
@@ -397,6 +396,8 @@
     section.section-locked .section-content-body { display: none; }
     section.section-locked .section-header button,
     section.section-locked .section-header .btn { display: none !important; }
+    section.section-locked .section-sticker { filter: grayscale(0.75) opacity(0.45); }
+
     .locked-gate-box {
       display: none;
       text-align: center;
@@ -542,7 +543,6 @@
       box-shadow: 0 10px 24px rgba(0,0,0,0.45);
     }
 
-    /* CARTAS DENTRO DE LA BOLA */
     .globe-envelopes-layer {
       position: absolute;
       inset: 14px;
@@ -580,7 +580,6 @@
       100% { transform: translateY(-7px) rotate(calc(var(--r, 0deg) + 8deg)); }
     }
 
-    /* ESTADO GIRANDO EN LA BOLA */
     .globe-machine-wrapper.drawing .christmas-globe-sphere {
       animation: globeShake 0.22s infinite alternate;
       box-shadow:
@@ -602,7 +601,6 @@
       100% { transform: translate(0, 0) rotate(360deg) scale(1.05); }
     }
 
-    /* CARTAS FLOTANDO POR TODA LA WEB DURANTE LOS 5 SEGUNDOS */
     .flying-web-envelope {
       position: fixed;
       z-index: 9800;
@@ -637,7 +635,6 @@
       100% { opacity: 0; transform: translate(var(--mx3), var(--my3)) scale(0.4) rotate(520deg); }
     }
 
-    /* RESULTADO DENTRO DE LA BOLA */
     .globe-result-overlay {
       position: relative;
       z-index: 5;
@@ -682,7 +679,7 @@
     }
 
     /* =========================================================
-       CALENDARIO DE ADVIENTO (CASILLAS 1 A 24 + CASILLA 25 GRANDE)
+       CALENDARIO DE ADVIENTO
        ========================================================= */
     .advent-progress-bar-wrap {
       background: var(--bg-cream);
@@ -715,12 +712,8 @@
       grid-template-columns: repeat(2, 1fr);
       gap: 14px;
     }
-    @media (min-width: 640px) {
-      .advent-grid { grid-template-columns: repeat(4, 1fr); }
-    }
-    @media (min-width: 900px) {
-      .advent-grid { grid-template-columns: repeat(6, 1fr); }
-    }
+    @media (min-width: 640px) { .advent-grid { grid-template-columns: repeat(4, 1fr); } }
+    @media (min-width: 900px) { .advent-grid { grid-template-columns: repeat(6, 1fr); } }
     .advent-door {
       border-radius: 18px;
       min-height: 148px;
@@ -744,14 +737,9 @@
     .advent-door.closed:nth-child(3n) {
       background: linear-gradient(145deg, #214738, #122920);
     }
-    .advent-door.closed.admin-clickable {
-      cursor: pointer;
-    }
-    .advent-door.closed.admin-clickable:hover {
-      transform: translateY(-4px) scale(1.02);
-    }
+    .advent-door.closed.admin-clickable { cursor: pointer; }
+    .advent-door.closed.admin-clickable:hover { transform: translateY(-4px) scale(1.02); }
 
-    /* PARPADEO LLAMATIVO EN LA CASILLA ELEGIDA POR LA BOLA */
     .advent-door.blinking-target {
       background: linear-gradient(145deg, #b82238, #780d1d) !important;
       border: 3px solid #fde047 !important;
@@ -761,14 +749,8 @@
       z-index: 6;
     }
     @keyframes blinkChosenDoor {
-      0% {
-        transform: scale(1);
-        box-shadow: 0 0 0 3px rgba(253, 224, 71, 0.65), 0 10px 24px rgba(139, 30, 47, 0.4);
-      }
-      100% {
-        transform: scale(1.07);
-        box-shadow: 0 0 0 8px rgba(253, 224, 71, 0.95), 0 0 34px rgba(253, 224, 71, 0.85);
-      }
+      0% { transform: scale(1); box-shadow: 0 0 0 3px rgba(253, 224, 71, 0.65), 0 10px 24px rgba(139, 30, 47, 0.4); }
+      100% { transform: scale(1.07); box-shadow: 0 0 0 8px rgba(253, 224, 71, 0.95), 0 0 34px rgba(253, 224, 71, 0.85); }
     }
 
     .advent-door-num {
@@ -841,7 +823,6 @@
     }
     .mini-tool-btn:hover { transform: scale(1.1); }
 
-    /* CASILLA 25 GRANDE YA ABIERTA */
     .advent-day-25 {
       grid-column: 1 / -1;
       background: linear-gradient(135deg, #fffaf0 0%, #f7e4be 50%, #fffaf0 100%);
@@ -945,6 +926,229 @@
       border: 2px solid var(--gold);
       cursor: zoom-in;
       box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    /* =========================================================
+       D&L BOUTIQUE · ESCAPARATE Y PERCHERO OUTFIT OF THE DAY
+       ========================================================= */
+    .boutique-storefront {
+      background: linear-gradient(160deg, #271316 0%, #441820 55%, #1d0c0f 100%);
+      border: 3px solid var(--gold);
+      border-radius: 24px;
+      padding: 32px 20px 28px;
+      text-align: center;
+      color: #fdf6ea;
+      position: relative;
+      box-shadow: 0 22px 48px rgba(39, 19, 22, 0.32), inset 0 0 40px rgba(198, 150, 75, 0.18);
+    }
+    .boutique-awning {
+      display: inline-block;
+      background: linear-gradient(90deg, #a7782c, #f6dc9c, #b58233);
+      color: #260a0e;
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: 2.5px;
+      padding: 6px 24px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.35);
+    }
+    .boutique-storefront h3 {
+      font-size: 1.9rem;
+      color: var(--gold-light);
+      margin-bottom: 6px;
+    }
+    .boutique-storefront > p {
+      font-size: 0.92rem;
+      color: rgba(253, 246, 234, 0.85);
+      max-width: 520px;
+      margin: 0 auto 24px;
+    }
+    .boutique-windows-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      max-width: 740px;
+      margin: 0 auto;
+    }
+    @media (min-width: 640px) {
+      .boutique-windows-grid { grid-template-columns: 1fr 1fr; }
+    }
+    .shop-window-card {
+      background: linear-gradient(180deg, rgba(255, 248, 235, 0.12), rgba(255, 248, 235, 0.04));
+      border: 2px solid rgba(235, 213, 173, 0.55);
+      border-radius: 22px 22px 14px 14px;
+      padding: 26px 18px;
+      cursor: pointer;
+      transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .shop-window-card:hover {
+      transform: translateY(-6px);
+      border-color: #fde047;
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.45), inset 0 0 28px rgba(253, 224, 71, 0.16);
+    }
+    .window-spotlight {
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      margin: 0 auto 14px;
+      background: radial-gradient(circle, rgba(255, 233, 179, 0.35), transparent 72%);
+      border: 1.5px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.3rem;
+    }
+    .shop-window-card h4 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.35rem;
+      color: #fff;
+      margin-bottom: 6px;
+    }
+    .shop-window-card p {
+      font-size: 0.84rem;
+      color: var(--gold-light);
+      margin-bottom: 16px;
+    }
+
+    /* INTERIOR DE LA TIENDA: PERCHERO + ESPEJO PROBADOR */
+    .boutique-interior {
+      display: none;
+      animation: openBookAnim 0.45s ease;
+    }
+    .boutique-interior.active { display: block; }
+    .boutique-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: var(--bg-cream);
+      border: 1px solid #e6d5be;
+      border-radius: 16px;
+      padding: 12px 16px;
+      margin-bottom: 20px;
+    }
+    .clothing-rack-box {
+      background: linear-gradient(180deg, #faf3e8 0%, #f3e6d3 100%);
+      border: 1.5px solid #dec398;
+      border-radius: 20px;
+      padding: 18px 14px 16px;
+      margin-bottom: 22px;
+      position: relative;
+    }
+    .rack-rail {
+      height: 8px;
+      background: linear-gradient(90deg, #9a6d25, #f5d896, #b78534, #8c601c);
+      border-radius: 999px;
+      margin: 0 12px 14px;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.18);
+    }
+    .hangers-scroll {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding: 4px 4px 10px;
+      scrollbar-width: thin;
+    }
+    .hanger-btn {
+      flex: 0 0 auto;
+      min-width: 112px;
+      background: #fff;
+      border: 1.5px solid #dec69f;
+      border-radius: 14px;
+      padding: 10px 12px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+    .hanger-btn:hover {
+      transform: translateY(-3px);
+      border-color: var(--primary);
+    }
+    .hanger-btn.selected {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      border-color: var(--gold);
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(139, 30, 47, 0.28);
+      transform: translateY(-3px);
+    }
+    .hanger-icon { font-size: 1.35rem; line-height: 1; }
+    .hanger-title { font-size: 0.8rem; font-weight: 700; line-height: 1.2; }
+    .hanger-date { font-size: 0.69rem; opacity: 0.8; }
+
+    /* ESPEJO / MANIQUÍ REPRODUCTOR */
+    .mannequin-stage {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      align-items: center;
+      background: linear-gradient(145deg, #fffdf9, #f7ecdc);
+      border: 2px solid var(--gold);
+      border-radius: 22px;
+      padding: 22px 18px;
+      box-shadow: 0 14px 32px rgba(42, 28, 30, 0.08);
+    }
+    @media (min-width: 720px) {
+      .mannequin-stage { grid-template-columns: 310px 1fr; padding: 26px; }
+    }
+    .fitting-mirror-frame {
+      background: linear-gradient(145deg, #d7b26d, #986d29);
+      padding: 10px;
+      border-radius: 140px 140px 20px 20px;
+      box-shadow: 0 14px 30px rgba(62, 42, 14, 0.22);
+      max-width: 300px;
+      width: 100%;
+      margin: 0 auto;
+    }
+    .fitting-mirror-screen {
+      background: #1a0d10;
+      border-radius: 132px 132px 12px 12px;
+      aspect-ratio: 9/15;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    .fitting-mirror-screen video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .price-tag-card {
+      background: #fff;
+      border: 1.5px dashed var(--gold);
+      border-radius: 18px;
+      padding: 20px;
+      text-align: left;
+      position: relative;
+    }
+    .price-tag-hole {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--bg-cream);
+      border: 2px solid var(--gold);
+      margin-bottom: 10px;
+    }
+    .price-tag-badge {
+      display: inline-block;
+      background: rgba(139, 30, 47, 0.1);
+      color: var(--primary);
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
     }
 
     /* MAPA INTERACTIVO */
@@ -1467,7 +1671,7 @@
       <div class="wax-seal">D&L</div>
       <div class="envelope-content">
         <h1>Para Lidia ❤️</h1>
-        <p>Pulsa la Bola de Navidad para sacar tu número del día, abrir su casilla en el Calendario de Adviento y desbloquear poco a poco toda nuestra historia.</p>
+        <p>Pulsa la Bola de Navidad para sacar tu número del día, abrir su casilla en el Calendario de Adviento y desbloquear poco a poco todas las sorpresas escondidas.</p>
         <button class="btn btn-primary" id="open-gift-btn" onclick="openEnvelope()">Abrir nuestro regalo ✨</button>
       </div>
       <img src="sticker8.png" class="envelope-sticker" alt="" onerror="this.style.display='none'">
@@ -1498,16 +1702,17 @@
     <div class="nav-pill" id="nav-pill">
       <a href="#bola-suerte" data-sec="bola-suerte">🔮 Bola Cartas</a>
       <a href="#adviento" data-sec="adviento">🎁 Adviento</a>
-      <a href="#recuerdos" data-sec="recuerdos">📸 Recuerdos</a>
-      <a href="#planes" data-sec="planes">🎄 Planes</a>
-      <a href="#mapa" data-sec="mapa">🗺️ Nuestro Mapa</a>
-      <a href="#capsula" data-sec="capsula">⏳ Cápsula Tiempo</a>
-      <a href="#razones" data-sec="razones">💌 100 Razones</a>
-      <a href="#museo" data-sec="museo">🖼️ Museo Notas</a>
-      <a href="#musica" data-sec="musica">🎵 Banda Sonora</a>
-      <a href="#album" data-sec="album">📒 Álbum Cromos</a>
-      <a href="#vales" data-sec="vales">🎟️ Vales</a>
-      <a href="#hielo" data-sec="hielo">🧊 Cubito</a>
+      <a href="#recuerdos" data-sec="recuerdos" class="nav-hidden">📸 Recuerdos</a>
+      <a href="#planes" data-sec="planes" class="nav-hidden">🎄 Planes</a>
+      <a href="#boutique" data-sec="boutique" class="nav-hidden">🛍️ Boutique OOTD</a>
+      <a href="#mapa" data-sec="mapa" class="nav-hidden">🗺️ Nuestro Mapa</a>
+      <a href="#capsula" data-sec="capsula" class="nav-hidden">⏳ Cápsula Tiempo</a>
+      <a href="#razones" data-sec="razones" class="nav-hidden">💌 100 Razones</a>
+      <a href="#museo" data-sec="museo" class="nav-hidden">🖼️ Museo Notas</a>
+      <a href="#musica" data-sec="musica" class="nav-hidden">🎵 Banda Sonora</a>
+      <a href="#album" data-sec="album" class="nav-hidden">📒 Álbum Cromos</a>
+      <a href="#vales" data-sec="vales" class="nav-hidden">🎟️ Vales</a>
+      <a href="#hielo" data-sec="hielo" class="nav-hidden">🧊 Cubito</a>
     </div>
   </nav>
 
@@ -1562,18 +1767,18 @@
         <div class="advent-progress-track">
           <div class="advent-progress-fill" id="advent-progress-fill" style="width:0%;"></div>
         </div>
-        <span id="next-unlock-hint" style="font-size:0.8rem; font-weight:600; color:var(--pine);">Abre 2 casillas para desbloquear 📸 Recuerdos</span>
+        <span id="next-unlock-hint" style="font-size:0.8rem; font-weight:600; color:var(--pine);">Abre 2 casillas para desbloquear la siguiente sorpresa</span>
       </div>
       <div class="advent-grid" id="advent-container"></div>
     </section>
 
     <!-- 1. NUESTROS RECUERDOS / MOMENTOS (2 CASILLAS) -->
-    <section id="recuerdos" data-req="2" data-label="📸 Nuestros Recuerdos">
+    <section id="recuerdos" data-req="2" data-label="📸 Nuestros Recuerdos" data-title="📸 Nuestros Recuerdos" data-sub="Sube fotos directamente desde la galería de tu móvil o añade nuevos momentos.">
       <img src="sticker2.png" class="section-sticker" alt="" onerror="this.style.display='none'">
       <div class="section-header">
         <div>
-          <h2>📸 Nuestros Recuerdos</h2>
-          <p class="section-sub">Sube fotos directamente desde la galería de tu móvil o añade nuevos momentos.</p>
+          <h2>🔒 Sorpresa bloqueada</h2>
+          <p class="section-sub">Abre más casillas del Calendario de Adviento para descubrir esta sección.</p>
         </div>
         <button class="btn btn-primary btn-sm" onclick="openMemoryModal()">+ Añadir desde galería</button>
       </div>
@@ -1583,13 +1788,13 @@
       </div>
     </section>
 
-    <!-- 2. PLANES NAVIDAD MADRID (4 CASILLAS - JUSTO DEBAJO DE NUESTROS MOMENTOS) -->
-    <section id="planes" data-req="4" data-label="🎄 Nuestros Planes de Navidad">
+    <!-- 2. PLANES NAVIDAD MADRID (4 CASILLAS) -->
+    <section id="planes" data-req="4" data-label="🎄 Nuestros Planes de Navidad" data-title="🎄 Nuestros Planes de Navidad" data-sub="Tacha cada plan cuando lo hagamos y sube vuestra foto recuerdo del momento.">
       <img src="sticker9.png" class="section-sticker" alt="" onerror="this.style.display='none'">
       <div class="section-header">
         <div>
-          <h2>🎄 Nuestros Planes de Navidad</h2>
-          <p class="section-sub">Tacha cada plan cuando lo hagamos y sube vuestra foto recuerdo del momento.</p>
+          <h2>🔒 Sorpresa bloqueada</h2>
+          <p class="section-sub">Abre más casillas del Calendario de Adviento para descubrir esta sección.</p>
         </div>
         <button class="btn btn-outline btn-sm" onclick="openPlanModal()">+ Nuevo plan</button>
       </div>
@@ -1599,13 +1804,73 @@
       </div>
     </section>
 
-    <!-- 3. MAPA DE NUESTRAS CITAS Y VIAJES (6 CASILLAS) -->
-    <section id="mapa" data-req="6" data-label="🗺️ Mapa de Nuestras Citas y Viajes">
+    <!-- 3. D&L BOUTIQUE · OUTFIT OF THE DAY (6 CASILLAS) -->
+    <section id="boutique" data-req="6" data-label="🛍️ D&L Boutique · Outfit of the Day" data-title="🛍️ D&L Boutique · Outfit of the Day" data-sub="Entra en nuestro escaparate, elige colección y selecciona una percha para vestir al maniquí con el vídeo del look.">
+      <img src="sticker7.png" class="section-sticker" alt="" onerror="this.style.display='none'">
+      <div class="section-header">
+        <div>
+          <h2>🔒 Sorpresa bloqueada</h2>
+          <p class="section-sub">Abre más casillas del Calendario de Adviento para descubrir esta sección.</p>
+        </div>
+        <button class="btn btn-gold btn-sm" onclick="openBoutiqueModal()">+ Añadir look al perchero</button>
+      </div>
+      <div class="locked-gate-box"></div>
+      <div class="section-content-body">
+        <!-- ESCAPARATE DE ENTRADA -->
+        <div class="boutique-storefront" id="boutique-storefront">
+          <div class="boutique-awning">✦ D&amp;L ATELIER · COLECCIÓN PRIVADA ✦</div>
+          <h3>Escaparate Outfit of the Day</h3>
+          <p>Elige qué sección de nuestra boutique quieres visitar hoy para ver los looks en el probador.</p>
+
+          <div class="boutique-windows-grid">
+            <div class="shop-window-card" onclick="enterBoutiqueCollection('women')">
+              <div class="window-spotlight">👗</div>
+              <h4>Ropa Femenina</h4>
+              <p id="women-count-lbl">Colección Lidia · 15 outfits exclusivos</p>
+              <span class="btn btn-gold btn-sm">Entrar al perchero ✨</span>
+            </div>
+
+            <div class="shop-window-card" onclick="enterBoutiqueCollection('men')">
+              <div class="window-spotlight">👔</div>
+              <h4>Ropa Masculina</h4>
+              <p id="men-count-lbl">Colección Diego · 2 outfits exclusivos</p>
+              <span class="btn btn-gold btn-sm">Entrar al perchero ✨</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- INTERIOR: PERCHERO + ESPEJO PROBADOR -->
+        <div class="boutique-interior" id="boutique-interior">
+          <div class="boutique-topbar">
+            <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+              <button class="btn btn-outline btn-sm" onclick="exitBoutiqueToStorefront()">⬅️ Volver al escaparate</button>
+              <strong id="boutique-collection-title" style="color:var(--primary-dark); font-size:1.05rem;">👗 Colección Lidia</strong>
+            </div>
+            <div style="display:flex; gap:8px;">
+              <button class="btn btn-outline btn-sm" id="btn-switch-gender" onclick="switchBoutiqueCollection()">Cambiar a Ropa Masculina 👔</button>
+            </div>
+          </div>
+
+          <div class="clothing-rack-box">
+            <div style="font-size:0.78rem; font-weight:700; color:#7c5619; text-transform:uppercase; letter-spacing:0.8px; margin-bottom:8px; text-align:center;">
+              🧥 Toca una percha para vestir el maniquí
+            </div>
+            <div class="rack-rail"></div>
+            <div class="hangers-scroll" id="boutique-hangers-list"></div>
+          </div>
+
+          <div class="mannequin-stage" id="boutique-mannequin-stage"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. MAPA DE NUESTRAS CITAS Y VIAJES (8 CASILLAS) -->
+    <section id="mapa" data-req="8" data-label="🗺️ Mapa de Nuestras Citas y Viajes" data-title="🗺️ Mapa de Nuestras Citas y Viajes" data-sub="Pincha en cualquier ❤️ o ⭐ para ver qué es y eliminarlo, o toca el mapa para clavar una ubicación nueva.">
       <img src="sticker3.png" class="section-sticker" alt="" onerror="this.style.display='none'">
       <div class="section-header">
         <div>
-          <h2>🗺️ Mapa de Nuestras Citas y Viajes</h2>
-          <p class="section-sub">Pincha en cualquier ❤️ o ⭐ para ver qué es y eliminarlo, o toca el mapa para clavar una ubicación nueva.</p>
+          <h2>🔒 Sorpresa bloqueada</h2>
+          <p class="section-sub">Abre más casillas del Calendario de Adviento para descubrir esta sección.</p>
         </div>
         <button class="btn btn-primary btn-sm" onclick="openMapModal(40.4168, -3.7038)">+ Añadir lugar</button>
       </div>
@@ -1620,13 +1885,13 @@
       </div>
     </section>
 
-    <!-- 4. CÁPSULA DEL TIEMPO (9 CASILLAS) -->
-    <section id="capsula" data-req="9" data-label="⏳ Cápsula del Tiempo">
+    <!-- 5. CÁPSULA DEL TIEMPO (10 CASILLAS) -->
+    <section id="capsula" data-req="10" data-label="⏳ Cápsula del Tiempo" data-title="⏳ Cápsula del Tiempo" data-sub="Introduce una carta en la cámara temporal; quedará sellada con candado hasta la fecha elegida.">
       <img src="sticker4.png" class="section-sticker" alt="" onerror="this.style.display='none'">
       <div class="section-header">
         <div>
-          <h2>⏳ Cápsula del Tiempo</h2>
-          <p class="section-sub">Introduce una carta en la cámara temporal; quedará sellada con candado hasta la fecha elegida.</p>
+          <h2>🔒 Sorpresa bloqueada</h2>
+          <p class="section-sub">Abre más casillas del Calendario de Adviento para descubrir esta sección.</p>
         </div>
         <button class="btn btn-gold btn-sm" onclick="openCapsuleModal()">✉️ Introducir carta</button>
       </div>
@@ -1663,13 +1928,13 @@
       </div>
     </section>
 
-    <!-- 5. 100 RAZONES (12 CASILLAS) -->
-    <section id="razones" data-req="12" data-label="💌 100 Razones por las que te quiero">
+    <!-- 6. 100 RAZONES (13 CASILLAS) -->
+    <section id="razones" data-req="13" data-label="💌 100 Razones por las que te quiero" data-title="💌 100 Razones por las que te quiero" data-sub="Toca cualquier tarjeta para descubrirla.">
       <img src="sticker5.png" class="section-sticker" alt="" onerror="this.style.display='none'">
       <div class="section-header">
         <div>
-          <h2>💌 100 Razones por las que te quiero</h2>
-          <p class="section-sub">Toca cualquier tarjeta para descubrirla.</p>
+          <h2>🔒 Sorpresa bloqueada</h2>
+          <p class="section-sub">Abre más casillas del Calendario de Adviento para descubrir esta sección.</p>
         </div>
         <div style="display:flex; gap:8px;">
           <button class="btn btn-outline btn-sm" onclick="revealRandomReason()">🎲 Sorpresa</button>
@@ -1682,13 +1947,13 @@
       </div>
     </section>
 
-    <!-- 6. NUESTRO MUSEO (14 CASILLAS) -->
-    <section id="museo" data-req="14" data-label="🖼️ Nuestro Museo de Notas">
+    <!-- 7. NUESTRO MUSEO (15 CASILLAS) -->
+    <section id="museo" data-req="15" data-label="🖼️ Nuestro Museo de Notas" data-title="🖼️ Nuestro Museo de Notas" data-sub="Tus 16 notas del gym enmarcadas (y espacio para seguir pintando más desde el móvil).">
       <img src="sticker6.png" class="section-sticker" alt="" onerror="this.style.display='none'">
       <div class="section-header">
         <div>
-          <h2>🖼️ Nuestro Museo de Notas</h2>
-          <p class="section-sub">Tus 16 notas del gym enmarcadas (y espacio para seguir pintando más desde el móvil).</p>
+          <h2>🔒 Sorpresa bloqueada</h2>
+          <p class="section-sub">Abre más casillas del Calendario de Adviento para descubrir esta sección.</p>
         </div>
         <button class="btn btn-gold btn-sm" onclick="openMuseumModal()">🎨 Pintar más cuadros</button>
       </div>
@@ -1698,13 +1963,13 @@
       </div>
     </section>
 
-    <!-- 7. BANDA SONORA (17 CASILLAS) -->
-    <section id="musica" data-req="17" data-label="🎵 Nuestra Banda Sonora">
+    <!-- 8. BANDA SONORA (17 CASILLAS) -->
+    <section id="musica" data-req="17" data-label="🎵 Nuestra Banda Sonora" data-title="🎵 Nuestra Banda Sonora" data-sub="Añade enlaces de Spotify o archivos de audio directamente desde tu móvil.">
       <img src="sticker7.png" class="section-sticker" alt="" onerror="this.style.display='none'">
       <div class="section-header">
         <div>
-          <h2>🎵 Nuestra Banda Sonora</h2>
-          <p class="section-sub">Añade enlaces de Spotify o archivos de audio directamente desde tu móvil.</p>
+          <h2>🔒 Sorpresa bloqueada</h2>
+          <p class="section-sub">Abre más casillas del Calendario de Adviento para descubrir esta sección.</p>
         </div>
         <button class="btn btn-primary btn-sm" onclick="openSongModal()">+ Añadir canción</button>
       </div>
@@ -1714,13 +1979,13 @@
       </div>
     </section>
 
-    <!-- 8. ÁLBUM DE CROMOS INTERACTIVO (19 CASILLAS) -->
-    <section id="album" data-req="19" data-label="📒 Nuestro Álbum de Cromos">
+    <!-- 9. ÁLBUM DE CROMOS INTERACTIVO (19 CASILLAS) -->
+    <section id="album" data-req="19" data-label="📒 Nuestro Álbum de Cromos" data-title="📒 Nuestro Álbum de Cromos" data-sub="Pincha en la portada para abrir el álbum, pegar o despegar cromos y añadir nuevos huecos u hojas.">
       <img src="sticker8.png" class="section-sticker" alt="" onerror="this.style.display='none'">
       <div class="section-header">
         <div>
-          <h2>📒 Nuestro Álbum de Cromos</h2>
-          <p class="section-sub">Pincha en la portada para abrir el álbum, pegar o despegar cromos y añadir nuevos huecos u hojas.</p>
+          <h2>🔒 Sorpresa bloqueada</h2>
+          <p class="section-sub">Abre más casillas del Calendario de Adviento para descubrir esta sección.</p>
         </div>
       </div>
       <div class="locked-gate-box"></div>
@@ -1762,13 +2027,13 @@
       </div>
     </section>
 
-    <!-- 9. VALES ESPECIALES (22 CASILLAS) -->
-    <section id="vales" data-req="22" data-label="🎟️ Tus Vales Especiales">
+    <!-- 10. VALES ESPECIALES (22 CASILLAS) -->
+    <section id="vales" data-req="22" data-label="🎟️ Tus Vales Especiales" data-title="🎟️ Tus Vales Especiales" data-sub="Canjeables cuando tú quieras. Puedes añadir nuevos vales o eliminar los que quieras.">
       <img src="sticker10.png" class="section-sticker" alt="" onerror="this.style.display='none'">
       <div class="section-header">
         <div>
-          <h2>🎟️ Tus Vales Especiales</h2>
-          <p class="section-sub">Canjeables cuando tú quieras. Puedes añadir nuevos vales o eliminar los que quieras.</p>
+          <h2>🔒 Sorpresa bloqueada</h2>
+          <p class="section-sub">Abre más casillas del Calendario de Adviento para descubrir esta sección.</p>
         </div>
         <button class="btn btn-gold btn-sm" onclick="openVoucherModal()">+ Añadir vale</button>
       </div>
@@ -1778,13 +2043,13 @@
       </div>
     </section>
 
-    <!-- 10. CUBITO DE HIELO (24 CASILLAS) -->
-    <section id="hielo" data-req="24" data-label="🧊 Rompe el Cubito de Hielo">
+    <!-- 11. CUBITO DE HIELO (24 CASILLAS) -->
+    <section id="hielo" data-req="24" data-label="🧊 Rompe el Cubito de Hielo" data-title="🧊 Rompe el Cubito de Hielo" data-sub="Supera las 5 preguntas para romper el hielo y leer tu carta final.">
       <img src="sticker1.png" class="section-sticker" alt="" onerror="this.style.display='none'">
       <div class="section-header">
         <div>
-          <h2>🧊 Rompe el Cubito de Hielo</h2>
-          <p class="section-sub">Supera las 5 preguntas para romper el hielo y leer tu carta final.</p>
+          <h2>🔒 Sorpresa bloqueada</h2>
+          <p class="section-sub">Abre más casillas del Calendario de Adviento para descubrir esta sección.</p>
         </div>
       </div>
       <div class="locked-gate-box"></div>
@@ -1814,6 +2079,41 @@
     <img src="sticker8.png" class="footer-sticker" alt="" onerror="this.style.display='none'">
     <div>Hecho con todo mi cariño para Lidia · Sincronizado en tiempo real ❤️</div>
   </footer>
+
+  <!-- MODAL AÑADIR / EDITAR LOOK EN LA BOUTIQUE -->
+  <div class="modal-backdrop" id="boutique-modal">
+    <div class="modal-card">
+      <h3 id="boutique-modal-title">👗 Colgar look en el perchero</h3>
+      <input type="hidden" id="btq-id">
+      <div class="form-group">
+        <label>Sección de la tienda</label>
+        <select id="btq-gender">
+          <option value="women">👗 Ropa Femenina (Lidia)</option>
+          <option value="men">👔 Ropa Masculina (Diego)</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Título del outfit</label>
+        <input type="text" id="btq-title" placeholder="Ej. Look #16 · Mañana de invierno">
+      </div>
+      <div class="form-group">
+        <label>Fecha o momento</label>
+        <input type="text" id="btq-date" placeholder="Ej. Noviembre 2026">
+      </div>
+      <div class="form-group">
+        <label>Archivo de vídeo en GitHub (ej. outfit-lidia-1.mp4)</label>
+        <input type="text" id="btq-video" placeholder="outfit-lidia-1.mp4">
+      </div>
+      <div class="form-group">
+        <label>Comentario o etiqueta del look</label>
+        <input type="text" id="btq-note" placeholder="Ej. Guapísima recién levantada ❤️">
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-outline btn-sm" onclick="closeModal('boutique-modal')">Cancelar</button>
+        <button class="btn btn-gold btn-sm" onclick="saveBoutiqueLook()">Guardar en perchero</button>
+      </div>
+    </div>
+  </div>
 
   <!-- MODAL EDITAR CASILLA DE ADVIENTO -->
   <div class="modal-backdrop" id="advent-modal">
@@ -2198,7 +2498,7 @@
 
     const app = initializeApp(firebaseConfig);
     const db = getFirestore(app);
-    const docRef = doc(db, "regaloLidia", "estadoCompletoV2");
+    const docRef = doc(db, "regaloLidia", "estadoCompletoV3");
 
     const baseReasons = [
       "Por cómo me miras cuando crees que no me doy cuenta.",
@@ -2303,8 +2603,36 @@
       "Simplemente porque te quiero con locura, Lidia."
     ];
 
+    const defaultBoutiqueLooks = [
+      ...Array.from({ length: 15 }, (_, i) => ({
+        id: `btq_w_${i + 1}`,
+        gender: "women",
+        title: `Look #${i + 1}`,
+        date: "Outfit of the Day",
+        video: `outfit-lidia-${i + 1}.mp4`,
+        note: "Recién levantada y guapísima como siempre ❤️"
+      })),
+      {
+        id: "btq_m_1",
+        gender: "men",
+        title: "Look Diego #1",
+        date: "Outfit of the Day",
+        video: "outfit-diego-1.mp4",
+        note: "Modelando especialmente para ti 😉"
+      },
+      {
+        id: "btq_m_2",
+        gender: "men",
+        title: "Look Diego #2",
+        date: "Outfit of the Day",
+        video: "outfit-diego-2.mp4",
+        note: "Edición limitada para Lidia ❤️"
+      }
+    ];
+
     const defaultData = {
       blinkingDay: null,
+      boutiqueLooks: defaultBoutiqueLooks,
       adventDays: [
         { day: 1, gift: "Libro 📖", opened: false },
         { day: 2, gift: "Camiseta 👕", opened: false },
@@ -2330,7 +2658,7 @@
         { day: 22, gift: "Vale para ver cualquier cosa relacionada con Taylor 🎤", opened: false },
         { day: 23, gift: "Sorpresa pendiente de revelar ✨", opened: false },
         { day: 24, gift: "Sorpresa pendiente de revelar ✨", opened: false },
-        { day: 25, gift: "¡EL GRAN REGALO DEL DÍA 25 ES ESTA WEB! ❤️ Toda nuestra historia, nuestros recuerdos, álbum de cromos, cápsula del tiempo y todo lo que nos queda por vivir juntos.", opened: true }
+        { day: 25, gift: "¡EL GRAN REGALO DEL DÍA 25 ES ESTA WEB! ❤️ Toda nuestra historia, nuestros recuerdos, boutique OOTD, álbum de cromos, cápsula del tiempo y todo lo que nos queda por vivir juntos.", opened: true }
       ],
       albumPages: [
         {
@@ -2432,6 +2760,8 @@
     let newlySealedCapsuleId = null;
     let lastKnownOpenedCount = null;
     let isGlobeSpinning = false;
+    let currentBoutiqueGender = "women";
+    let selectedLookId = "btq_w_1";
 
     async function syncToCloud() {
       try {
@@ -2450,6 +2780,7 @@
           ...structuredClone(defaultData),
           ...remote,
           blinkingDay: remote.blinkingDay ?? null,
+          boutiqueLooks: Array.isArray(remote.boutiqueLooks) && remote.boutiqueLooks.length ? remote.boutiqueLooks : structuredClone(defaultData.boutiqueLooks),
           adventDays: Array.isArray(remote.adventDays) && remote.adventDays.length ? remote.adventDays : structuredClone(defaultData.adventDays),
           albumPages: Array.isArray(remote.albumPages) && remote.albumPages.length ? remote.albumPages : structuredClone(defaultData.albumPages),
           mapPlaces: Array.isArray(remote.mapPlaces) ? remote.mapPlaces : structuredClone(defaultData.mapPlaces),
@@ -2511,6 +2842,9 @@
       return state.adventDays.filter(d => d.day !== 25 && d.opened).length;
     }
 
+    /* =========================================================
+       BLOQUEO PROGRESIVO SIN SPOILERS EN BARRA NI EN TÍTULOS
+       ========================================================= */
     function applyProgressiveUnlocks(announceNew = false) {
       const openedCount = getOpenedAdventCount();
       const effectiveCount = adminPreviewMode ? 24 : openedCount;
@@ -2525,18 +2859,22 @@
       const sections = Array.from(document.querySelectorAll("section[data-req]"));
       let nextLockedSec = null;
 
-      sections.forEach(sec => {
+      sections.forEach((sec, index) => {
         const req = parseInt(sec.dataset.req, 10);
         const label = sec.dataset.label || "";
+        const realTitle = sec.dataset.title || label;
+        const realSub = sec.dataset.sub || "";
         const isUnlocked = effectiveCount >= req;
         const navLink = document.querySelector(`.nav-pill a[data-sec="${sec.id}"]`);
+        const h2El = sec.querySelector(".section-header h2");
+        const subEl = sec.querySelector(".section-header .section-sub");
 
         if (isUnlocked) {
           sec.classList.remove("section-locked");
-          if (navLink) {
-            navLink.classList.remove("nav-locked");
-            navLink.textContent = navLink.textContent.replace(/^🔒\s*/, "");
-          }
+          if (h2El) h2El.textContent = realTitle;
+          if (subEl) subEl.textContent = realSub;
+          if (navLink) navLink.classList.remove("nav-hidden");
+
           if (sec.id === "mapa" && window.loveMapInstance) {
             setTimeout(() => window.loveMapInstance.invalidateSize(), 150);
           }
@@ -2545,21 +2883,19 @@
           }
         } else {
           sec.classList.add("section-locked");
-          if (!nextLockedSec) nextLockedSec = { req, label };
-          if (navLink) {
-            navLink.classList.add("nav-locked");
-            if (!navLink.textContent.startsWith("🔒")) {
-              navLink.textContent = "🔒 " + navLink.textContent;
-            }
-          }
+          if (!nextLockedSec) nextLockedSec = { req };
+          if (navLink) navLink.classList.add("nav-hidden");
+          if (h2El) h2El.textContent = `🔒 Sorpresa #${index + 1} · Censurada`;
+          if (subEl) subEl.textContent = "Sigue abriendo casillas en la Bola de Navidad para revelar qué se esconde aquí.";
+
           const faltan = req - openedCount;
           const gate = sec.querySelector(".locked-gate-box");
           if (gate) {
             gate.innerHTML = `
               <div class="locked-gate-icon">🔒</div>
-              <div class="locked-gate-title">Sección bloqueada</div>
+              <div class="locked-gate-title">Contenido secreto bloqueado</div>
               <p class="locked-gate-desc">Pide números en la Bola de Navidad y abre sus casillas para descubrir esta sorpresa.</p>
-              <span class="locked-progress-pill">🎁 Se abre con ${req} casillas abiertas (${openedCount}/${req} · faltan ${faltan})</span>
+              <span class="locked-progress-pill">🎁 Se revela con ${req} casillas abiertas (${openedCount}/${req} · faltan ${faltan})</span>
             `;
           }
         }
@@ -2570,7 +2906,7 @@
           nextHint.textContent = "✨ ¡Has desbloqueado toda la web al 100%!";
         } else if (nextLockedSec) {
           const faltan = nextLockedSec.req - openedCount;
-          nextHint.textContent = `Abre ${faltan} casilla${faltan === 1 ? "" : "s"} más para desbloquear ${nextLockedSec.label}`;
+          nextHint.textContent = `Abre ${faltan} casilla${faltan === 1 ? "" : "s"} más para desbloquear la siguiente sorpresa`;
         }
       }
 
@@ -2582,6 +2918,7 @@
       renderAdvent();
       renderMemories();
       renderPlans();
+      renderBoutique();
       renderMap();
       renderCapsules();
       renderReasons();
@@ -2591,6 +2928,167 @@
       renderVouchers();
       applyProgressiveUnlocks(false);
     }
+
+    /* =========================================================
+       D&L BOUTIQUE · ESCAPARATE Y PERCHERO OUTFIT OF THE DAY
+       ========================================================= */
+    function renderBoutique() {
+      const looks = state.boutiqueLooks || [];
+      const womenLooks = looks.filter(l => l.gender === "women");
+      const menLooks = looks.filter(l => l.gender === "men");
+
+      const wLbl = document.getElementById("women-count-lbl");
+      const mLbl = document.getElementById("men-count-lbl");
+      if (wLbl) wLbl.textContent = `Colección Lidia · ${womenLooks.length} outfit${womenLooks.length === 1 ? "" : "s"}`;
+      if (mLbl) mLbl.textContent = `Colección Diego · ${menLooks.length} outfit${menLooks.length === 1 ? "" : "s"}`;
+
+      const filtered = looks.filter(l => l.gender === currentBoutiqueGender);
+      const colTitle = document.getElementById("boutique-collection-title");
+      const switchBtn = document.getElementById("btn-switch-gender");
+      if (colTitle) {
+        colTitle.textContent = currentBoutiqueGender === "women"
+          ? "👗 Colección Femenina · Lidia"
+          : "👔 Colección Masculina · Diego";
+      }
+      if (switchBtn) {
+        switchBtn.textContent = currentBoutiqueGender === "women"
+          ? "Ver Ropa Masculina 👔"
+          : "Ver Ropa Femenina 👗";
+      }
+
+      if (!filtered.length) {
+        document.getElementById("boutique-hangers-list").innerHTML = `<div style="padding:12px; color:var(--text-muted); font-size:0.86rem;">Aún no hay prendas colgadas en esta sección.</div>`;
+        document.getElementById("boutique-mannequin-stage").innerHTML = "";
+        return;
+      }
+
+      if (!filtered.some(l => l.id === selectedLookId)) {
+        selectedLookId = filtered[0].id;
+      }
+
+      document.getElementById("boutique-hangers-list").innerHTML = filtered.map(look => {
+        const isSel = look.id === selectedLookId;
+        return `
+          <button type="button" class="hanger-btn ${isSel ? 'selected' : ''}" onclick="selectBoutiqueLook('${look.id}')">
+            <span class="hanger-icon">🪝</span>
+            <span class="hanger-title">${look.title}</span>
+            <span class="hanger-date">${look.date || "OOTD"}</span>
+          </button>
+        `;
+      }).join("");
+
+      const activeLook = filtered.find(l => l.id === selectedLookId) || filtered[0];
+      const stage = document.getElementById("boutique-mannequin-stage");
+      stage.innerHTML = `
+        <div class="fitting-mirror-frame">
+          <div class="fitting-mirror-screen">
+            <video key="${activeLook.id}" src="${activeLook.video}" controls playsinline preload="none"></video>
+          </div>
+        </div>
+        <div class="price-tag-card">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+            <div class="price-tag-hole"></div>
+            <div style="display:flex; gap:6px;">
+              <button class="icon-btn" onclick="editBoutiqueLook('${activeLook.id}')" title="Editar look">✏️</button>
+              <button class="icon-btn" onclick="deleteBoutiqueLook('${activeLook.id}')" title="Eliminar look">🗑️</button>
+            </div>
+          </div>
+          <span class="price-tag-badge">${activeLook.gender === "women" ? "👗 COLECCIÓN LIDIA" : "👔 COLECCIÓN DIEGO"}</span>
+          <h3 style="font-size:1.45rem; color:var(--primary-dark); margin-bottom:4px;">${activeLook.title}</h3>
+          <div style="font-size:0.82rem; font-weight:700; color:var(--gold); margin-bottom:12px;">📅 ${activeLook.date || "Outfit of the Day"}</div>
+          <p style="font-size:0.93rem; color:var(--text-main); margin-bottom:16px;">${activeLook.note || ""}</p>
+          <div style="border-top:1px dashed #dec59c; padding-top:12px; display:flex; justify-content:space-between; align-items:center; font-size:0.82rem; color:var(--text-muted);">
+            <span>Archivo: <strong>${activeLook.video}</strong></span>
+            <span style="font-weight:700; color:var(--primary);">Precio: 1000 besos 💋</span>
+          </div>
+        </div>
+      `;
+    }
+
+    window.enterBoutiqueCollection = (gender) => {
+      currentBoutiqueGender = gender;
+      const first = (state.boutiqueLooks || []).find(l => l.gender === gender);
+      if (first) selectedLookId = first.id;
+      document.getElementById("boutique-storefront").style.display = "none";
+      document.getElementById("boutique-interior").classList.add("active");
+      renderBoutique();
+    };
+
+    window.exitBoutiqueToStorefront = () => {
+      document.getElementById("boutique-interior").classList.remove("active");
+      document.getElementById("boutique-storefront").style.display = "block";
+    };
+
+    window.switchBoutiqueCollection = () => {
+      const nextGender = currentBoutiqueGender === "women" ? "men" : "women";
+      window.enterBoutiqueCollection(nextGender);
+    };
+
+    window.selectBoutiqueLook = (id) => {
+      selectedLookId = id;
+      renderBoutique();
+    };
+
+    window.openBoutiqueModal = () => {
+      document.getElementById("boutique-modal-title").textContent = "👗 Colgar look en el perchero";
+      document.getElementById("btq-id").value = "";
+      document.getElementById("btq-gender").value = currentBoutiqueGender;
+      document.getElementById("btq-title").value = "";
+      document.getElementById("btq-date").value = "Diciembre 2026";
+      document.getElementById("btq-video").value = "";
+      document.getElementById("btq-note").value = "";
+      document.getElementById("boutique-modal").classList.add("open");
+    };
+
+    window.editBoutiqueLook = (id) => {
+      const item = (state.boutiqueLooks || []).find(x => x.id === id);
+      if (!item) return;
+      document.getElementById("boutique-modal-title").textContent = "✏️ Editar look";
+      document.getElementById("btq-id").value = item.id;
+      document.getElementById("btq-gender").value = item.gender;
+      document.getElementById("btq-title").value = item.title;
+      document.getElementById("btq-date").value = item.date;
+      document.getElementById("btq-video").value = item.video;
+      document.getElementById("btq-note").value = item.note;
+      document.getElementById("boutique-modal").classList.add("open");
+    };
+
+    window.saveBoutiqueLook = async () => {
+      const id = document.getElementById("btq-id").value;
+      const gender = document.getElementById("btq-gender").value;
+      const title = document.getElementById("btq-title").value.trim() || "Nuevo Look";
+      const date = document.getElementById("btq-date").value.trim() || "Outfit of the Day";
+      const video = document.getElementById("btq-video").value.trim();
+      const note = document.getElementById("btq-note").value.trim();
+      if (!video) {
+        alert("Escribe el nombre del archivo de vídeo (ej. outfit-lidia-16.mp4).");
+        return;
+      }
+
+      if (id) {
+        const idx = state.boutiqueLooks.findIndex(x => x.id === id);
+        if (idx > -1) state.boutiqueLooks[idx] = { id, gender, title, date, video, note };
+        selectedLookId = id;
+      } else {
+        const newId = "btq_" + Date.now();
+        state.boutiqueLooks.push({ id: newId, gender, title, date, video, note });
+        selectedLookId = newId;
+      }
+
+      currentBoutiqueGender = gender;
+      closeModal("boutique-modal");
+      document.getElementById("boutique-storefront").style.display = "none";
+      document.getElementById("boutique-interior").classList.add("active");
+      renderBoutique();
+      await syncToCloud();
+    };
+
+    window.deleteBoutiqueLook = async (id) => {
+      if (!confirm("¿Quitar este outfit del perchero?")) return;
+      state.boutiqueLooks = state.boutiqueLooks.filter(x => x.id !== id);
+      renderBoutique();
+      await syncToCloud();
+    };
 
     /* =========================================================
        BOLA DE NAVIDAD CON CARTAS Y PARPADEO DE CASILLA ELEGIDA
@@ -2722,7 +3220,7 @@
     };
 
     /* =========================================================
-       CALENDARIO DE ADVIENTO (1 AL 24 + DÍA 25 GRANDE YA ABIERTO)
+       CALENDARIO DE ADVIENTO
        ========================================================= */
     function renderAdvent() {
       const container = document.getElementById("advent-container");
@@ -2781,7 +3279,6 @@
       const item = state.adventDays.find(d => d.day === dayNum);
       if (!item || dayNum === 25) return;
 
-      // Si Diego tiene activo el modo admin (5 toques), puede abrir/cerrar manualmente
       if (adminPreviewMode) {
         item.opened = !item.opened;
         if (state.blinkingDay === dayNum && item.opened) state.blinkingDay = null;
@@ -2792,7 +3289,6 @@
         return;
       }
 
-      // En modo normal, Lidia solo puede abrir la casilla que está parpadeando tras salir en la bola
       if (!item.opened && state.blinkingDay === dayNum) {
         item.opened = true;
         state.blinkingDay = null;
@@ -2965,7 +3461,7 @@
     };
 
     /* =========================================================
-       CÁPSULA DEL TIEMPO CON ANIMACIÓN DE 5 SEGUNDOS EN MÁQUINA
+       CÁPSULA DEL TIEMPO
        ========================================================= */
     function renderCapsules() {
       const container = document.getElementById("capsule-container");
