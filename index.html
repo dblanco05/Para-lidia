@@ -918,9 +918,10 @@
       border-radius: 12px; font-family: inherit; font-size: 0.92rem;
     }
     .file-upload-box { background: var(--bg-cream); border: 1.5px dashed var(--gold); border-radius: 12px; padding: 12px; text-align: center; margin-bottom: 10px; }
+    .media-upload-status { font-size: 0.78rem; font-weight: 700; color: var(--primary); margin-top: 6px; display: none; }
     .modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 16px; }
     #lightbox { z-index: 2300; }
-    #lightbox img { max-width: 100%; max-height: 75vh; border-radius: 12px; display: block; margin: 0 auto 12px; }
+    #lightbox img, #lightbox video { max-width: 100%; max-height: 75vh; border-radius: 12px; display: block; margin: 0 auto 12px; }
     footer { text-align: center; padding: 26px 16px 48px; color: var(--text-muted); font-size: 0.88rem; display: flex; flex-direction: column; align-items: center; gap: 10px; }
     .footer-sticker { width: 92px; height: 92px; object-fit: contain; }
 
@@ -1082,7 +1083,7 @@
     </section>
 
     <!-- 3. PLANES NAVIDAD MADRID (5 CASILLAS) -->
-    <section id="planes" data-req="5" data-label="🎄 Nuestros Planes de Navidad" data-title="🎄 Nuestros Planes de Navidad" data-sub="Tacha cada plan cuando lo hagamos y sube vuestra foto recuerdo del momento.">
+    <section id="planes" data-req="5" data-label="🎄 Nuestros Planes de Navidad" data-title="🎄 Nuestros Planes de Navidad" data-sub="Tacha cada plan cuando lo hagamos y sube vuestra foto o vídeo recuerdo del momento.">
       <img src="sticker9.png" class="section-sticker" alt="" onerror="this.style.display='none'">
       <div class="section-header">
         <div>
@@ -1349,7 +1350,6 @@
       </div>
     </section>
   </main>
-
   <footer>
     <img src="sticker8.png" class="footer-sticker" alt="" onerror="this.style.display='none'">
     <div>Hecho con todo mi cariño para Lidia · Sincronizado en tiempo real ❤️</div>
@@ -1375,9 +1375,11 @@
         </div>
         <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); gap:10px; align-items:end;">
           <div class="form-group" style="margin-bottom:0;">
-            <label>📷 Subir foto desde galería del móvil</label>
-            <input type="file" id="mg-sub-file" accept="image/*" onchange="handleImageFile(this, 'mg-sub-src', 'mg-sub-preview')">
+            <label>📷🎬 Subir foto o vídeo desde galería</label>
+            <input type="file" id="mg-sub-file" accept="image/*,video/*" onchange="handleMediaFile(this, 'mg-sub-src', 'mg-sub-preview', 'mg-sub-video-preview', 'mg-sub-status')">
             <img id="mg-sub-preview" style="max-height:80px; margin-top:6px; border-radius:8px; display:none;">
+            <video id="mg-sub-video-preview" controls playsinline muted style="max-height:95px; width:100%; margin-top:6px; border-radius:8px; display:none;"></video>
+            <div class="media-upload-status" id="mg-sub-status"></div>
           </div>
           <div class="form-group" style="margin-bottom:0;">
             <label>O archivo de GitHub (.jpg / .mp4)</label>
@@ -1416,8 +1418,16 @@
         <input type="text" id="btq-date" placeholder="Ej. Noviembre 2026">
       </div>
       <div class="form-group">
-        <label>Archivo de vídeo en GitHub (ej. outfit-lidia-1.mp4)</label>
-        <input type="text" id="btq-video" placeholder="outfit-lidia-1.mp4">
+        <label>🎬 Elegir vídeo del outfit desde tu galería</label>
+        <div class="file-upload-box">
+          <input type="file" id="btq-file" accept="video/*" onchange="handleMediaFile(this, 'btq-video', null, 'btq-video-preview', 'btq-status')">
+          <video id="btq-video-preview" controls playsinline muted style="max-height:130px; width:100%; margin:8px auto 0; border-radius:8px; display:none;"></video>
+          <div class="media-upload-status" id="btq-status"></div>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>O nombre de archivo de vídeo en GitHub (ej. outfit-lidia-1.mp4)</label>
+        <input type="text" id="btq-video" placeholder="Se rellena solo al elegir vídeo de galería">
       </div>
       <div class="form-group">
         <label>Comentario o etiqueta del look</label>
@@ -1568,15 +1578,17 @@
       <h3 id="memory-modal-title">Añadir recuerdo</h3>
       <input type="hidden" id="mem-id">
       <div class="form-group">
-        <label>📷 Elegir foto de portada desde tu galería</label>
+        <label>📷🎬 Elegir foto o vídeo de portada desde tu galería</label>
         <div class="file-upload-box">
-          <input type="file" id="mem-file" accept="image/*" onchange="handleImageFile(this, 'mem-media', 'mem-preview')">
+          <input type="file" id="mem-file" accept="image/*,video/*" onchange="handleMediaFile(this, 'mem-media', 'mem-preview', 'mem-video-preview', 'mem-status')">
           <img id="mem-preview" style="max-height:110px; margin:8px auto 0; border-radius:8px; display:none;">
+          <video id="mem-video-preview" controls playsinline muted style="max-height:120px; width:100%; margin:8px auto 0; border-radius:8px; display:none;"></video>
+          <div class="media-upload-status" id="mem-status"></div>
         </div>
       </div>
       <div class="form-group">
         <label>O nombre de archivo de portada (.jpg / .mp4)</label>
-        <input type="text" id="mem-media" placeholder="Se rellena solo al elegir foto de galería">
+        <input type="text" id="mem-media" placeholder="Se rellena solo al elegir foto o vídeo de galería">
       </div>
       <div class="form-group">
         <label>Título del momento</label>
@@ -1691,6 +1703,7 @@
   <div class="modal-backdrop" id="lightbox" onclick="closeModal('lightbox')">
     <div class="modal-card" style="text-align:center;" onclick="event.stopPropagation()">
       <img id="lightbox-img" src="" alt="Ampliada">
+      <video id="lightbox-video" src="" controls playsinline style="display:none;"></video>
       <p id="lightbox-caption" style="font-weight:600; color:var(--primary-dark); margin-bottom:12px;"></p>
       <button class="btn btn-primary btn-sm" onclick="closeModal('lightbox')">Cerrar</button>
     </div>
@@ -2289,7 +2302,7 @@
       try {
         await setDoc(docRef, state);
       } catch (e) {
-        alert("No se pudo guardar en la nube (comprueba tu conexión o el tamaño de la foto).");
+        alert("No se pudo guardar en la nube (comprueba tu conexión o si el vídeo/foto es demasiado largo para la nube).");
         console.error(e);
       }
     }
@@ -2412,6 +2425,109 @@
       reader.readAsDataURL(file);
     }
 
+    function compressVideoFile(file, statusEl, callback) {
+      if (statusEl) {
+        statusEl.style.display = "block";
+        statusEl.textContent = "⏳ Procesando vídeo de galería...";
+      }
+      const url = URL.createObjectURL(file);
+      const video = document.createElement("video");
+      video.src = url;
+      video.muted = true;
+      video.playsInline = true;
+      video.preload = "auto";
+
+      video.onloadedmetadata = () => {
+        const maxDuration = 12;
+        const targetDuration = Math.min(video.duration || maxDuration, maxDuration);
+        const maxDim = 480;
+        let w = video.videoWidth || 480;
+        let h = video.videoHeight || 640;
+        if (w > maxDim || h > maxDim) {
+          if (w > h) { h = Math.round((h * maxDim) / w); w = maxDim; }
+          else { w = Math.round((w * maxDim) / h); h = maxDim; }
+        }
+        w = w - (w % 2);
+        h = h - (h % 2);
+
+        const canvas = document.createElement("canvas");
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext("2d");
+
+        if (typeof canvas.captureStream !== "function" || typeof MediaRecorder === "undefined") {
+          const reader = new FileReader();
+          reader.onload = (ev) => {
+            URL.revokeObjectURL(url);
+            if (statusEl) statusEl.textContent = "✅ Vídeo listo para guardar";
+            callback(ev.target.result);
+          };
+          reader.readAsDataURL(file);
+          return;
+        }
+
+        const stream = canvas.captureStream(24);
+        const mimeOptions = ["video/webm;codecs=vp8", "video/webm", "video/mp4"];
+        const chosenMime = mimeOptions.find(m => MediaRecorder.isTypeSupported(m)) || "";
+        const recorder = chosenMime
+          ? new MediaRecorder(stream, { mimeType: chosenMime, videoBitsPerSecond: 380000 })
+          : new MediaRecorder(stream, { videoBitsPerSecond: 380000 });
+
+        const chunks = [];
+        recorder.ondataavailable = (ev) => {
+          if (ev.data && ev.data.size > 0) chunks.push(ev.data);
+        };
+        recorder.onstop = () => {
+          const blob = new Blob(chunks, { type: chosenMime || "video/webm" });
+          const reader = new FileReader();
+          reader.onloadend = () => {
+            URL.revokeObjectURL(url);
+            if (statusEl) statusEl.textContent = "✅ Vídeo optimizado y listo";
+            callback(reader.result);
+          };
+          reader.readAsDataURL(blob);
+        };
+
+        let stopped = false;
+        const finishRecording = () => {
+          if (stopped) return;
+          stopped = true;
+          video.pause();
+          if (recorder.state !== "inactive") recorder.stop();
+        };
+
+        video.onended = finishRecording;
+        video.ontimeupdate = () => {
+          if (video.currentTime >= targetDuration) finishRecording();
+        };
+
+        const drawFrame = () => {
+          if (stopped || video.paused || video.ended) return;
+          ctx.drawImage(video, 0, 0, w, h);
+          requestAnimationFrame(drawFrame);
+        };
+
+        video.play().then(() => {
+          recorder.start();
+          drawFrame();
+          setTimeout(finishRecording, (targetDuration + 0.6) * 1000);
+        }).catch(() => {
+          const reader = new FileReader();
+          reader.onload = (ev) => {
+            URL.revokeObjectURL(url);
+            if (statusEl) statusEl.textContent = "✅ Vídeo listo para guardar";
+            callback(ev.target.result);
+          };
+          reader.readAsDataURL(file);
+        });
+      };
+
+      video.onerror = () => {
+        URL.revokeObjectURL(url);
+        if (statusEl) statusEl.textContent = "❌ No se pudo leer el vídeo";
+      };
+    }
+
     window.handleImageFile = (input, targetInputId, previewId) => {
       const file = input.files && input.files[0];
       if (!file) return;
@@ -2423,6 +2539,36 @@
           prev.style.display = "block";
         }
       });
+    };
+
+    window.handleMediaFile = (input, targetInputId, imgPreviewId, videoPreviewId, statusId) => {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      const imgPrev = imgPreviewId ? document.getElementById(imgPreviewId) : null;
+      const vidPrev = videoPreviewId ? document.getElementById(videoPreviewId) : null;
+      const statusEl = statusId ? document.getElementById(statusId) : null;
+
+      if (imgPrev) imgPrev.style.display = "none";
+      if (vidPrev) vidPrev.style.display = "none";
+      if (statusEl) statusEl.style.display = "none";
+
+      if (file.type.startsWith("video/")) {
+        compressVideoFile(file, statusEl, (dataUrl) => {
+          document.getElementById(targetInputId).value = dataUrl;
+          if (vidPrev) {
+            vidPrev.src = dataUrl;
+            vidPrev.style.display = "block";
+          }
+        });
+      } else {
+        compressImageFile(file, (dataUrl) => {
+          document.getElementById(targetInputId).value = dataUrl;
+          if (imgPrev) {
+            imgPrev.src = dataUrl;
+            imgPrev.style.display = "block";
+          }
+        });
+      }
     };
 
     function getOpenedAdventCount() {
@@ -2585,10 +2731,11 @@
 
       const activeLook = filtered.find(l => l.id === selectedLookId) || filtered[0];
       const stage = document.getElementById("boutique-mannequin-stage");
+      const fileLabel = (activeLook.video || "").startsWith("data:") ? "Vídeo subido de galería 🎬" : activeLook.video;
       stage.innerHTML = `
         <div class="fitting-mirror-frame">
           <div class="fitting-mirror-screen">
-            <video key="${activeLook.id}" src="${activeLook.video}" controls playsinline preload="none"></video>
+            <video key="${activeLook.id}" src="${activeLook.video}" controls playsinline preload="metadata"></video>
           </div>
         </div>
         <div class="price-tag-card">
@@ -2604,7 +2751,7 @@
           <div style="font-size:0.82rem; font-weight:700; color:var(--gold); margin-bottom:12px;">📅 ${activeLook.date || "Outfit of the Day"}</div>
           <p style="font-size:0.93rem; color:var(--text-main); margin-bottom:16px;">${activeLook.note || ""}</p>
           <div style="border-top:1px dashed #dec59c; padding-top:12px; display:flex; justify-content:space-between; align-items:center; font-size:0.82rem; color:var(--text-muted);">
-            <span>Archivo: <strong>${activeLook.video}</strong></span>
+            <span>Archivo: <strong>${fileLabel}</strong></span>
             <span style="font-weight:700; color:var(--primary);">Precio: 1000 besos 💋</span>
           </div>
         </div>
@@ -2643,6 +2790,9 @@
       document.getElementById("btq-date").value = "Diciembre 2026";
       document.getElementById("btq-video").value = "";
       document.getElementById("btq-note").value = "";
+      document.getElementById("btq-file").value = "";
+      document.getElementById("btq-video-preview").style.display = "none";
+      document.getElementById("btq-status").style.display = "none";
       document.getElementById("boutique-modal").classList.add("open");
     };
 
@@ -2656,6 +2806,9 @@
       document.getElementById("btq-date").value = item.date;
       document.getElementById("btq-video").value = item.video;
       document.getElementById("btq-note").value = item.note;
+      document.getElementById("btq-file").value = "";
+      document.getElementById("btq-video-preview").style.display = "none";
+      document.getElementById("btq-status").style.display = "none";
       document.getElementById("boutique-modal").classList.add("open");
     };
 
@@ -2667,7 +2820,7 @@
       const video = document.getElementById("btq-video").value.trim();
       const note = document.getElementById("btq-note").value.trim();
       if (!video) {
-        alert("Escribe el nombre del archivo de vídeo (ej. outfit-lidia-16.mp4).");
+        alert("Elige un vídeo desde tu galería o escribe el nombre del archivo (ej. outfit-lidia-16.mp4).");
         return;
       }
       if (id) {
@@ -3486,6 +3639,8 @@
       document.getElementById("mg-sub-src").value = "";
       document.getElementById("mg-sub-caption").value = "";
       document.getElementById("mg-sub-preview").style.display = "none";
+      document.getElementById("mg-sub-video-preview").style.display = "none";
+      document.getElementById("mg-sub-status").style.display = "none";
       renderMemoryGalleryModal(memId);
       document.getElementById("memory-gallery-modal").classList.add("open");
     };
@@ -3497,7 +3652,7 @@
       const src = document.getElementById("mg-sub-src").value.trim();
       const caption = document.getElementById("mg-sub-caption").value.trim();
       if (!src) {
-        alert("Elige una foto de tu galería o escribe el nombre del archivo (.jpg o .mp4).");
+        alert("Elige una foto o vídeo de tu galería o escribe el nombre del archivo (.jpg o .mp4).");
         return;
       }
       if (!Array.isArray(m.gallery)) m.gallery = [];
@@ -3512,6 +3667,8 @@
       document.getElementById("mg-sub-src").value = "";
       document.getElementById("mg-sub-caption").value = "";
       document.getElementById("mg-sub-preview").style.display = "none";
+      document.getElementById("mg-sub-video-preview").style.display = "none";
+      document.getElementById("mg-sub-status").style.display = "none";
 
       playSound("sticker");
       renderMemoryGalleryModal(m.id);
@@ -3553,6 +3710,8 @@
       document.getElementById("mem-desc").value = "";
       document.getElementById("mem-file").value = "";
       document.getElementById("mem-preview").style.display = "none";
+      document.getElementById("mem-video-preview").style.display = "none";
+      document.getElementById("mem-status").style.display = "none";
       document.getElementById("memory-modal").classList.add("open");
     };
 
@@ -3565,7 +3724,10 @@
       document.getElementById("mem-date").value = m.date;
       document.getElementById("mem-media").value = m.media;
       document.getElementById("mem-desc").value = m.desc;
+      document.getElementById("mem-file").value = "";
       document.getElementById("mem-preview").style.display = "none";
+      document.getElementById("mem-video-preview").style.display = "none";
+      document.getElementById("mem-status").style.display = "none";
       document.getElementById("memory-modal").classList.add("open");
     };
 
@@ -3708,12 +3870,18 @@
     function renderPlans() {
       const container = document.getElementById("plans-container");
       container.innerHTML = state.plans.map(p => {
+        const isVid = isVideoSource(p.photo);
+        const mediaThumb = p.photo
+          ? (isVid
+              ? `<video src="${p.photo}" class="plan-thumb" muted playsinline preload="metadata" onclick="openLightbox('${p.photo}', '${p.text.replace(/'/g, "\\'")}')"></video>`
+              : `<img src="${p.photo}" class="plan-thumb" alt="Foto del plan" onclick="openLightbox('${p.photo}', '${p.text.replace(/'/g, "\\'")}')">`)
+          : "";
         const photoSection = p.done ? `
           <div class="plan-photo-bar">
-            ${p.photo ? `<img src="${p.photo}" class="plan-thumb" alt="Foto del plan" onclick="openLightbox('${p.photo}', '${p.text.replace(/'/g, "\\'")}')">` : ""}
+            ${mediaThumb}
             <label class="btn btn-gold btn-sm" style="cursor:pointer;">
-              📷 ${p.photo ? "Cambiar foto" : "Añadir foto del plan"}
-              <input type="file" accept="image/*" style="display:none;" onchange="uploadPlanPhoto('${p.id}', this)">
+              📷🎬 ${p.photo ? "Cambiar foto/vídeo" : "Añadir foto o vídeo"}
+              <input type="file" accept="image/*,video/*" style="display:none;" onchange="uploadPlanPhoto('${p.id}', this)">
             </label>
           </div>
         ` : "";
@@ -3738,14 +3906,19 @@
     window.uploadPlanPhoto = (id, input) => {
       const file = input.files && input.files[0];
       if (!file) return;
-      compressImageFile(file, async (dataUrl) => {
+      const saveResult = async (dataUrl) => {
         const p = state.plans.find(x => x.id === id);
         if (p) {
           p.photo = dataUrl;
           renderPlans();
           await syncToCloud();
         }
-      });
+      };
+      if (file.type.startsWith("video/")) {
+        compressVideoFile(file, null, saveResult);
+      } else {
+        compressImageFile(file, saveResult);
+      }
     };
 
     function renderVouchers() {
@@ -3803,9 +3976,28 @@
       await syncToCloud();
     };
 
-    window.closeModal = (id) => document.getElementById(id).classList.remove("open");
+    window.closeModal = (id) => {
+      if (id === "lightbox") {
+        const vid = document.getElementById("lightbox-video");
+        if (vid) { vid.pause(); vid.src = ""; }
+      }
+      document.getElementById(id).classList.remove("open");
+    };
     window.openLightbox = (src, caption) => {
-      document.getElementById("lightbox-img").src = src;
+      const img = document.getElementById("lightbox-img");
+      const vid = document.getElementById("lightbox-video");
+      if (isVideoSource(src)) {
+        img.style.display = "none";
+        img.src = "";
+        vid.src = src;
+        vid.style.display = "block";
+      } else {
+        vid.pause();
+        vid.style.display = "none";
+        vid.src = "";
+        img.src = src;
+        img.style.display = "block";
+      }
       document.getElementById("lightbox-caption").textContent = caption;
       document.getElementById("lightbox").classList.add("open");
     };
@@ -3887,18 +4079,18 @@
       document.getElementById("song-title").value = s.title;
       document.getElementById("song-artist").value = s.artist;
       document.getElementById("song-src").value = s.src;
-      document.getElementById("song-note").value = s.note;
+      document.getElementById("song-note").value = s.note || "";
       document.getElementById("song-modal").classList.add("open");
     };
     window.saveSong = async () => {
       const id = document.getElementById("song-id").value;
-      const srcVal = document.getElementById("song-src").value.trim();
+      const src = document.getElementById("song-src").value.trim();
       const item = {
         id: id || "s" + Date.now(),
         title: document.getElementById("song-title").value.trim() || "Nueva canción",
-        artist: document.getElementById("song-artist").value.trim() || "Artista",
-        type: srcVal.includes("spotify.com") ? "spotify" : "mp3",
-        src: srcVal,
+        artist: document.getElementById("song-artist").value.trim() || "Nosotros",
+        type: src.includes("spotify.com") ? "spotify" : "mp3",
+        src,
         note: document.getElementById("song-note").value.trim()
       };
       if (id) {
@@ -3922,10 +4114,10 @@
       const p = state.plans.find(x => x.id === id);
       if (p) {
         p.done = !p.done;
-        if (p.done) playSound("sticker");
+        if (p.done) playSound("chime");
+        renderPlans();
+        await syncToCloud();
       }
-      renderPlans();
-      await syncToCloud();
     };
     window.openPlanModal = () => {
       document.getElementById("plan-modal-title").textContent = "Nuevo plan juntos";
@@ -3961,6 +4153,7 @@
       renderPlans();
       await syncToCloud();
     };
+
     window.toggleVoucher = async (id) => {
       const v = state.vouchers.find(x => x.id === id);
       if (v) {
@@ -3968,137 +4161,83 @@
         if (v.redeemed) {
           playSound("voucher");
           const now = new Date();
-          v.redeemedDate = now.toLocaleDateString("es-ES", { day: "2-digit", month: "long", year: "numeric" });
+          v.redeemedDate = now.toLocaleDateString("es-ES") + " a las " + now.toLocaleTimeString("es-ES", { hour: "2-digit", minute: "2-digit" });
         } else {
           v.redeemedDate = "";
         }
+        renderVouchers();
+        await syncToCloud();
       }
-      renderVouchers();
-      await syncToCloud();
     };
 
     /* CUBITO DE HIELO */
-    const quizData = [
-      {
-        q: "¿Quién es nuestro artista favorito por excelencia?",
-        options: ["Bad Bunny", "Taylor Swift", "Manuela"],
-        correct: 0,
-        prank: true
-      },
-      {
-        q: "¿Qué día nos dimos nuestro primer beso (y aparece en el cromo #02 del álbum)?",
-        options: ["11 de septiembre", "13 de septiembre", "27 de septiembre"],
-        correct: 0
-      },
-      {
-        q: "¿Qué grupo tocó en directo aquella noche mágica del 13 de septiembre?",
-        options: ["Los Chunguitos", "Estopa", "Melendi"],
-        correct: 0
-      },
-      {
-        q: "¿Cuántas notas tuyas del gym tenemos enmarcadas en «Nuestro Museo»?",
-        options: ["16 notas", "10 notas", "24 notas"],
-        correct: 0
-      },
-      {
-        q: "¿Qué canción de Serko y Dilas suena en nuestra Banda Sonora?",
-        options: ["Te Cantaré", "Superestrella", "Baile Inolvidable"],
-        correct: 0
-      },
-      {
-        q: "¿Qué fecha y hora exacta marca el contador de «Tiempo juntos» en lo alto de la web?",
-        options: ["13 de septiembre a las 22:00", "11 de septiembre a las 20:00", "27 de septiembre a las 18:00"],
-        correct: 0
-      },
-      {
-        q: "¿Qué premio esconde el Día 15 de nuestro Calendario de Adviento?",
-        options: ["Taza Swifty ☕", "Flores LEGO 🌸", "Bombones 🍫"],
-        correct: 0
-      },
-      {
-        q: "¿Cuál es el único destino internacional marcado con ⭐ en Nuestro Mapa de Citas y Viajes?",
-        options: ["Anfield · Liverpool", "París · Torre Eiffel", "Roma · Coliseo"],
-        correct: 0
-      },
-      {
-        q: "¿Qué día y a qué hora se desbloquea la gran sorpresa del Día 25 del Calendario?",
-        options: ["25 de diciembre a las 12:00", "24 de diciembre a las 00:00", "6 de enero a las 10:00"],
-        correct: 0
-      },
-      {
-        q: "Último golpe para romper el hielo: ¿Qué animalito nos acompaña a patinar sobre hielo en nuestros planes de Navidad?",
-        options: ["Un pingüino 🐧⛸️", "Un oso polar 🐻‍❄️", "Un reno 🦌"],
-        correct: 0
-      }
+    const iceQuestions = [
+      { q: "1. ¿Qué día empezó oficialmente nuestra historia tras la noche de Los Chunguitos?", opts: ["11 de septiembre", "13 de septiembre", "27 de septiembre"], ans: 1, ok: "¡Exacto! 13 de septiembre a las 22:00 ❤️", fail: "Ese no fue... ¡el hielo aguanta!" },
+      { q: "2. ¿Dónde nos vimos por primera vez antes de todo?", opts: ["En una piscina", "En Cortylandia", "En Anfield"], ans: 0, ok: "¡Bien! Aquel día en la piscina empezó la magia 🏊‍♂️", fail: "¡Nop! Piensa en verano y agua..." },
+      { q: "3. ¿Qué canción es NUESTRO temazo por excelencia en esta web?", opts: ["Blank Space — Taylor Swift", "Baile Inolvidable — Bad Bunny", "Shake It Off — Taylor Swift"], ans: 1, ok: "¡Por supuesto! Bad Bunny manda aquí 😎🔥", fail: "¡Buen intento colando a Taylor Swift, pero no! 😂" },
+      { q: "4. ¿Cuál de estos NO es un sticker oficial de nuestra web?", opts: ["Un pingüino patinando", "Un árbol de Navidad", "Un unicornio espacial"], ans: 2, ok: "¡Correcto! El pingüino patinando sí es nuestro 🐧⛸️", fail: "¡Mira bien los stickers de las esquinas!" },
+      { q: "5. ¿Qué día fue nuestro primer beso?", opts: ["11 de septiembre", "8 de octubre", "19 de julio"], ans: 0, ok: "¡Sí! El 11 de septiembre ❤️", fail: "Casi, pero ese fue otro momento especial." },
+      { q: "6. ¿Dónde dejamos notas escritas a mano que ahora están en nuestro Museo?", opts: ["Cuando me tocaba cerrar el gym", "En el metro", "En el cine"], ans: 0, ok: "¡Exacto! Tus 16 notas del gym enmarcadas 🖼️", fail: "¡Acuérdate de los cierres del gym!" },
+      { q: "7. ¿Qué bebida caliente no puede faltar en nuestros planes de Vallecas?", opts: ["Té matcha", "Chocolate con churros", "Granizado de limón"], ans: 1, ok: "¡Qué rico! Chocolate con churros en Vallecas ☕", fail: "¡Con este frío pega más el chocolate!" },
+      { q: "8. ¿Qué regalo te espera en el día 7 del Calendario de Adviento?", opts: ["Flores LEGO 🌸", "Taza Swifty ☕", "Bombones 🍫"], ans: 0, ok: "¡Memoria fotográfica! Flores LEGO 🌸", fail: "¡Ups! Ese va en otro número." },
+      { q: "9. ¿A qué hora exacta del 25 de diciembre se abre el gran regalo final?", opts: ["A las 00:00", "A las 12:00 del mediodía", "A las 22:00"], ans: 1, ok: "¡A las 12:00 del mediodía del 25 de diciembre! 🎄", fail: "¡Revisa el contador del día 25!" },
+      { q: "10. Último golpe: ¿Quién te quiere más que a nada en el mundo?", opts: ["Taylor Swift", "Diego ❤️", "El pingüino del hielo"], ans: 1, ok: "¡HIELO ROTO! ❤️✨", fail: "¡Sabes perfectamente que soy yo! 😉" }
     ];
-    let quizStep = 0;
 
+    let iceStep = 0;
     function renderIceQuiz() {
       const qEl = document.getElementById("ice-question");
-      const optEl = document.getElementById("ice-options");
+      const optsEl = document.getElementById("ice-options");
       const progEl = document.getElementById("ice-progress");
       const cracksEl = document.getElementById("ice-cracks");
 
-      if (quizStep >= quizData.length) {
-        progEl.textContent = "¡Hielo completamente roto! 💥";
-        qEl.textContent = "Has superado los 10 golpes con matrícula de honor";
-        optEl.innerHTML = "";
-        document.getElementById("ice-cube").textContent = "💌";
+      if (iceStep >= iceQuestions.length) {
+        document.getElementById("ice-cube").innerHTML = "💧❤️";
+        progEl.textContent = "¡10 de 10 golpes completados!";
+        qEl.textContent = "¡Has derretido el hielo por completo!";
+        optsEl.innerHTML = "";
         document.getElementById("final-letter").classList.add("unlocked");
         return;
       }
 
-      progEl.textContent = `Golpe ${quizStep + 1} de ${quizData.length}`;
-      if (quizStep >= 7) cracksEl.textContent = "💥⚡💥";
-      else if (quizStep >= 4) cracksEl.textContent = "⚡⚡";
-      else if (quizStep >= 1) cracksEl.textContent = "⚡";
-      else cracksEl.textContent = "";
+      progEl.textContent = `Golpe ${iceStep + 1} de ${iceQuestions.length}`;
+      if (iceStep >= 7) cracksEl.textContent = "💥⚡";
+      else if (iceStep >= 4) cracksEl.textContent = "⚡";
+      else if (iceStep >= 1) cracksEl.textContent = "❄️";
 
-      const current = quizData[quizStep];
+      const current = iceQuestions[iceStep];
       qEl.textContent = current.q;
-      optEl.innerHTML = "";
-
-      current.options.forEach((optText, idx) => {
-        const btn = document.createElement("button");
-        btn.className = "quiz-btn";
-        btn.textContent = optText;
-        btn.onclick = () => {
-          const fb = document.getElementById("ice-feedback");
-          const cube = document.getElementById("ice-cube");
-
-          if (current.prank && idx === 1) {
-            playSound("boing");
-            btn.disabled = true;
-            btn.style.opacity = "0.45";
-            btn.style.textDecoration = "line-through";
-            fb.textContent = "❌ Error del sistema: Taylor Swift no está permitida aquí... ¡Prueba otra vez! 😂";
-            return;
-          }
-
-          if (idx === current.correct) {
-            playSound("ice");
-            cube.classList.remove("shake");
-            void cube.offsetWidth;
-            cube.classList.add("shake");
-            quizStep++;
-            if (quizStep >= quizData.length) {
-              fb.textContent = "💥 ¡CRACK! ¡Has roto el cubito de hielo por completo!";
-              launchGoldConfetti(100);
-              playSound("fanfare");
-            } else {
-              fb.textContent = `💥 ¡Golpe ${quizStep} de ${quizData.length}! ¡Sigue así!`;
-            }
-            renderIceQuiz();
-          } else {
-            playSound("boing");
-            fb.textContent = "Casi... ¡Piénsalo bien e inténtalo de nuevo! 😉";
-          }
-        };
-        optEl.appendChild(btn);
-      });
+      optsEl.innerHTML = current.opts.map((opt, idx) =>
+        `<button class="quiz-btn" onclick="answerIce(${idx})">${opt}</button>`
+      ).join("");
     }
 
-    normalizeMemoriesStructure();
+    window.answerIce = (idx) => {
+      const current = iceQuestions[iceStep];
+      const fb = document.getElementById("ice-feedback");
+      const cube = document.getElementById("ice-cube");
+      if (idx === current.ans) {
+        playSound("ice");
+        fb.textContent = current.ok;
+        cube.style.transform = `scale(${1 - iceStep * 0.04})`;
+        iceStep++;
+        setTimeout(() => {
+          fb.textContent = "";
+          renderIceQuiz();
+          if (iceStep >= iceQuestions.length) {
+            playSound("fanfare");
+            launchGoldConfetti(85);
+          }
+        }, 850);
+      } else {
+        playSound("boing");
+        fb.textContent = current.fail;
+        cube.classList.remove("shake");
+        void cube.offsetWidth;
+        cube.classList.add("shake");
+      }
+    };
+
     renderAll();
     renderIceQuiz();
   </script>
