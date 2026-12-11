@@ -40,7 +40,7 @@
 
     /* BOTÓN FLOTANTE DE SONIDO */
     .sound-toggle-btn {
-      position: fixed; top: 14px; right: 14px; z-index: 1500;
+      position: fixed; top: 14px; right: 14px; z-index: 2700;
       width: 42px; height: 42px; border-radius: 50%;
       background: rgba(92, 15, 27, 0.85); color: #fff;
       border: 1.5px solid rgba(255, 255, 255, 0.45);
@@ -63,13 +63,38 @@
     }
 
     /* NIEVE */
-    .snow-layer { position: fixed; inset: 0; pointer-events: none; z-index: 999; overflow: hidden; }
+    .snow-layer { position: fixed; inset: 0; pointer-events: none; z-index: 2600; overflow: hidden; }
     .snowflake {
       position: absolute; top: -24px; color: rgba(255, 255, 255, 0.85);
       font-size: 14px; text-shadow: 0 0 6px rgba(198, 150, 75, 0.5);
       animation: fall linear infinite;
     }
     @keyframes fall { to { transform: translateY(108vh) rotate(360deg); } }
+
+    /* LUCES DE NAVIDAD ENCENDIDAS AL ABRIR */
+    .christmas-lights-garland {
+      position: fixed; top: 0; left: 0; right: 0; height: 28px;
+      display: none; justify-content: space-around; align-items: flex-start;
+      pointer-events: none; z-index: 2650; padding: 0 8px;
+    }
+    body.lights-on .christmas-lights-garland { display: flex; }
+    .xmas-bulb {
+      width: 12px; height: 18px; border-radius: 50% 50% 50% 50% / 35% 35% 65% 65%;
+      margin-top: 4px; position: relative;
+      animation: bulbTwinkle 1.3s infinite alternate ease-in-out;
+    }
+    .xmas-bulb::before {
+      content: ""; position: absolute; top: -4px; left: 3px;
+      width: 6px; height: 5px; background: #262626; border-radius: 2px;
+    }
+    .xmas-bulb:nth-child(4n+1) { background: #ef4444; box-shadow: 0 0 14px #ef4444, 0 0 26px rgba(239,68,68,0.7); animation-delay: 0s; }
+    .xmas-bulb:nth-child(4n+2) { background: #facc15; box-shadow: 0 0 14px #facc15, 0 0 26px rgba(250,204,21,0.7); animation-delay: 0.35s; }
+    .xmas-bulb:nth-child(4n+3) { background: #22c55e; box-shadow: 0 0 14px #22c55e, 0 0 26px rgba(34,197,94,0.7); animation-delay: 0.7s; }
+    .xmas-bulb:nth-child(4n+4) { background: #38bdf8; box-shadow: 0 0 14px #38bdf8, 0 0 26px rgba(56,189,248,0.7); animation-delay: 1.05s; }
+    @keyframes bulbTwinkle {
+      0% { opacity: 0.55; transform: scale(0.92); }
+      100% { opacity: 1; transform: scale(1.12); }
+    }
 
     /* CARTAS VOLANDO POR TODA LA WEB */
     .flying-web-envelope {
@@ -98,20 +123,28 @@
     }
     .unlock-toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
 
-    /* SOBRE INICIAL CREMA */
+    /* SOBRE INICIAL CREMA + CUENTA ATRÁS HASTA EL 18 DIC 23:00 */
     #envelope-screen {
       position: fixed; inset: 0;
       background: radial-gradient(circle at center, #f4ebde 0%, #e5d5c0 100%);
       z-index: 2500; display: flex; align-items: center; justify-content: center;
       padding: 20px; overflow: hidden;
+      transition: background 0.8s ease;
+    }
+    body.lights-on #envelope-screen {
+      background: radial-gradient(circle at center, #fff7e6 0%, #ead3b1 100%);
     }
     .envelope-wrapper {
-      position: relative; width: 100%; max-width: 440px;
+      position: relative; width: 100%; max-width: 455px;
       background: linear-gradient(160deg, #fffdf9 0%, #f7efe2 100%);
-      border-radius: 24px; padding: 54px 28px 40px; text-align: center;
+      border-radius: 24px; padding: 54px 26px 40px; text-align: center;
       box-shadow: 0 28px 65px rgba(92, 15, 27, 0.18), inset 0 0 0 1px rgba(198, 150, 75, 0.35);
       border: 2px solid var(--gold); overflow: hidden;
-      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.7s ease;
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.7s ease, box-shadow 0.7s ease;
+    }
+    body.lights-on .envelope-wrapper {
+      box-shadow: 0 0 45px rgba(250, 204, 21, 0.55), 0 28px 65px rgba(92, 15, 27, 0.22);
+      border-color: #eab308;
     }
     .envelope-flap {
       position: absolute; top: 0; left: 0; right: 0; height: 145px;
@@ -128,13 +161,53 @@
       border-radius: 50%; margin: 14px auto 18px;
       display: flex; align-items: center; justify-content: center;
       color: var(--gold-light); font-family: 'Playfair Display', serif;
-      font-weight: 700; font-size: 1.35rem;
+      font-weight: 700; font-size: 1.35rem; cursor: pointer; user-select: none;
       box-shadow: 0 6px 18px rgba(105, 16, 31, 0.35), inset 0 0 0 2px rgba(243, 228, 200, 0.35);
       transition: transform 0.75s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.6s ease;
     }
+    .wax-seal:active { transform: scale(0.94); }
     .envelope-content { position: relative; z-index: 2; transition: transform 0.75s ease, opacity 0.6s ease; }
-    .envelope-wrapper h1 { font-size: 2.05rem; color: var(--primary-dark); margin-bottom: 10px; }
-    .envelope-wrapper p { color: var(--text-muted); margin-bottom: 24px; font-size: 0.95rem; }
+    .envelope-wrapper h1 { font-size: 2.05rem; color: var(--primary-dark); margin-bottom: 10px; user-select: none; cursor: pointer; }
+    .envelope-wrapper p { color: var(--text-muted); margin-bottom: 20px; font-size: 0.95rem; }
+
+    /* CAJA DE CUENTA ATRÁS EN EL SOBRE */
+    .lockdown-box {
+      background: linear-gradient(145deg, #2b1015, #4a1520);
+      border: 1.5px solid var(--gold);
+      border-radius: 18px; padding: 16px 14px; margin-bottom: 14px;
+      color: #fff; box-shadow: 0 10px 24px rgba(66, 9, 19, 0.22);
+    }
+    .lockdown-pill {
+      display: inline-block; background: rgba(250, 204, 21, 0.18);
+      border: 1px solid rgba(250, 204, 21, 0.5); color: #fde047;
+      font-size: 0.74rem; font-weight: 700; padding: 4px 12px;
+      border-radius: 999px; margin-bottom: 8px; letter-spacing: 0.4px;
+    }
+    .lockdown-msg {
+      font-size: 0.88rem; color: #f3e4c8; margin-bottom: 12px; line-height: 1.45;
+    }
+    .lockdown-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;
+    }
+    .lockdown-unit {
+      background: rgba(0, 0, 0, 0.35); border: 1px solid rgba(243, 228, 200, 0.22);
+      border-radius: 12px; padding: 8px 4px;
+    }
+    .lockdown-unit .num {
+      font-family: 'Playfair Display', serif; font-size: 1.45rem;
+      font-weight: 700; color: #facc15; display: block; line-height: 1.1;
+    }
+    .lockdown-unit .lbl {
+      font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.6px; color: #f3e4c8; opacity: 0.85;
+    }
+    .btn-gift-pulse {
+      animation: giftReadyPulse 1.35s infinite alternate ease-in-out;
+    }
+    @keyframes giftReadyPulse {
+      0% { transform: scale(1); box-shadow: 0 8px 20px rgba(140, 29, 48, 0.35); }
+      100% { transform: scale(1.06); box-shadow: 0 0 28px rgba(250, 204, 21, 0.85), 0 10px 25px rgba(140, 29, 48, 0.45); }
+    }
+
     .envelope-sticker {
       position: absolute; bottom: 8px; right: 8px; width: 92px; height: 92px;
       object-fit: contain; pointer-events: none; z-index: 2;
@@ -190,6 +263,9 @@
       color: #fff; text-align: center; padding: 48px 20px 64px;
       border-bottom-left-radius: 36px; border-bottom-right-radius: 36px;
       box-shadow: 0 14px 40px rgba(92, 15, 27, 0.22); overflow: hidden;
+    }
+    body.lights-on header {
+      box-shadow: 0 14px 45px rgba(250, 204, 21, 0.28), 0 14px 40px rgba(92, 15, 27, 0.25);
     }
     .header-sticker-left { position: absolute; top: 14px; left: 14px; width: 105px; height: 105px; object-fit: contain; pointer-events: none; opacity: 0.95; }
     .header-sticker-right { position: absolute; top: 14px; right: 62px; width: 105px; height: 105px; object-fit: contain; pointer-events: none; opacity: 0.95; }
@@ -937,20 +1013,48 @@
 </head>
 <body>
 
+  <!-- GUIRNALDA DE LUCES DE NAVIDAD (SE ENCIENDE AL LLEGAR A 00:00:00) -->
+  <div class="christmas-lights-garland" id="christmas-lights-garland">
+    <span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span>
+    <span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span>
+    <span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span>
+    <span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span>
+    <span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span>
+  </div>
+
   <button type="button" class="sound-toggle-btn" id="sound-toggle-btn" onclick="toggleSoundEffects()" title="Activar o silenciar sonidos">🔊</button>
   <div class="snow-layer" id="snow-layer"></div>
   <div class="unlock-toast" id="unlock-toast"></div>
 
-  <!-- SOBRE INICIAL CREMA -->
+  <!-- SOBRE INICIAL CREMA CON CUENTA ATRÁS HASTA EL 18 DE DICIEMBRE A LAS 23:00 -->
   <div id="envelope-screen">
     <div class="envelope-wrapper" id="envelope-card">
       <div class="envelope-flap"></div>
       <div class="envelope-glow"></div>
-      <div class="wax-seal">D&L</div>
+      <div class="wax-seal" onclick="handleEnvelopeSecretTap()" title="D&L">D&L</div>
       <div class="envelope-content">
-        <h1>Para Lidia ❤️</h1>
-        <p>Pulsa la Bola de Navidad para sacar tu número del día, abrir su casilla en el Calendario de Adviento y desbloquear poco a poco todas las sorpresas escondidas.</p>
-        <button class="btn btn-primary" id="open-gift-btn" onclick="openEnvelope()">Abrir nuestro regalo ✨</button>
+        <h1 onclick="handleEnvelopeSecretTap()">Para Lidia ❤️</h1>
+
+        <!-- ESTADO CERRADO ANTES DEL 18 DE DICIEMBRE A LAS 23:00 -->
+        <div id="envelope-lockdown-state">
+          <div class="lockdown-box">
+            <div class="lockdown-pill">🔒 WEB CERRADA BAJO LLAVE</div>
+            <p class="lockdown-msg">Esta web está cerrada. Se abrirá el <strong>18 de diciembre a las 23:00</strong> ✨</p>
+            <div class="lockdown-grid">
+              <div class="lockdown-unit"><span class="num" id="ld-days">00</span><span class="lbl">Días</span></div>
+              <div class="lockdown-unit"><span class="num" id="ld-hours">00</span><span class="lbl">Horas</span></div>
+              <div class="lockdown-unit"><span class="num" id="ld-mins">00</span><span class="lbl">Minutos</span></div>
+              <div class="lockdown-unit"><span class="num" id="ld-secs">00</span><span class="lbl">Segundos</span></div>
+            </div>
+          </div>
+          <p style="font-size:0.84rem; margin-bottom:0;">Paciencia, mi amor... cuando el reloj llegue a cero se encenderá la magia 🎄</p>
+        </div>
+
+        <!-- ESTADO DESBLOQUEADO A PARTIR DEL 18 DIC 23:00 (O CON TU TRUCO DE 5 TOQUES) -->
+        <div id="envelope-unlocked-state" style="display:none;">
+          <p>Pulsa la Bola de Navidad para sacar tu número del día, abrir su casilla en el Calendario de Adviento y desbloquear poco a poco todas las sorpresas escondidas.</p>
+          <button class="btn btn-primary btn-gift-pulse" id="open-gift-btn" onclick="openEnvelope()">Abrir nuestro regalo ✨</button>
+        </div>
       </div>
       <img src="sticker8.png" class="envelope-sticker" alt="" onerror="this.style.display='none'">
     </div>
@@ -1509,7 +1613,7 @@
     </div>
   </div>
 
-  <!-- MODAL MAPA -->
+  <!-- MODAL MAPA (CON OPCIÓN DE GALERÍA O GITHUB) -->
   <div class="modal-backdrop" id="map-modal">
     <div class="modal-card">
       <h3>📍 Clavar chincheta en el mapa</h3>
@@ -1531,12 +1635,15 @@
         <textarea id="map-desc" rows="2" placeholder="Ej. Donde nos tomamos los mejores churros"></textarea>
       </div>
       <div class="form-group">
-        <label>📷 Foto de este lugar (opcional)</label>
+        <label>📷 Foto de este lugar desde galería (opcional)</label>
         <div class="file-upload-box">
           <input type="file" id="map-file" accept="image/*" onchange="handleImageFile(this, 'map-photo', 'map-preview')">
           <img id="map-preview" style="max-height:100px; margin:8px auto 0; border-radius:8px; display:none;">
         </div>
-        <input type="hidden" id="map-photo">
+      </div>
+      <div class="form-group">
+        <label>O nombre de archivo en GitHub (ej. vallecas-churros.jpg)</label>
+        <input type="text" id="map-photo" placeholder="Se rellena solo al elegir foto o escribe el nombre de GitHub">
       </div>
       <div class="modal-actions">
         <button class="btn btn-outline btn-sm" onclick="closeModal('map-modal')">Cancelar</button>
@@ -1708,7 +1815,6 @@
       <button class="btn btn-primary btn-sm" onclick="closeModal('lightbox')">Cerrar</button>
     </div>
   </div>
-
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
 
   <script type="module">
@@ -1844,6 +1950,39 @@
       }
     }
 
+    /* BLOQUEO DE CUENTA ATRÁS HASTA EL 18 DE DICIEMBRE DE 2026 A LAS 23:00 (ESPAÑA) */
+    const openingTargetDate = new Date("2026-12-18T23:00:00+01:00");
+    let envelopeBypassedByAdmin = false;
+    let openingCelebrationTriggered = false;
+    let envelopeTapCount = 0;
+    let envelopeTapTimer = null;
+
+    function unlockEnvelopeState(withCelebration = false) {
+      const lockBox = document.getElementById("envelope-lockdown-state");
+      const unlockBox = document.getElementById("envelope-unlocked-state");
+      if (lockBox) lockBox.style.display = "none";
+      if (unlockBox) unlockBox.style.display = "block";
+      document.body.classList.add("lights-on");
+
+      if (withCelebration && !openingCelebrationTriggered) {
+        openingCelebrationTriggered = true;
+        launchGoldConfetti(85);
+        playSound("fanfare");
+      }
+    }
+
+    window.handleEnvelopeSecretTap = () => {
+      envelopeTapCount++;
+      clearTimeout(envelopeTapTimer);
+      envelopeTapTimer = setTimeout(() => { envelopeTapCount = 0; }, 1600);
+      if (envelopeTapCount >= 5) {
+        envelopeTapCount = 0;
+        envelopeBypassedByAdmin = true;
+        unlockEnvelopeState(true);
+        showToast("🔓 Acceso secreto desbloqueado, jefe ✨", 3000);
+      }
+    };
+
     let adminPreviewMode = false;
     let secretTapCount = 0;
     let secretTapTimer = null;
@@ -1882,6 +2021,7 @@
       playSound("chime");
       btn.disabled = true;
       screen.classList.add("opening");
+      document.body.classList.add("lights-on");
 
       const rect = btn.getBoundingClientRect();
       const centerX = rect.left + rect.width / 2;
@@ -1926,6 +2066,26 @@
 
     function updateTimer() {
       const now = new Date();
+
+      /* 1. ACTUALIZAR CUENTA ATRÁS DEL SOBRE CREMA (18 DIC 23:00) */
+      const diffOpen = openingTargetDate - now;
+      if (diffOpen <= 0 || envelopeBypassedByAdmin) {
+        unlockEnvelopeState(diffOpen <= 0);
+      } else {
+        let sOpen = Math.floor(diffOpen / 1000);
+        const dOpen = Math.floor(sOpen / 86400);
+        sOpen %= 86400;
+        const hOpen = Math.floor(sOpen / 3600);
+        sOpen %= 3600;
+        const mOpen = Math.floor(sOpen / 60);
+        const secOpen = sOpen % 60;
+        document.getElementById("ld-days").textContent = String(dOpen).padStart(2, "0");
+        document.getElementById("ld-hours").textContent = String(hOpen).padStart(2, "0");
+        document.getElementById("ld-mins").textContent = String(mOpen).padStart(2, "0");
+        document.getElementById("ld-secs").textContent = String(secOpen).padStart(2, "0");
+      }
+
+      /* 2. ACTUALIZAR TIEMPO JUNTOS DESDE EL 13 DE SEPTIEMBRE */
       let diff = Math.max(0, Math.floor((now - startDate) / 1000));
       const days = Math.floor(diff / 86400);
       diff %= 86400;
@@ -1938,6 +2098,7 @@
       document.getElementById("t-mins").textContent = String(mins).padStart(2, "0");
       document.getElementById("t-secs").textContent = String(secs).padStart(2, "0");
 
+      /* 3. ACTUALIZAR CASILLA 25 */
       const cd25El = document.getElementById("countdown-25-live");
       if (cd25El) {
         const diff25 = christmasNoonDate - now;
@@ -3182,7 +3343,7 @@
           <div style="font-size:0.7rem; font-weight:700; text-transform:uppercase; color:#c6964b; margin-bottom:2px;">${typeLabel}</div>
           <strong style="color:#5c0f1b; font-size:0.98rem; display:block;">${emoji} ${place.title}</strong>
           <p style="font-size:0.83rem; margin:6px 0 8px; color:#4b3b3d;">${place.desc || "Lugar especial en nuestro mapa."}</p>
-          ${place.photo ? `<img src="${place.photo}" style="width:100%; max-height:130px; object-fit:cover; border-radius:8px; margin-bottom:8px;">` : ""}
+          ${place.photo ? `<img src="${place.photo}" style="width:100%; max-height:130px; object-fit:cover; border-radius:8px; margin-bottom:8px; cursor:zoom-in;" onclick="openLightbox('${place.photo}', '${place.title.replace(/'/g, "\\'")}')">` : ""}
         `;
 
         const delBtn = document.createElement("button");
@@ -3777,114 +3938,219 @@
         const isFlipped = flippedReasons.has(idx);
         return `
           <div class="reason-card ${isFlipped ? 'flipped' : ''}" onclick="toggleReason(${idx})">
-            <div class="reason-num">#${idx + 1}</div>
-            ${isFlipped ? `<div class="reason-text">${txt}</div>` : `<div style="font-size:0.75rem; color:var(--text-muted); margin-top:4px;">Toca para abrir</div>`}
+            <div class="reason-num">${isFlipped ? `Razón #${idx + 1}` : `#${idx + 1}`}</div>
+            <div class="reason-text">${isFlipped ? txt : '❤️ Toca para leer'}</div>
           </div>
         `;
       }).join("");
     }
-
     window.toggleReason = (idx) => {
       if (flippedReasons.has(idx)) flippedReasons.delete(idx);
       else flippedReasons.add(idx);
       renderReasons();
     };
-
     window.revealRandomReason = () => {
       const idx = Math.floor(Math.random() * state.reasons.length);
       flippedReasons.add(idx);
       renderReasons();
       const cards = document.querySelectorAll(".reason-card");
-      if (cards[idx]) cards[idx].scrollIntoView({ behavior: "smooth", block: "nearest" });
+      if (cards[idx]) cards[idx].scrollIntoView({ behavior: "smooth", block: "center" });
+    };
+    window.openReasonModal = () => {
+      document.getElementById("reason-input").value = "";
+      document.getElementById("reason-modal").classList.add("open");
+    };
+    window.saveReason = async () => {
+      const val = document.getElementById("reason-input").value.trim();
+      if (!val) return;
+      state.reasons.push(val);
+      flippedReasons.add(state.reasons.length - 1);
+      closeModal("reason-modal");
+      renderReasons();
+      await syncToCloud();
     };
 
     function renderMuseum() {
       const container = document.getElementById("museum-container");
-      container.innerHTML = state.museum.map(item => `
+      container.innerHTML = state.museum.map(n => `
         <div class="museum-frame">
-          <div class="card-actions">
-            <button class="icon-btn" onclick="editMuseum('${item.id}')" title="Editar">✏️</button>
-            <button class="icon-btn" onclick="deleteMuseum('${item.id}')" title="Eliminar">🗑️</button>
+          <div class="card-actions" style="top:16px; right:16px;">
+            <button class="icon-btn" onclick="editMuseum('${n.id}')">✏️</button>
+            <button class="icon-btn" onclick="deleteMuseum('${n.id}')">🗑️</button>
           </div>
           <div class="museum-inner">
-            <div class="museum-img-box" onclick="openLightbox('${item.img}', '${item.date} — ${item.title}')">
-              <img src="${item.img}" alt="${item.title}" onerror="this.style.display='none';">
+            <div class="museum-img-box" onclick="openLightbox('${n.img}', '${n.title} — ${n.date}')">
+              <img src="${n.img}" alt="${n.title}" onerror="this.style.display='none';">
             </div>
             <div class="museum-plaque">
-              <span class="date">${item.date}</span>
-              <div class="note-title">${item.title}</div>
+              <span class="date">${n.date}</span>
+              <span class="note-title">${n.title}</span>
             </div>
           </div>
         </div>
       `).join("");
     }
-
-    function formatSpotifyEmbed(url) {
-      const match = url.match(/open\.spotify\.com\/(?:intl-[a-z]{2}\/)?(track|album|playlist)\/([a-zA-Z0-9]+)/);
-      if (match) {
-        const directUrl = `https://open.spotify.com/${match[1]}/${match[2]}`;
-        return `
-          <iframe class="spotify-embed" src="https://open.spotify.com/embed/${match[1]}/${match[2]}?utm_source=generator" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
-          <a href="${directUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-spotify btn-sm" style="margin-top:6px; width:100%;">🎧 Abrir canción entera en Spotify</a>
-        `;
-      }
-      return `<a href="${url}" target="_blank" rel="noopener noreferrer" class="btn btn-spotify btn-sm">🎧 Abrir en Spotify ↗</a>`;
-    }
-
-    window.handleAudioFallback = (el, origSrc) => {
-      if (!el.dataset.triedAlt && origSrc.toLowerCase().includes("cantare")) {
-        el.dataset.triedAlt = "1";
-        el.src = origSrc === "te-cantare.mp3" ? "Te-cantare.mp3" : "te-cantare.mp3";
-        el.load();
-      } else {
-        const warn = el.nextElementSibling;
-        if (warn) warn.style.display = "block";
-      }
+    window.openMuseumModal = () => {
+      document.getElementById("museum-modal-title").textContent = "Pintar nuevo cuadro";
+      document.getElementById("mus-id").value = "";
+      document.getElementById("mus-date").value = "";
+      document.getElementById("mus-title").value = "";
+      document.getElementById("mus-img").value = "";
+      document.getElementById("mus-file").value = "";
+      document.getElementById("mus-preview").style.display = "none";
+      document.getElementById("museum-modal").classList.add("open");
     };
+    window.editMuseum = (id) => {
+      const n = state.museum.find(x => x.id === id);
+      if (!n) return;
+      document.getElementById("museum-modal-title").textContent = "Editar cuadro";
+      document.getElementById("mus-id").value = n.id;
+      document.getElementById("mus-date").value = n.date;
+      document.getElementById("mus-title").value = n.title;
+      document.getElementById("mus-img").value = n.img;
+      document.getElementById("mus-file").value = "";
+      document.getElementById("mus-preview").style.display = "none";
+      document.getElementById("museum-modal").classList.add("open");
+    };
+    window.saveMuseum = async () => {
+      const id = document.getElementById("mus-id").value;
+      const item = {
+        id: id || "n" + Date.now(),
+        date: document.getElementById("mus-date").value.trim() || "Diciembre de 2026",
+        title: document.getElementById("mus-title").value.trim() || "Nota especial",
+        img: document.getElementById("mus-img").value.trim()
+      };
+      if (id) {
+        const idx = state.museum.findIndex(x => x.id === id);
+        if (idx > -1) state.museum[idx] = item;
+      } else {
+        state.museum.push(item);
+      }
+      closeModal("museum-modal");
+      renderMuseum();
+      await syncToCloud();
+    };
+    window.deleteMuseum = async (id) => {
+      if (!confirm("¿Quitar este cuadro?")) return;
+      state.museum = state.museum.filter(x => x.id !== id);
+      renderMuseum();
+      await syncToCloud();
+    };
+
+    function getSpotifyDetails(src, title, artist) {
+      const match = (src || "").match(/open\.spotify\.com\/(intl-[a-z]+\/)?(track|playlist|album)\/([a-zA-Z0-9]+)/);
+      if (match) {
+        return {
+          embedUrl: `https://open.spotify.com/embed/${match[2]}/${match[3]}?utm_source=generator`,
+          appUrl: `https://open.spotify.com/${match[2]}/${match[3]}`
+        };
+      }
+      return {
+        embedUrl: null,
+        appUrl: `https://open.spotify.com/search/${encodeURIComponent(title + " " + artist)}`
+      };
+    }
 
     function renderSongs() {
       const container = document.getElementById("songs-container");
       container.innerHTML = state.songs.map(s => {
-        const isSpotify = s.type === "spotify" || (s.src || "").includes("spotify.com");
-        const playerHtml = isSpotify
-          ? formatSpotifyEmbed(s.src)
-          : `<audio controls preload="metadata" src="${s.src}" onerror="handleAudioFallback(this, '${s.src}')"></audio>
-             <div class="audio-warning">⚠️ Revisa el nombre del archivo o pega el enlace de Spotify pulsando ✏️.</div>`;
+        const sp = getSpotifyDetails(s.src, s.title, s.artist);
+        const player = sp.embedUrl
+          ? `<iframe class="spotify-embed" src="${sp.embedUrl}" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>`
+          : `<audio controls preload="none" src="${s.src}" onerror="this.nextElementSibling.style.display='block'"></audio>
+             <div class="audio-warning">⚠️ Sube <strong>${s.src}</strong> a GitHub o usa el botón de Spotify.</div>`;
         return `
           <div class="song-card">
-            <div class="card-actions">
-              <button class="icon-btn" onclick="editSong('${s.id}')" title="Editar">✏️</button>
-              <button class="icon-btn" onclick="deleteSong('${s.id}')" title="Eliminar">🗑️</button>
-            </div>
             <div>
+              <div class="card-actions" style="top:14px; right:14px;">
+                <button class="icon-btn" onclick="editSong('${s.id}')">✏️</button>
+                <button class="icon-btn" onclick="deleteSong('${s.id}')">🗑️</button>
+              </div>
               <h3>${s.title}</h3>
               <div class="song-artist">${s.artist}</div>
+              <p class="song-note">${s.note}</p>
             </div>
-            <p class="song-note">${s.note || ""}</p>
-            ${playerHtml}
+            <div>
+              ${player}
+              <a href="${sp.appUrl}" target="_blank" rel="noopener" class="btn btn-spotify btn-sm" style="width:100%; margin-top:10px;">🎧 Abrir en Spotify</a>
+            </div>
           </div>
         `;
       }).join("");
     }
+    window.openSongModal = () => {
+      document.getElementById("song-modal-title").textContent = "Añadir canción";
+      document.getElementById("song-id").value = "";
+      document.getElementById("song-title").value = "";
+      document.getElementById("song-artist").value = "";
+      document.getElementById("song-src").value = "";
+      document.getElementById("song-note").value = "";
+      document.getElementById("song-modal").classList.add("open");
+    };
+    window.editSong = (id) => {
+      const s = state.songs.find(x => x.id === id);
+      if (!s) return;
+      document.getElementById("song-modal-title").textContent = "Editar canción";
+      document.getElementById("song-id").value = s.id;
+      document.getElementById("song-title").value = s.title;
+      document.getElementById("song-artist").value = s.artist;
+      document.getElementById("song-src").value = s.src;
+      document.getElementById("song-note").value = s.note;
+      document.getElementById("song-modal").classList.add("open");
+    };
+    window.saveSong = async () => {
+      const id = document.getElementById("song-id").value;
+      const srcVal = document.getElementById("song-src").value.trim();
+      const item = {
+        id: id || "s" + Date.now(),
+        title: document.getElementById("song-title").value.trim() || "Canción nuestra",
+        artist: document.getElementById("song-artist").value.trim() || "Artista",
+        type: srcVal.includes("spotify.com") ? "spotify" : "mp3",
+        src: srcVal,
+        note: document.getElementById("song-note").value.trim()
+      };
+      if (id) {
+        const idx = state.songs.findIndex(x => x.id === id);
+        if (idx > -1) state.songs[idx] = item;
+      } else {
+        state.songs.push(item);
+      }
+      closeModal("song-modal");
+      renderSongs();
+      await syncToCloud();
+    };
+    window.deleteSong = async (id) => {
+      if (!confirm("¿Quitar esta canción?")) return;
+      state.songs = state.songs.filter(x => x.id !== id);
+      renderSongs();
+      await syncToCloud();
+    };
 
     function renderPlans() {
       const container = document.getElementById("plans-container");
       container.innerHTML = state.plans.map(p => {
+        const hasPhoto = Boolean(p.photo);
         const isVid = isVideoSource(p.photo);
-        const mediaThumb = p.photo
-          ? (isVid
-              ? `<video src="${p.photo}" class="plan-thumb" muted playsinline preload="metadata" onclick="openLightbox('${p.photo}', '${p.text.replace(/'/g, "\\'")}')"></video>`
-              : `<img src="${p.photo}" class="plan-thumb" alt="Foto del plan" onclick="openLightbox('${p.photo}', '${p.text.replace(/'/g, "\\'")}')">`)
-          : "";
+        const safeText = p.text.replace(/'/g, "\\'");
+
+        let mediaTag = "";
+        if (hasPhoto) {
+          mediaTag = isVid
+            ? `<video src="${p.photo}" class="plan-thumb" muted playsinline preload="metadata" onclick="openLightbox('${p.photo}', '${safeText}')"></video>`
+            : `<img src="${p.photo}" class="plan-thumb" alt="Recuerdo del plan" onclick="openLightbox('${p.photo}', '${safeText}')">`;
+        }
+
         const photoSection = p.done ? `
           <div class="plan-photo-bar">
-            ${mediaThumb}
+            ${mediaTag}
             <label class="btn btn-gold btn-sm" style="cursor:pointer;">
-              📷🎬 ${p.photo ? "Cambiar foto/vídeo" : "Añadir foto o vídeo"}
-              <input type="file" accept="image/*,video/*" style="display:none;" onchange="uploadPlanPhoto('${p.id}', this)">
+              ${hasPhoto ? "🔄 Cambiar foto / vídeo" : "📷🎬 Subir foto / vídeo recuerdo"}
+              <input type="file" accept="image/*,video/*" style="display:none;" onchange="uploadPlanMedia('${p.id}', this)">
             </label>
+            ${hasPhoto ? `<button type="button" class="btn btn-danger-soft btn-sm" onclick="removePlanPhoto('${p.id}')">Quitar</button>` : ""}
           </div>
         ` : "";
+
         return `
           <div class="plan-item ${p.done ? 'done' : ''}">
             <div class="plan-top-row">
@@ -3902,222 +4168,38 @@
         `;
       }).join("");
     }
-
-    window.uploadPlanPhoto = (id, input) => {
-      const file = input.files && input.files[0];
-      if (!file) return;
-      const saveResult = async (dataUrl) => {
-        const p = state.plans.find(x => x.id === id);
-        if (p) {
-          p.photo = dataUrl;
-          renderPlans();
-          await syncToCloud();
-        }
-      };
-      if (file.type.startsWith("video/")) {
-        compressVideoFile(file, null, saveResult);
-      } else {
-        compressImageFile(file, saveResult);
-      }
-    };
-
-    function renderVouchers() {
-      const container = document.getElementById("vouchers-container");
-      container.innerHTML = state.vouchers.map(v => `
-        <div class="voucher ${v.redeemed ? 'redeemed' : ''} ${v.fromAdventDay ? 'from-advent' : ''}">
-          ${v.fromAdventDay ? `<span class="voucher-origin-tag">🎁 Ganado en el Día ${v.fromAdventDay}</span>` : ""}
-          <div class="card-actions">
-            <button class="icon-btn" onclick="deleteVoucher('${v.id}')" title="Eliminar vale">🗑️</button>
-          </div>
-          <div>
-            <h3>${v.title}</h3>
-            <p>${v.desc}</p>
-          </div>
-          <div>
-            ${v.redeemed && v.redeemedDate ? `<div class="voucher-redeemed-tag">✅ Canjeado el ${v.redeemedDate}</div>` : ""}
-            <button class="btn ${v.redeemed ? 'btn-outline' : 'btn-primary'} btn-sm" onclick="toggleVoucher('${v.id}')">
-              ${v.redeemed ? 'Restaurar vale' : 'Canjear vale'}
-            </button>
-          </div>
-        </div>
-      `).join("");
-    }
-
-    window.openVoucherModal = () => {
-      document.getElementById("vch-title").value = "";
-      document.getElementById("vch-desc").value = "";
-      document.getElementById("voucher-modal").classList.add("open");
-    };
-
-    window.saveVoucher = async () => {
-      const title = document.getElementById("vch-title").value.trim();
-      const desc = document.getElementById("vch-desc").value.trim();
-      if (!title) {
-        alert("Escribe un título para el vale.");
-        return;
-      }
-      state.vouchers.push({
-        id: "v" + Date.now(),
-        title,
-        desc: desc || "Canjeable cuando tú quieras ❤️",
-        redeemed: false,
-        redeemedDate: ""
-      });
-      playSound("voucher");
-      closeModal("voucher-modal");
-      renderVouchers();
-      await syncToCloud();
-    };
-
-    window.deleteVoucher = async (id) => {
-      if (!confirm("¿Eliminar este vale?")) return;
-      state.vouchers = state.vouchers.filter(x => x.id !== id);
-      renderVouchers();
-      await syncToCloud();
-    };
-
-    window.closeModal = (id) => {
-      if (id === "lightbox") {
-        const vid = document.getElementById("lightbox-video");
-        if (vid) { vid.pause(); vid.src = ""; }
-      }
-      document.getElementById(id).classList.remove("open");
-    };
-    window.openLightbox = (src, caption) => {
-      const img = document.getElementById("lightbox-img");
-      const vid = document.getElementById("lightbox-video");
-      if (isVideoSource(src)) {
-        img.style.display = "none";
-        img.src = "";
-        vid.src = src;
-        vid.style.display = "block";
-      } else {
-        vid.pause();
-        vid.style.display = "none";
-        vid.src = "";
-        img.src = src;
-        img.style.display = "block";
-      }
-      document.getElementById("lightbox-caption").textContent = caption;
-      document.getElementById("lightbox").classList.add("open");
-    };
-
-    window.openReasonModal = () => {
-      document.getElementById("reason-input").value = "";
-      document.getElementById("reason-modal").classList.add("open");
-    };
-    window.saveReason = async () => {
-      const txt = document.getElementById("reason-input").value.trim();
-      if (!txt) return;
-      state.reasons.push(txt);
-      flippedReasons.add(state.reasons.length - 1);
-      closeModal("reason-modal");
-      renderReasons();
-      await syncToCloud();
-    };
-
-    window.openMuseumModal = () => {
-      document.getElementById("museum-modal-title").textContent = "Pintar nuevo cuadro";
-      document.getElementById("mus-id").value = "";
-      document.getElementById("mus-img").value = "";
-      document.getElementById("mus-date").value = "Diciembre de 2026";
-      document.getElementById("mus-title").value = `Nota #${state.museum.length + 1}`;
-      document.getElementById("mus-file").value = "";
-      document.getElementById("mus-preview").style.display = "none";
-      document.getElementById("museum-modal").classList.add("open");
-    };
-    window.editMuseum = (id) => {
-      const item = state.museum.find(x => x.id === id);
-      if (!item) return;
-      document.getElementById("museum-modal-title").textContent = "Editar cuadro";
-      document.getElementById("mus-id").value = item.id;
-      document.getElementById("mus-img").value = item.img;
-      document.getElementById("mus-date").value = item.date;
-      document.getElementById("mus-title").value = item.title;
-      document.getElementById("mus-preview").style.display = "none";
-      document.getElementById("museum-modal").classList.add("open");
-    };
-    window.saveMuseum = async () => {
-      const id = document.getElementById("mus-id").value;
-      const item = {
-        id: id || "n" + Date.now(),
-        img: document.getElementById("mus-img").value.trim(),
-        date: document.getElementById("mus-date").value.trim(),
-        title: document.getElementById("mus-title").value.trim()
-      };
-      if (id) {
-        const idx = state.museum.findIndex(x => x.id === id);
-        if (idx > -1) state.museum[idx] = item;
-      } else {
-        state.museum.push(item);
-      }
-      closeModal("museum-modal");
-      renderMuseum();
-      await syncToCloud();
-    };
-    window.deleteMuseum = async (id) => {
-      if (!confirm("¿Quitar este cuadro del museo?")) return;
-      state.museum = state.museum.filter(x => x.id !== id);
-      renderMuseum();
-      await syncToCloud();
-    };
-
-    window.openSongModal = () => {
-      document.getElementById("song-modal-title").textContent = "Añadir canción nuestra";
-      document.getElementById("song-id").value = "";
-      document.getElementById("song-title").value = "";
-      document.getElementById("song-artist").value = "";
-      document.getElementById("song-src").value = "";
-      document.getElementById("song-note").value = "";
-      document.getElementById("song-modal").classList.add("open");
-    };
-    window.editSong = (id) => {
-      const s = state.songs.find(x => x.id === id);
-      if (!s) return;
-      document.getElementById("song-modal-title").textContent = "Editar canción";
-      document.getElementById("song-id").value = s.id;
-      document.getElementById("song-title").value = s.title;
-      document.getElementById("song-artist").value = s.artist;
-      document.getElementById("song-src").value = s.src;
-      document.getElementById("song-note").value = s.note || "";
-      document.getElementById("song-modal").classList.add("open");
-    };
-    window.saveSong = async () => {
-      const id = document.getElementById("song-id").value;
-      const src = document.getElementById("song-src").value.trim();
-      const item = {
-        id: id || "s" + Date.now(),
-        title: document.getElementById("song-title").value.trim() || "Nueva canción",
-        artist: document.getElementById("song-artist").value.trim() || "Nosotros",
-        type: src.includes("spotify.com") ? "spotify" : "mp3",
-        src,
-        note: document.getElementById("song-note").value.trim()
-      };
-      if (id) {
-        const idx = state.songs.findIndex(x => x.id === id);
-        if (idx > -1) state.songs[idx] = item;
-      } else {
-        state.songs.push(item);
-      }
-      closeModal("song-modal");
-      renderSongs();
-      await syncToCloud();
-    };
-    window.deleteSong = async (id) => {
-      if (!confirm("¿Eliminar esta canción?")) return;
-      state.songs = state.songs.filter(x => x.id !== id);
-      renderSongs();
-      await syncToCloud();
-    };
-
     window.togglePlan = async (id) => {
       const p = state.plans.find(x => x.id === id);
-      if (p) {
-        p.done = !p.done;
-        if (p.done) playSound("chime");
-        renderPlans();
-        await syncToCloud();
+      if (p) p.done = !p.done;
+      renderPlans();
+      await syncToCloud();
+    };
+    window.uploadPlanMedia = (id, input) => {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      if (file.type.startsWith("video/")) {
+        showToast("⏳ Procesando vídeo del plan...", 3500);
+        compressVideoFile(file, null, async (dataUrl) => {
+          const p = state.plans.find(x => x.id === id);
+          if (p) p.photo = dataUrl;
+          renderPlans();
+          await syncToCloud();
+          showToast("✅ Vídeo guardado en el plan", 2500);
+        });
+      } else {
+        compressImageFile(file, async (dataUrl) => {
+          const p = state.plans.find(x => x.id === id);
+          if (p) p.photo = dataUrl;
+          renderPlans();
+          await syncToCloud();
+        });
       }
+    };
+    window.removePlanPhoto = async (id) => {
+      const p = state.plans.find(x => x.id === id);
+      if (p) p.photo = "";
+      renderPlans();
+      await syncToCloud();
     };
     window.openPlanModal = () => {
       document.getElementById("plan-modal-title").textContent = "Nuevo plan juntos";
@@ -4154,92 +4236,152 @@
       await syncToCloud();
     };
 
+    /* VALES ESPECIALES */
+    function renderVouchers() {
+      const container = document.getElementById("vouchers-container");
+      container.innerHTML = state.vouchers.map(v => `
+        <div class="voucher ${v.redeemed ? 'redeemed' : ''} ${v.fromAdventDay ? 'from-advent' : ''}">
+          <div>
+            <div class="card-actions" style="top:14px; right:14px;">
+              <button class="icon-btn" onclick="deleteVoucher('${v.id}')" title="Eliminar vale">🗑️</button>
+            </div>
+            ${v.fromAdventDay ? `<span class="voucher-origin-tag">🎁 Premio Adviento · Día ${v.fromAdventDay}</span>` : ""}
+            <h3>${v.title}</h3>
+            <p>${v.desc}</p>
+          </div>
+          <div>
+            ${v.redeemed ? `<div class="voucher-redeemed-tag">✅ Canjeado el ${v.redeemedDate}</div>` : ""}
+            <button class="btn ${v.redeemed ? 'btn-outline' : 'btn-primary'} btn-sm" style="width:100%;" onclick="toggleVoucher('${v.id}')">
+              ${v.redeemed ? 'Volver a activar vale' : 'Canjear vale ahora ✨'}
+            </button>
+          </div>
+        </div>
+      `).join("");
+    }
     window.toggleVoucher = async (id) => {
       const v = state.vouchers.find(x => x.id === id);
-      if (v) {
-        v.redeemed = !v.redeemed;
-        if (v.redeemed) {
-          playSound("voucher");
-          const now = new Date();
-          v.redeemedDate = now.toLocaleDateString("es-ES") + " a las " + now.toLocaleTimeString("es-ES", { hour: "2-digit", minute: "2-digit" });
-        } else {
-          v.redeemedDate = "";
-        }
-        renderVouchers();
-        await syncToCloud();
+      if (!v) return;
+      v.redeemed = !v.redeemed;
+      v.redeemedDate = v.redeemed ? new Date().toLocaleDateString("es-ES") : "";
+      if (v.redeemed) {
+        playSound("chime");
+        launchGoldConfetti(45);
       }
+      renderVouchers();
+      await syncToCloud();
+    };
+    window.openVoucherModal = () => {
+      document.getElementById("vch-title").value = "";
+      document.getElementById("vch-desc").value = "";
+      document.getElementById("voucher-modal").classList.add("open");
+    };
+    window.saveVoucher = async () => {
+      const title = document.getElementById("vch-title").value.trim();
+      if (!title) return;
+      state.vouchers.push({
+        id: "v" + Date.now(),
+        title,
+        desc: document.getElementById("vch-desc").value.trim() || "Canjeable cuando tú quieras ❤️",
+        redeemed: false,
+        redeemedDate: ""
+      });
+      playSound("voucher");
+      closeModal("voucher-modal");
+      renderVouchers();
+      await syncToCloud();
+    };
+    window.deleteVoucher = async (id) => {
+      if (!confirm("¿Eliminar este vale?")) return;
+      state.vouchers = state.vouchers.filter(x => x.id !== id);
+      renderVouchers();
+      await syncToCloud();
     };
 
-    /* CUBITO DE HIELO */
-    const iceQuestions = [
-      { q: "1. ¿Qué día empezó oficialmente nuestra historia tras la noche de Los Chunguitos?", opts: ["11 de septiembre", "13 de septiembre", "27 de septiembre"], ans: 1, ok: "¡Exacto! 13 de septiembre a las 22:00 ❤️", fail: "Ese no fue... ¡el hielo aguanta!" },
-      { q: "2. ¿Dónde nos vimos por primera vez antes de todo?", opts: ["En una piscina", "En Cortylandia", "En Anfield"], ans: 0, ok: "¡Bien! Aquel día en la piscina empezó la magia 🏊‍♂️", fail: "¡Nop! Piensa en verano y agua..." },
-      { q: "3. ¿Qué canción es NUESTRO temazo por excelencia en esta web?", opts: ["Blank Space — Taylor Swift", "Baile Inolvidable — Bad Bunny", "Shake It Off — Taylor Swift"], ans: 1, ok: "¡Por supuesto! Bad Bunny manda aquí 😎🔥", fail: "¡Buen intento colando a Taylor Swift, pero no! 😂" },
-      { q: "4. ¿Cuál de estos NO es un sticker oficial de nuestra web?", opts: ["Un pingüino patinando", "Un árbol de Navidad", "Un unicornio espacial"], ans: 2, ok: "¡Correcto! El pingüino patinando sí es nuestro 🐧⛸️", fail: "¡Mira bien los stickers de las esquinas!" },
-      { q: "5. ¿Qué día fue nuestro primer beso?", opts: ["11 de septiembre", "8 de octubre", "19 de julio"], ans: 0, ok: "¡Sí! El 11 de septiembre ❤️", fail: "Casi, pero ese fue otro momento especial." },
-      { q: "6. ¿Dónde dejamos notas escritas a mano que ahora están en nuestro Museo?", opts: ["Cuando me tocaba cerrar el gym", "En el metro", "En el cine"], ans: 0, ok: "¡Exacto! Tus 16 notas del gym enmarcadas 🖼️", fail: "¡Acuérdate de los cierres del gym!" },
-      { q: "7. ¿Qué bebida caliente no puede faltar en nuestros planes de Vallecas?", opts: ["Té matcha", "Chocolate con churros", "Granizado de limón"], ans: 1, ok: "¡Qué rico! Chocolate con churros en Vallecas ☕", fail: "¡Con este frío pega más el chocolate!" },
-      { q: "8. ¿Qué regalo te espera en el día 7 del Calendario de Adviento?", opts: ["Flores LEGO 🌸", "Taza Swifty ☕", "Bombones 🍫"], ans: 0, ok: "¡Memoria fotográfica! Flores LEGO 🌸", fail: "¡Ups! Ese va en otro número." },
-      { q: "9. ¿A qué hora exacta del 25 de diciembre se abre el gran regalo final?", opts: ["A las 00:00", "A las 12:00 del mediodía", "A las 22:00"], ans: 1, ok: "¡A las 12:00 del mediodía del 25 de diciembre! 🎄", fail: "¡Revisa el contador del día 25!" },
-      { q: "10. Último golpe: ¿Quién te quiere más que a nada en el mundo?", opts: ["Taylor Swift", "Diego ❤️", "El pingüino del hielo"], ans: 1, ok: "¡HIELO ROTO! ❤️✨", fail: "¡Sabes perfectamente que soy yo! 😉" }
+    /* CUBITO DE HIELO (10 PREGUNTAS) */
+    const quizData = [
+      { q: "1. ¿Qué grupo estaba tocando la noche del 13 de septiembre?", opts: ["Estopa", "Los Chunguitos", "Melendi"], ans: 1 },
+      { q: "2. ¿Dónde nos vimos antes de empezar a salir?", opts: ["En la piscina", "En el cine", "En el parque"], ans: 0 },
+      { q: "3. ¿De qué soy yo súper fan por encima de todo?", opts: ["Bad Bunny", "Taylor Swift", "Quevedo"], ans: 0 },
+      { q: "4. ¿Cuál es la primera canción de nuestra Banda Sonora?", opts: ["Superestrella", "Baile Inolvidable", "Te Cantaré"], ans: 1 },
+      { q: "5. ¿Qué día fue nuestro primer beso?", opts: ["11 de septiembre", "13 de septiembre", "27 de septiembre"], ans: 0 },
+      { q: "6. ¿Qué animal nos ayuda a no caernos patinando sobre hielo?", opts: ["Un oso polar 🐻‍❄️", "Un pingüino 🐧", "Una foca 🦭"], ans: 1 },
+      { q: "7. ¿Dónde está nuestro estadio soñado del Liverpool en el mapa?", opts: ["Old Trafford", "Anfield", "Wembley"], ans: 1 },
+      { q: "8. ¿Dónde vamos a tomar chocolate con churros según nuestros planes?", opts: ["En Vallecas", "En Sol", "En Retiro"], ans: 0 },
+      { q: "9. ¿A qué hora exacta se abre el gran regalo del Día 25 de diciembre?", opts: ["A las 00:00 de Nochebuena", "A las 12:00 del mediodía", "A las 18:00 de la tarde"], ans: 1 },
+      { q: "10. ¿Cuántas notas del gym tenemos enmarcadas inicialmente en el Museo?", opts: ["12 notas", "16 notas", "20 notas"], ans: 1 }
     ];
+    let currentStep = 0;
 
-    let iceStep = 0;
-    function renderIceQuiz() {
+    function renderQuiz() {
       const qEl = document.getElementById("ice-question");
-      const optsEl = document.getElementById("ice-options");
+      const optEl = document.getElementById("ice-options");
       const progEl = document.getElementById("ice-progress");
       const cracksEl = document.getElementById("ice-cracks");
 
-      if (iceStep >= iceQuestions.length) {
-        document.getElementById("ice-cube").innerHTML = "💧❤️";
-        progEl.textContent = "¡10 de 10 golpes completados!";
-        qEl.textContent = "¡Has derretido el hielo por completo!";
-        optsEl.innerHTML = "";
+      if (currentStep >= quizData.length) {
+        document.getElementById("ice-cube").textContent = "💌";
+        progEl.textContent = "¡Cubito de hielo roto! (10/10)";
+        qEl.style.display = "none";
+        optEl.style.display = "none";
+        document.getElementById("ice-feedback").textContent = "";
         document.getElementById("final-letter").classList.add("unlocked");
+        launchGoldConfetti(90);
+        playSound("fanfare");
         return;
       }
 
-      progEl.textContent = `Golpe ${iceStep + 1} de ${iceQuestions.length}`;
-      if (iceStep >= 7) cracksEl.textContent = "💥⚡";
-      else if (iceStep >= 4) cracksEl.textContent = "⚡";
-      else if (iceStep >= 1) cracksEl.textContent = "❄️";
-
-      const current = iceQuestions[iceStep];
-      qEl.textContent = current.q;
-      optsEl.innerHTML = current.opts.map((opt, idx) =>
-        `<button class="quiz-btn" onclick="answerIce(${idx})">${opt}</button>`
-      ).join("");
+      const crackStages = ["", "⚡", "⚡", "💥", "💥", "🔨", "🔨", "✨", "✨", "🔥"];
+      cracksEl.textContent = crackStages[currentStep] || "";
+      progEl.textContent = `Golpe ${currentStep + 1} de ${quizData.length}`;
+      qEl.textContent = quizData[currentStep].q;
+      optEl.innerHTML = quizData[currentStep].opts.map((opt, i) => `
+        <button class="quiz-btn" onclick="answerQuiz(${i})">${opt}</button>
+      `).join("");
     }
 
-    window.answerIce = (idx) => {
-      const current = iceQuestions[iceStep];
+    window.answerQuiz = (idx) => {
       const fb = document.getElementById("ice-feedback");
       const cube = document.getElementById("ice-cube");
-      if (idx === current.ans) {
+      if (idx === quizData[currentStep].ans) {
         playSound("ice");
-        fb.textContent = current.ok;
-        cube.style.transform = `scale(${1 - iceStep * 0.04})`;
-        iceStep++;
-        setTimeout(() => {
-          fb.textContent = "";
-          renderIceQuiz();
-          if (iceStep >= iceQuestions.length) {
-            playSound("fanfare");
-            launchGoldConfetti(85);
-          }
-        }, 850);
-      } else {
-        playSound("boing");
-        fb.textContent = current.fail;
+        currentStep++;
         cube.classList.remove("shake");
         void cube.offsetWidth;
         cube.classList.add("shake");
+        fb.textContent = currentStep < quizData.length ? "¡Crack! El hielo se agrieta cada vez más... ❄️" : "¡Lo rompiste por completo! ❤️";
+        renderQuiz();
+      } else {
+        playSound("boing");
+        fb.textContent = "¡Uy! Casi... inténtalo otra vez 😉";
       }
     };
+    renderQuiz();
 
-    renderAll();
-    renderIceQuiz();
+    /* UTILIDADES MODALES Y LIGHTBOX */
+    window.openLightbox = (src, caption) => {
+      const img = document.getElementById("lightbox-img");
+      const vid = document.getElementById("lightbox-video");
+      if (isVideoSource(src)) {
+        img.style.display = "none";
+        vid.src = src;
+        vid.style.display = "block";
+        vid.play().catch(() => {});
+      } else {
+        vid.pause();
+        vid.style.display = "none";
+        img.src = src;
+        img.style.display = "block";
+      }
+      document.getElementById("lightbox-caption").textContent = caption;
+      document.getElementById("lightbox").classList.add("open");
+    };
+    window.closeModal = (id) => {
+      if (id === "lightbox") {
+        const vid = document.getElementById("lightbox-video");
+        if (vid) vid.pause();
+      }
+      document.getElementById(id).classList.remove("open");
+    };
   </script>
 </body>
 </html>
