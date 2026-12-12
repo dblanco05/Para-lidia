@@ -948,87 +948,175 @@
 
     /* BUZÓN CLÁSICO NAVIDEÑO DE ANTOJOS Y DESEOS */
     .xmas-mailbox-stage {
-      background: radial-gradient(circle at top, #271015 0%, #16080b 100%);
+      background: radial-gradient(circle at top, #1b2838 0%, #0f1722 70%, #1e293b 100%);
       border: 2.5px solid var(--gold); border-radius: 24px;
-      padding: 26px 18px; color: #fff;
-      box-shadow: inset 0 0 36px rgba(0,0,0,0.45);
+      padding: 26px 16px 0; color: #fff; overflow: hidden;
+      box-shadow: inset 0 0 40px rgba(0,0,0,0.55);
+      position: relative;
     }
-    .mailbox-outer-shell {
-      position: relative; max-width: 440px; margin: 18px auto 18px;
-      padding-top: 12px;
+    .mailbox-scene {
+      position: relative; max-width: 380px; margin: 22px auto 0;
+      display: flex; flex-direction: column; align-items: center;
     }
-    .mailbox-snow-cap {
-      position: absolute; top: 4px; left: 16px; right: 44px; height: 14px;
-      background: linear-gradient(180deg, #ffffff, #e2eff8);
-      border-radius: 999px; box-shadow: 0 3px 8px rgba(0,0,0,0.22); z-index: 4;
+    .mailbox-head-wrap {
+      position: relative; width: 100%; max-width: 325px; z-index: 3;
+      perspective: 900px;
+    }
+    /* Banderita lateral giratoria */
+    .mailbox-side-flag {
+      position: absolute; right: -22px; top: 68px; z-index: 8;
+      background: none; border: none; cursor: pointer;
+      display: flex; flex-direction: column; align-items: center;
+      transform-origin: 14px 56px;
+      transform: rotate(78deg);
+      transition: transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .mailbox-side-flag.flag-raised {
+      transform: rotate(0deg);
+    }
+    .flag-pennant {
+      background: linear-gradient(135deg, #facc15, #d97706);
+      color: #422006; font-weight: 800; font-size: 0.68rem;
+      padding: 4px 10px 4px 8px;
+      border-radius: 3px 10px 10px 3px;
+      border: 1.5px solid #fef08a;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+      white-space: nowrap;
+    }
+    .flag-pole {
+      width: 6px; height: 34px;
+      background: linear-gradient(90deg, #b45309, #fde047, #b45309);
+      border-radius: 3px; margin-right: 26px;
+    }
+    .flag-pivot {
+      width: 18px; height: 18px; border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #fef08a, #b45309);
+      border: 2px solid #fff; margin-right: 26px; margin-top: -4px;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.45);
+    }
+
+    /* Cúpula redondeada del buzón */
+    .mailbox-dome {
+      position: relative;
+      background: linear-gradient(180deg, #b91c38 0%, #8c1328 55%, #5c0a18 100%);
+      border: 3.5px solid var(--gold);
+      border-radius: 165px 165px 18px 18px;
+      padding: 24px 18px 18px;
+      box-shadow: 0 18px 36px rgba(0,0,0,0.5), inset 0 8px 18px rgba(255,255,255,0.2);
+    }
+    /* Nieve sobre la cúpula */
+    .mailbox-dome-snow {
+      position: absolute; top: -6px; left: 26px; right: 26px; height: 22px;
+      background: linear-gradient(180deg, #ffffff 0%, #e2edf7 100%);
+      border-radius: 999px 999px 14px 14px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.25);
       pointer-events: none;
     }
-    .mailbox-flag-lever {
-      position: absolute; right: 2px; top: 38px; z-index: 6;
-      background: linear-gradient(135deg, #facc15, #d97706);
-      color: #3b1704; border: 2px solid #fef08a;
-      border-radius: 12px; padding: 8px 10px; font-weight: 800; font-size: 0.75rem;
-      cursor: pointer; box-shadow: 0 6px 16px rgba(0,0,0,0.35);
-      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.25s;
-      display: flex; flex-direction: column; align-items: center; gap: 2px;
+    .mailbox-crest {
+      text-align: center; font-family: 'Playfair Display', serif;
+      font-size: 0.78rem; font-weight: 700; letter-spacing: 2px;
+      color: #fde047; text-transform: uppercase;
+      margin-top: 6px; margin-bottom: 10px;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.5);
     }
-    .mailbox-flag-lever:hover { transform: scale(1.06); }
-    .mailbox-flag-lever.flag-up { transform: translateY(-16px) rotate(-6deg); }
-    .mailbox-body {
+    /* Ranura superior para echar cartas */
+    .mailbox-insert-slot {
+      background: #180408;
+      border: 2px solid #d97706;
+      border-radius: 999px;
+      padding: 6px 12px;
+      text-align: center;
+      font-size: 0.74rem; font-weight: 700; color: #fef08a;
+      box-shadow: inset 0 4px 8px rgba(0,0,0,0.85);
+      cursor: pointer; margin-bottom: 12px;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .mailbox-insert-slot:hover { transform: scale(1.02); border-color: #fef08a; }
+
+    /* Cavidad interior del buzón */
+    .mailbox-cavity {
+      position: relative;
+      background: radial-gradient(circle at center, #2b0910 0%, #120205 100%);
+      border: 3px solid #d97706;
+      border-radius: 110px 110px 14px 14px;
+      min-height: 175px;
+      padding: 20px 12px 14px;
+      box-shadow: inset 0 12px 28px rgba(0,0,0,0.9);
+      overflow: hidden;
+    }
+    /* Portezuela frontal que se abate al abrir/cerrar */
+    .mailbox-front-flap {
+      position: absolute; inset: 0; z-index: 5;
       background: linear-gradient(160deg, #9f1d35 0%, #680d1e 100%);
-      border: 3px solid var(--gold);
-      border-radius: 72px 24px 22px 22px;
-      padding: 22px 18px 20px; margin-right: 34px;
-      box-shadow: 0 16px 32px rgba(0,0,0,0.4), inset 0 0 22px rgba(255,255,255,0.12);
+      border-radius: 106px 106px 10px 10px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 16px; text-align: center; cursor: pointer;
+      transform-origin: bottom center;
+      transition: transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.45s ease;
+      box-shadow: inset 0 0 24px rgba(0,0,0,0.35);
     }
-    .mailbox-top-slot {
-      background: #22060b; border: 2px solid rgba(250, 204, 21, 0.55);
-      border-radius: 999px; padding: 7px 14px; text-align: center;
-      font-size: 0.78rem; font-weight: 700; color: #fde047;
-      margin-bottom: 14px; cursor: pointer;
+    .mailbox-front-flap.is-open {
+      transform: rotateX(-105deg);
+      opacity: 0;
+      pointer-events: none;
     }
-    .mailbox-door-panel {
-      background: linear-gradient(180deg, #4b0915, #2f050d);
-      border: 2px dashed rgba(243, 228, 200, 0.45);
-      border-radius: 18px; padding: 14px; min-height: 155px;
-      transform-origin: top center;
-      transition: transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.4s ease;
-    }
-    .mailbox-door-status {
-      display: flex; justify-content: space-between; align-items: center;
-      gap: 8px; flex-wrap: wrap; font-size: 0.82rem; color: #f3e4c8;
-      margin-bottom: 12px; padding-bottom: 8px;
-      border-bottom: 1px dashed rgba(243, 228, 200, 0.25);
+    .mailbox-handle-knob {
+      width: 38px; height: 12px;
+      background: linear-gradient(90deg, #b45309, #fde047, #b45309);
+      border-radius: 999px; margin-bottom: 10px;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.45);
     }
     .mailbox-letters-stack {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-      gap: 10px;
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(125px, 1fr));
+      gap: 9px; position: relative; z-index: 2;
     }
     .mailbox-letter-card {
       background: linear-gradient(160deg, #fffdf9, #f5ead8);
       color: var(--primary-dark); border: 2px solid var(--gold);
-      border-radius: 14px; padding: 12px 10px; text-align: center;
+      border-radius: 12px; padding: 10px 8px; text-align: center;
       cursor: pointer; transition: transform 0.22s ease, box-shadow 0.22s ease;
-      box-shadow: 0 6px 14px rgba(0,0,0,0.25);
-      animation: letterPopIn 0.4s ease;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.35);
+      animation: letterPopIn 0.35s ease;
     }
     @keyframes letterPopIn {
-      from { opacity: 0; transform: translateY(10px) scale(0.95); }
+      from { opacity: 0; transform: translateY(12px) scale(0.94); }
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
-    .mailbox-letter-card:hover { transform: translateY(-4px); box-shadow: 0 10px 22px rgba(250, 204, 21, 0.35); }
+    .mailbox-letter-card:hover { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(250, 204, 21, 0.4); }
     .mailbox-letter-card.fulfilled { opacity: 0.72; border-color: var(--pine); background: #eef6f2; }
     .mailbox-letter-author {
-      display: inline-block; font-size: 0.68rem; font-weight: 800;
-      background: var(--primary); color: #fff; padding: 2px 8px;
-      border-radius: 999px; margin-bottom: 6px;
+      display: inline-block; font-size: 0.64rem; font-weight: 800;
+      background: var(--primary); color: #fff; padding: 2px 7px;
+      border-radius: 999px; margin-bottom: 4px;
     }
     .mailbox-letter-preview {
-      font-weight: 700; font-size: 0.84rem; line-height: 1.3;
+      font-weight: 700; font-size: 0.8rem; line-height: 1.25;
       display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
     }
     .mailbox-empty-msg {
-      text-align: center; padding: 22px 12px; color: #f3e4c8; font-size: 0.88rem; opacity: 0.9;
+      text-align: center; padding: 24px 8px; color: #f3e4c8; font-size: 0.82rem;
+    }
+
+    /* Poste del buzón y suelo nevado */
+    .mailbox-wooden-post {
+      width: 44px; height: 92px;
+      background: linear-gradient(90deg, #3e2012 0%, #6b3a22 45%, #2d160b 100%);
+      border-left: 2px solid #8c5234; border-right: 2px solid #1f0e07;
+      position: relative; z-index: 2;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .mailbox-post-plaque {
+      background: linear-gradient(135deg, #fde047, #ca8a04);
+      color: #3b1704; font-weight: 800; font-size: 0.68rem;
+      padding: 4px 12px; border-radius: 8px; border: 1.5px solid #fff;
+      white-space: nowrap; box-shadow: 0 4px 12px rgba(0,0,0,0.45);
+    }
+    .mailbox-snow-ground {
+      width: 115%; height: 28px;
+      background: linear-gradient(180deg, #ffffff 0%, #cbd5e1 100%);
+      border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+      margin-top: -6px; z-index: 3;
+      box-shadow: 0 -4px 16px rgba(255,255,255,0.25);
     }
 
     /* MODAL REACCIONES DE ADVIENTO */
@@ -1541,7 +1629,7 @@
     </section>
 
     <!-- 11. BUZÓN CLÁSICO NAVIDEÑO DE ANTOJOS Y DESEOS (23 CASILLAS) -->
-    <section id="buzon" data-req="23" data-label="📬 Buzón Navideño de Deseos" data-title="📬 Buzón Navideño de Deseos y Antojos" data-sub="Pulsa la manecilla del buzón para abrirlo, ver las cartas que hay dentro y echar deseos sin límite.">
+    <section id="buzon" data-req="23" data-label="📬 Buzón Navideño de Deseos" data-title="📬 Buzón Navideño de Deseos y Antojos" data-sub="Pulsa la banderita lateral del buzón para abatir su portezuela, leer las cartas de dentro o echar deseos sin límite.">
       <img src="sticker10.png" class="section-sticker" alt="" onerror="this.style.display='none'">
       <div class="section-header">
         <div>
@@ -1554,31 +1642,51 @@
       <div class="section-content-body">
         <div class="xmas-mailbox-stage">
           <div style="text-align:center;">
-            <span class="boutique-awning">✦ CORREO DIRECTO A LA NAVIDAD D&amp;L ✦</span>
-            <h3 style="font-size:1.55rem; color:#fef08a; margin-bottom:4px;">Buzón Clásico de Deseos</h3>
-            <p style="font-size:0.86rem; color:#f3e4c8;" id="mailbox-summary-subtitle">Toca la manecilla dorada para abrir la portezuela y revisar las cartas.</p>
+            <span class="boutique-awning">✦ CORREO DIRECTO DE NAVIDAD D&amp;L ✦</span>
+            <p style="font-size:0.86rem; color:#f3e4c8; margin-top:4px;" id="mailbox-summary-subtitle">Toca la banderita dorada para abrir la portezuela del buzón.</p>
           </div>
 
-          <div class="mailbox-outer-shell">
-            <div class="mailbox-snow-cap"></div>
-            <button type="button" class="mailbox-flag-lever flag-up" id="mailbox-lever-btn" onclick="toggleMailboxDoor()" title="Abrir o cerrar buzón">
-              <span id="mailbox-lever-icon">🚩</span>
-              <span id="mailbox-lever-text">ABRIR</span>
-            </button>
+          <div class="mailbox-scene">
+            <div class="mailbox-head-wrap">
+              <!-- Banderita lateral giratoria -->
+              <button type="button" class="mailbox-side-flag flag-raised" id="mailbox-lever-btn" onclick="toggleMailboxDoor()" title="Subir o bajar banderita del buzón">
+                <span class="flag-pennant" id="mailbox-lever-text">🚩 CERRAR</span>
+                <span class="flag-pole"></span>
+                <span class="flag-pivot"></span>
+              </button>
 
-            <div class="mailbox-body">
-              <div class="mailbox-top-slot" onclick="openWishModal()">
-                ✉️ Ranura de cartas · Toca aquí para echar un nuevo deseo sin límite
-              </div>
+              <!-- Cuerpo abovedado del buzón -->
+              <div class="mailbox-dome">
+                <div class="mailbox-dome-snow"></div>
+                <div class="mailbox-crest">POST · D&amp;L · 2026</div>
 
-              <div class="mailbox-door-panel" id="mailbox-door-panel">
-                <div class="mailbox-door-status">
-                  <span id="mailbox-counter-badge" style="font-weight:700; color:#fde047;">📬 0 cartas dentro</span>
-                  <button type="button" class="btn btn-gold btn-sm" style="padding:5px 12px; font-size:0.76rem;" onclick="openWishModal()">+ Añadir carta</button>
+                <div class="mailbox-insert-slot" onclick="openWishModal()">
+                  ✉️ Echar nueva carta aquí (sin límite)
                 </div>
-                <div class="mailbox-letters-stack" id="mailbox-letters-stack"></div>
+
+                <!-- Cavidad interior + Portezuela frontal abatible -->
+                <div class="mailbox-cavity">
+                  <div class="mailbox-front-flap is-open" id="mailbox-front-flap" onclick="toggleMailboxDoor()">
+                    <div class="mailbox-handle-knob"></div>
+                    <div style="font-family:'Playfair Display', serif; font-weight:700; font-size:1.15rem; color:#fde047;">Buzón Cerrado</div>
+                    <div id="mailbox-closed-count" style="font-size:0.8rem; color:#f3e4c8; margin-top:4px;">Toca para abrir la tapa</div>
+                  </div>
+
+                  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; padding-bottom:6px; border-bottom:1px dashed rgba(243,228,200,0.25);">
+                    <span id="mailbox-counter-badge" style="font-size:0.78rem; font-weight:700; color:#fde047;">📬 0 cartas</span>
+                    <button type="button" class="btn btn-gold btn-sm" style="padding:4px 10px; font-size:0.72rem;" onclick="openWishModal()">+ Carta</button>
+                  </div>
+
+                  <div class="mailbox-letters-stack" id="mailbox-letters-stack"></div>
+                </div>
               </div>
             </div>
+
+            <!-- Poste de madera y nieve -->
+            <div class="mailbox-wooden-post">
+              <div class="mailbox-post-plaque">CASA D&amp;L</div>
+            </div>
+            <div class="mailbox-snow-ground"></div>
           </div>
         </div>
       </div>
@@ -2752,46 +2860,43 @@
       renderMailbox();
     };
 
-    function renderMailbox() {
+ function renderMailbox() {
       const letters = Array.isArray(state.wishLetters) ? state.wishLetters : [];
       const lever = document.getElementById("mailbox-lever-btn");
       const leverText = document.getElementById("mailbox-lever-text");
-      const panel = document.getElementById("mailbox-door-panel");
+      const flap = document.getElementById("mailbox-front-flap");
+      const closedCount = document.getElementById("mailbox-closed-count");
       const badge = document.getElementById("mailbox-counter-badge");
       const stack = document.getElementById("mailbox-letters-stack");
       const sub = document.getElementById("mailbox-summary-subtitle");
-      if (!lever || !panel || !stack) return;
+      if (!lever || !flap || !stack) return;
 
-      if (letters.length > 0) {
-        lever.classList.add("flag-up");
+      if (mailboxDoorOpen) {
+        lever.classList.add("flag-raised");
+        leverText.textContent = "🚩 CERRAR";
+        flap.classList.add("is-open");
       } else {
-        lever.classList.remove("flag-up");
+        lever.classList.remove("flag-raised");
+        leverText.textContent = letters.length > 0 ? `🚩 ${letters.length} CARTA${letters.length === 1 ? "" : "S"}` : "🚩 ABRIR";
+        flap.classList.remove("is-open");
       }
 
+      if (closedCount) {
+        closedCount.textContent = letters.length === 0
+          ? "No hay cartas dentro · Toca para abrir"
+          : `📬 Hay ${letters.length} ${letters.length === 1 ? "carta" : "cartas"} dentro · Toca para abrir`;
+      }
       if (badge) {
         badge.textContent = `📬 ${letters.length} ${letters.length === 1 ? "carta dentro" : "cartas dentro"}`;
       }
       if (sub) {
         sub.textContent = letters.length === 0
-          ? "El buzón está vacío. ¡Echa la primera carta de deseo!"
+          ? "El buzón está vacío. ¡Echa vuestra primera carta de deseo!"
           : `Hay ${letters.length} ${letters.length === 1 ? "carta" : "cartas"} dentro del buzón. Pulsa sobre una para leerla.`;
       }
 
-      if (!mailboxDoorOpen) {
-        leverText.textContent = "ABRIR";
-        panel.style.transform = "scaleY(0.15)";
-        panel.style.opacity = "0.25";
-        stack.style.display = "none";
-        return;
-      }
-
-      leverText.textContent = "CERRAR";
-      panel.style.transform = "scaleY(1)";
-      panel.style.opacity = "1";
-      stack.style.display = "grid";
-
       if (letters.length === 0) {
-        stack.innerHTML = `<div class="mailbox-empty-msg" style="grid-column:1/-1;">📭 Aún no hay cartas dentro del buzón.<br>Toca <strong>«+ Añadir carta»</strong> para meter vuestro primer deseo.</div>`;
+        stack.innerHTML = `<div class="mailbox-empty-msg" style="grid-column:1/-1;">📭 Buzón vacío.<br>Pulsa <strong>«+ Carta»</strong> para meter vuestro primer deseo.</div>`;
         return;
       }
 
@@ -2799,12 +2904,9 @@
         const authorBadge = w.author === "Diego" ? "💙 Diego" : "💖 Lidia";
         return `
           <div class="mailbox-letter-card ${w.fulfilled ? 'fulfilled' : ''}" onclick="openWishReadModal('${w.id}')">
-            <div style="font-size:1.35rem; margin-bottom:2px;">${w.fulfilled ? "✅" : "💌"}</div>
+            <div style="font-size:1.25rem; margin-bottom:2px;">${w.fulfilled ? "✅" : "💌"}</div>
             <span class="mailbox-letter-author">${authorBadge} · #${idx + 1}</span>
             <div class="mailbox-letter-preview">${w.title}</div>
-            <div style="font-size:0.68rem; color:var(--text-muted); margin-top:5px;">
-              ${w.fulfilled ? "Cumplido" : "Toca para abrir"}
-            </div>
           </div>
         `;
       }).join("");
